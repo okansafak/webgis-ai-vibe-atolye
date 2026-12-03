@@ -1,8 +1,15 @@
 # Ders 7 · Auth, RLS ve yetkisiz erişim avı
 
 > Hafta 4 · Salı · 20:30–22:00 · Video ön hazırlık: [Paket 7](../videolar/README.md) · Sunum: [ders-7.html](../sunumlar/ders-7.html)
+> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
 
 ---
+
+## 📌 Proje bağlamı · Sprint 4, ilk gün
+
+Kadıköy Kent Platformu'nun son sprintindeyiz. Harita, veri, analiz ve hikâye sayfası hazır; şimdi belediye bir soru soruyor: **"Bu sisteme kim veri girebilecek, kim neyi değiştirebilecek?"**
+
+Bugün projenin **güvenlik toplantısı.** Kodlamaya başlamadan önce proje yöneticisi bir **yetki matrisi** yazar: hangi rol hangi işlemi yapabilir? AI bu matrisi veritabanı kurallarına (RLS) çevirir, biz de iki farklı kullanıcıyla deneyerek doğru çevrildiğini denetleriz.
 
 ## 🎯 Çıkış kriteri
 
@@ -10,28 +17,67 @@
 
 Bir takım arkadaşın yetkisiz erişimi denedi ve başaramadı.
 
+## 📝 Gereksinim · kullanıcı hikâyesi
+
+> **Bir belediye CBS birimi yöneticisi olarak**, herkesin haritayı görebilmesini ama yalnızca giriş yapmış çalışanların kendi kayıtlarını ekleyip değiştirebilmesini istiyorum, **böylece** bir kullanıcının hatası başka birinin verisini bozmasın.
+
+### Yetki matrisi · mekân kayıtları (`locations`)
+
+Bu tablo, RLS'ten önce proje yöneticisinin yazdığı gereksinim belgesidir. Prompt 8'deki RLS satırı bu tablonun kısaltılmış hâlidir.
+
+| Rol | Görüntüle | Ekle | Düzenle | Sil | Rol değiştir |
+|---|---|---|---|---|---|
+| **Anonim** (giriş yapmamış) | ✅ | ❌ | ❌ | ❌ | ❌ |
+| **Kullanıcı** | ✅ | ✅ kendi adına | ✅ yalnızca kendi kaydı | ✅ yalnızca kendi kaydı | ❌ kendi rolünü de değiştiremez |
+| **Admin** | ✅ | ✅ kendi adına | ✅ her kayıt | ✅ yalnızca kendi kaydı | Tarayıcıdan ❌, roller Supabase panelinden atanır |
+
+> Deprem olayları (`events`) herkes tarafından okunur; tarayıcıdan kimse yazamaz. Admin'in başkasının kaydını silmesi bu sprintte kapsam dışıdır (bkz. İleri görev).
+
+**Kabul kriterleri**
+
+| # | Kriter | Nasıl kontrol edilir? |
+|---|---|---|
+| K1 | Kayıt olunabiliyor, giriş ve çıkış çalışıyor | Yeni bir e-postayla kayıt ol, çıkış yap, tekrar gir |
+| K2 | Giriş yapmamış biri haritayı görüyor ama ekleme ve düzenleme düğmelerini görmüyor | Gizli pencerede sayfayı aç: harita var, düğme yok |
+| K3 | Giriş yapmış kullanıcı yeni kayıt ekleyebiliyor | Kayıt ekle, haritada görünüyor |
+| K4 | Kullanıcı başka birinin kaydını düzenleyemiyor ve silemiyor | İki pencere: normal pencerede A hesabı, gizli pencerede B hesabı. A'nın kaydını B ile silmeyi ya da değiştirmeyi dene; sayfa yenilenince kayıt değişmemiş |
+| K5 | Kullanıcı kendini admin yapamıyor | Avda yapılan denemede "etkilenen satır 0" sonucu |
+| K6 | Supabase güvenlik uyarı listesi boş | Adım 3'te AI "uyarı yok" diyor ya da panelde uyarı görünmüyor |
+| K7 | Bir takım arkadaşı yetkisiz erişimi denedi ve başaramadı | Avın sonucu sohbete yazıldı |
+
 ## 🧰 Hazırlık
 
 Google ile girişi eğitmen kendi demo projesinde önceden kurar ve sadece gösterir; katılımcılar bunu isteğe bağlı olarak ödevde yapar.
 
 ## ⏱️ Ders akışı
 
-| Dakika | Biçim | Ne |
-|---|---|---|
-| 00–05 dk | Slayt | Bugünün çıkışı |
-| 05–15 dk | Slayt | Paket 7 özeti |
-| 15–30 dk | Canlı | Giriş ve çıkış |
-| 30–50 dk | Canlı | profiles ve RLS (MCP) |
-| 50–55 dk | Canlı | Güvenlik uyarıları |
-| 55–80 dk | Canlı | Yetkisiz erişim avı |
-| 80–90 dk | Slayt | Bulunan açıklar |
+| Dakika | Biçim | Ne | 🎤 Eğitmen | 🛠️ Teknik asistan |
+|---|---|---|---|---|
+| 00–05 dk | Slayt | Bugünün çıkışı | Proje bağlamını ve yetki matrisini gösterir | Sohbeti izler |
+| 05–10 dk | Slayt | **Sahadan vaka** | Vakayı anlatır | Sohbeti izler |
+| 10–15 dk | Slayt | Paket 7 özeti | Dört fikri anlatır | — |
+| 15–30 dk | Canlı | Giriş ve çıkış | Hikâyeyi ve K1–K3'ü okur, Adım 1 promptunu çalıştırır, gizli pencereyle K2'yi gösterir | Auth ayarlarını ve konsolu izler, hataları çözer |
+| 30–50 dk | Canlı | profiles ve RLS (MCP) | Prompt 8'i çalıştırır, planı ve migration'ı sesli okur, yetki matrisiyle satır satır karşılaştırır, onay sorularını sorar | Migration SQL'ini okur, iki tuzağı arar, onaydan önce "tamam" der |
+| 50–55 dk | Canlı | Güvenlik uyarıları | Adım 3 promptunu çalıştırır, uyarıları sesli okur | Her uyarının ne anlama geldiğini açıklar |
+| 55–80 dk | Canlı | Yetkisiz erişim avı | Takımları eşleştirir, iki pencereyle K4'ü denetletir, ✅ / ❌ sayar | Konsol denemelerini gösterir, "etkilenen satır" sonucunu yorumlar |
+| 80–90 dk | Slayt | Bulunan açıklar | Açıkları yetki matrisiyle karşılaştırır, ödevi anlatır | Kapatılamayan açıkların listesini mentörlere iletir |
+
+## 🏗️ Sahadan vaka (5 dk)
+
+!!! example "Örnek vaka · 'Herkes her şeyi düzenleyebiliyordu'"
+    **Proje:** Bir yerel yönetim için saha veri toplama uygulaması (2010'ların sonu).
+    **Ne isteniyordu?** Saha ekiplerinin tabletten mahalle mahalle veri girmesi. Şartnamede yetkiden hiç söz edilmiyordu; "kullanıcı girişi olsun" yazıyordu, o kadar.
+    **Ne oldu?** Giriş vardı ama yetki yoktu: giriş yapan her kullanıcı her kaydı düzenleyip silebiliyordu. Bir stajyer test yaptığını sanarken bir mahallenin bütün verisini sildi. Yedekten dönmek iki gün sürdü, saha ekibi o mahalleyi yeniden dolaştı.
+    **Ders:** Kimlik (giriş) ile yetki (ne yapabilir?) ayrı gereksinimlerdir. Yetki matrisini kodlamadan önce yazın ve sonucu en az iki farklı kullanıcıyla test edin. Bugünkü K4 ve yetkisiz erişim avı tam bu yüzden var.
+
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 
-- **Kimlik ≠ yetki** — "Kimsin?" ile "Ne yapabilirsin?" ayrı sorular.
-- **Düğmeyi gizlemek güvenlik değil** — Karar veritabanında verilir.
-- **Rol profiles tablosunda** — Kullanıcı meta verisinde değil.
-- **Politika başkasını durdurur** — Sadece senin için çalışması yetmez.
+- **Kimlik ≠ yetki:** "Kimsin?" ile "Ne yapabilirsin?" ayrı sorular. Giriş ekranı birincisini, yetki matrisi ikincisini cevaplar.
+- **Düğmeyi gizlemek güvenlik değil:** Karar veritabanında verilir. Düğme ekrandan kalksa da kural veritabanında yoksa kapı açıktır.
+- **Rol profiles tablosunda** *(teknik not, ileri seviye için)*: Kullanıcı meta verisinde değil. Meta veriyi kullanıcı kendisi değiştirebilir.
+- **Politika başkasını durdurur:** Sadece senin için çalışması yetmez. Test, başka bir kullanıcı olarak yapılır.
 
 ## 🛠️ Canlı adımlar
 
@@ -44,49 +90,84 @@ Google ile girişi eğitmen kendi demo projesinde önceden kurar ve sadece göst
 
 ## 🧾 Ana prompt · Prompt 8 · MCP
 
+Promptun her satırının hangi kabul kriterine karşılık geldiği sağda yazıyor. Eğitmen bunu sesli eşleştirir; RLS satırını yetki matrisiyle yan yana gösterir.
+
 ```text
 Supabase MCP araçlarını kullan. Önce mimariyi 5 maddede açıkla, sonra migration hazırla ve GÖSTER:
-1. profiles: id (auth.users), email, role ('admin' | 'user')
-2. Yeni kullanıcıda profiles satırı açan trigger
-3. locations.owner_id (varsayılan auth.uid())
-4. RLS: herkes okur · kullanıcı kendi kaydını yazar · admin her kaydı günceller
-5. Rolü meta veriden OKUMA; kullanıcı kendi rolünü değiştiremesin
-6. MVT fonksiyonları SECURITY INVOKER kalsın
-Service role key frontend'de kesinlikle kullanılmasın.
+1. profiles: id (auth.users), email, role ('admin' | 'user')                         ← K5
+2. Yeni kullanıcıda profiles satırı açan trigger                                    ← K1
+3. locations.owner_id (varsayılan auth.uid())                                       ← K3
+4. RLS: herkes okur · kullanıcı kendi kaydını yazar · admin her kaydı günceller     ← K4, yetki matrisi
+5. Rolü meta veriden OKUMA; kullanıcı kendi rolünü değiştiremesin                   ← K5
+6. MVT fonksiyonları SECURITY INVOKER kalsın                                        ← K6
+Service role key frontend'de kesinlikle kullanılmasın.                              ← K6
 ```
 
+> `←` ile başlayan açıklamaları promptu yapıştırırken silebilirsiniz; AI için zararsızdır.
+
 > İki tuzak: rolü raw_user_meta_data'dan okuyan politika ve kullanıcının kendi role sütununu güncelleyebilmesi.
+
+**Planı onaylamadan önce sor:** Eğitmen bu soruları AI'ın gösterdiği migration üzerinde sesli okur, teknik asistan "tamam" demeden onay verilmez. Bkz. [MCP güvenliği](../mcp/guvenlik.md).
+
+- **Hangi proje, hangi tablolar?** Bağlı olunan proje atölyenin geliştirme projesi mi? Değişen tablolar yalnızca `profiles` ve `locations` mı?
+- **Silme var mı?** `DROP` ya da `DELETE` geçiyor mu? Geçiyorsa neyi sildiğini AI'a sorun. (Tetikleyiciyi yeniden kurmak için `drop trigger if exists` normaldir; tablo ya da veri silen bir satır normal değildir.)
+- **`SECURITY DEFINER` var mı?** Varsa gerekçesini sorun. Yeni kullanıcıda profil açan tetikleyicide ve admin kontrolünde bilinçli olabilir; MVT fonksiyonlarında **olmamalı**.
+- **Service role key istiyor ya da kullanıyor mu?** Evet ise durun, reddedin.
+- **Matrisle uyuşuyor mu?** Her politika yetki matrisinde bir hücreye karşılık geliyor mu? Anonim için yazma izni var mı? Kullanıcının kendi rolünü güncelleyebildiği bir politika var mı?
+- **Rol nereden okunuyor?** Politikada `raw_user_meta_data` geçiyorsa birinci tuzağa düşülmüştür.
 
 ### Adım 1 · Giriş
 
 ```text
-Supabase Auth ile e-posta ve şifreyle kayıt, giriş ve çıkış ekle. Oturumu onAuthStateChange ile takip et.
-Giriş yapmamış kullanıcı haritayı görebilsin ama düzenleme düğmelerini görmesin.
+Supabase Auth ile e-posta ve şifreyle kayıt, giriş ve çıkış ekle. Oturumu onAuthStateChange ile takip et.   ← K1
+Giriş yapmamış kullanıcı haritayı görebilsin ama düzenleme düğmelerini görmesin.                            ← K2
 ```
 
 ### Adım 3 · Güvenlik uyarıları (MCP)
 
 ```text
-Supabase'in güvenlik ve performans uyarılarını getir ve her biri için ne yapılması gerektiğini açıkla.
+Supabase'in güvenlik ve performans uyarılarını getir ve her biri için ne yapılması gerektiğini açıkla.   ← K6
 ```
 
-## 🔍 Kod inceleme listesi
+## ✅ Sonuç denetimi · eğitmen ve katılımcılar
+
+Kod okumadan, ekrana ve iki tarayıcı penceresine bakarak:
+
+- [ ] **K1** Kayıt, giriş ve çıkış çalışıyor
+- [ ] **K2** Gizli pencerede harita görünüyor, ekleme ve düzenleme düğmeleri yok
+- [ ] **K3** Giriş yapan kullanıcı kayıt ekleyebiliyor, kayıt haritada
+- [ ] **K4** B hesabı, A hesabının kaydını düzenleyemiyor ve silemiyor (sayfa yenilenince kayıt yerinde)
+- [ ] **K5** Kendini admin yapma denemesi "etkilenen satır 0" ile sonuçlandı
+- [ ] **K6** Güvenlik uyarı listesi boş
+- [ ] **K7** Takım arkadaşının avı başarısız oldu, sonuç sohbette
+
+✅ **Kontrol noktası:** Bu derste açık bulmak başarıdır. Bulduğunu sohbete yaz.
+
+## 🔍 Teknik kontrol · teknik asistan
 
 - [ ] Okuma politikası var mı (harita boş kalmasın)?
 - [ ] owner_id'nin varsayılanı auth.uid() mi?
 - [ ] Kullanıcı kendi role sütununu değiştirebiliyor mu?
 - [ ] Supabase güvenlik uyarı listesi boş mu?
 
-✅ **Kontrol noktası:** Bu derste açık bulmak başarıdır. Bulduğunu sohbete yaz.
+## 🎚️ Görevler · karışık grup
+
+| | Görev | Başarı ölçütü |
+|---|---|---|
+| **Temel** | Dersteki adımları kendi deponda tamamla, bir takım arkadaşına avı uygulat | K1–K7 karşılandı |
+| **İleri** | "Admin her kaydı silebilsin" isteği için önce kullanıcı hikâyesini ve kabul kriterlerini yaz, yetki matrisini güncelle, sonra promptu ondan üret ve admin ile normal kullanıcı hesaplarıyla iki pencerede test et | Hikâye, kriterler ve güncel matris `prompts.md` dosyasında; normal kullanıcı hâlâ başkasının kaydını silemiyor |
 
 ## ⚠️ Sık hatalar
 
-| Belirti | Neden | Çözüm |
-|---|---|---|
-| RLS sonrası harita boş | Okuma politikası yok | select için okuma politikası |
-| Yeni kayıt eklenemiyor | owner_id gönderilmiyor | default auth.uid() |
-| Kullanıcı kendini admin yapıyor | Güncelleme politikası role'ü kapsıyor | role güncellemesini admine aç |
-| Profil satırı oluşmuyor | Trigger hatalı | MCP ile loglara bak |
+| Belirti | Neden | Çözüm | Kim |
+|---|---|---|---|
+| RLS sonrası harita boş | Okuma politikası yok | select için okuma politikası | Asistan |
+| Yeni kayıt eklenemiyor | owner_id gönderilmiyor | default auth.uid() | Asistan |
+| Kullanıcı kendini admin yapıyor | Güncelleme politikası role'ü kapsıyor | role güncellemesini admine aç | Asistan |
+| Profil satırı oluşmuyor | Trigger hatalı | MCP ile loglara bak | Asistan |
+| AI "izin hatasını çözmek için" bir fonksiyona `SECURITY DEFINER` önerdi | Kolay yol: RLS'i atlamak | Onaylamayın, gerekçe sorun; MVT fonksiyonları `SECURITY INVOKER` kalır | Eğitmen |
+| AI service role key istedi ya da frontend'e koymayı önerdi | Yetki sorununu tam yetkili anahtarla geçiştirme | Reddedin; tarayıcıda yalnızca anon key bulunur | Eğitmen |
+| Düğme gizlendi ama B hesabı yine de başkasının kaydını sildi | Kural sadece arayüzde, veritabanında yok | K4'ü ❌ işaretleyin, RLS politikasını yeniden isteyin | Eğitmen / asistan |
 
 **B planı:** 3 dakikadan uzun takılırsanız `git checkout lesson-7-step-K`; dersin sonu `lesson-7-done`. Çözülmeyen hata Pazar kliniğine kalır.
 

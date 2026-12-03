@@ -50,7 +50,7 @@ Haftalık takım çalışması (2–3 saat) ve final akşamları bu toplamın d�
 Dört haftanın gerçekçi kalması için şu konular ileri seviye atölyelere bırakılır:
 
 - Büyük ölçekli PostGIS performans optimizasyonu
-- GeoServer ve OGC servisleriyle ileri entegrasyon ([önceki atölye deposu](https://github.com/opengisturkiye/web-gis-vibe-workshop))
+- GeoServer ve OGC servisleriyle ileri entegrasyon
 - Çok kullanıcılı gerçek zamanlı düzenleme
 - Gelişmiş 3D bina ve şehir modelleme
 - Production düzeyinde CI/CD ve test otomasyonu

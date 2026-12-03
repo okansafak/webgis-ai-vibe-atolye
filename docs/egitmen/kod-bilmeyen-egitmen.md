@@ -80,7 +80,7 @@ AI'ın cevabında bunlardan birini görürseniz durun ve teknik asistana sorun:
 |---|---|
 | "service role key" ya da herhangi bir gizli anahtar istiyor | Tam yetkili anahtar. Asla tarayıcıya, GitHub'a ya da sohbete girmez. |
 | `DROP`, `DELETE`, "tabloyu yeniden oluştur" | Veri silinebilir. Onaylamadan önce okunur. |
-| `SECURITY DEFINER` | Güvenlik kurallarını (RLS) devre dışı bırakır. |
+| `SECURITY DEFINER` | Fonksiyon RLS kurallarını atlayarak çalışır. Gerekçesini sorun: yeni kullanıcı tetikleyicisi ve admin kontrolü gibi bilinçli istisnalar dışında (bkz. Ders 7) kabul edilmez, MVT ve istatistik fonksiyonlarında asla. |
 | İstenmeyen bir paket ya da özellik ekledi | Kapsam kayması. Projedeki gibi geri çevrilir. |
 | Bir adımda çok sayıda dosya değişti | Küçük adım kuralı bozuldu. Planı yeniden isteyin. |
 | "Tamamlandı, çalışıyor" diyor ama ekranda yok | AI'ın sözüne değil, ekrana güvenin. |

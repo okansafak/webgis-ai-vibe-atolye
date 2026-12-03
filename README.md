@@ -4,8 +4,6 @@
 
 Bu depo, OpenGIS Türkiye'nin 4 haftalık **Açık Kaynak Web GIS + AI Vibe Coding Atölyesi**'nin bütün eğitim materyalini bir arada tutar: program, rol rehberleri, 8 dersin planları ve sunumları, video senaryoları, MCP kurulumu, prompt kütüphanesi, veri setleri ve şablonlar.
 
-Önceki atölyenin uygulama deposu (Docker + PostGIS + GeoServer + OpenLayers): [opengisturkiye/web-gis-vibe-workshop](https://github.com/opengisturkiye/web-gis-vibe-workshop)
-
 ---
 
 ## 🧭 Nereden başlamalıyım?
