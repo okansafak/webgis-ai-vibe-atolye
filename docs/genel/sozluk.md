@@ -1,5 +1,7 @@
 # 📖 Sözlük
 
+## Teknik terimler
+
 | Terim | Kısaca |
 |---|---|
 | **Vibe Coding** | Kodu satır satır yazmak yerine ne istediğini AI'a anlatıp üretilen kodu okuyarak, test ederek ve yönlendirerek geliştirme |
@@ -23,3 +25,30 @@
 | **Story Map** | Metin ve haritanın birlikte kaydırıldığı hikâye anlatım sayfası |
 | **SPA yönlendirmesi** | Bilinmeyen adreslerin uygulamanın ana sayfasına yönlendirilmesi (yenilemede 404 almamak için) |
 | **PR** | Pull Request. Ödevin teslim edildiği ve incelendiği GitHub isteği |
+| **Prompt injection** | Veri, web sayfası ya da dosya içine gizlenmiş "şunu yap" cümlesiyle AI'ı yönlendirme girişimi. Veri talimat değildir; bkz. [MCP güvenliği](../mcp/guvenlik.md) |
+
+## Proje ve süreç terimleri
+
+Kod bilmeyenler için en önemli bölüm budur: atölyedeki işin çoğu bu kavramlarla yürür.
+
+| Terim | Kısaca |
+|---|---|
+| **Kullanıcı hikâyesi** | Bir isteğin kullanıcının ağzından tek cümlelik tarifi: "Bir … olarak … istiyorum, böylece …". Kimin, neyi, neden istediğini söyler; nasıl yapılacağını söylemez |
+| **Kabul kriteri (K1, K2, …)** | Bir işin "bitti" sayılması için ekranda görülmesi gereken, evet/hayır ile cevaplanan koşul. Ör. "Bildiğim bir park doğru yerde görünüyor" |
+| **Gereksinim belgesi** | Ne istendiğini yazan belge. Atölyede promptun kendisi bir gereksinim belgesidir: rol, bağlam, gereksinimler, kısıtlar, çıktı biçimi |
+| **Sprint** | Sonunda gösterilebilir bir teslimat olan kısa çalışma dönemi. Atölyede her hafta bir sprinttir |
+| **Sprint demosu / kabul toplantısı** | Sprint sonunda teslimatın gösterildiği ve kabul kriterlerine göre onaylandığı toplantı. Atölyede Pazar mentör oturumu, en sonda final sunumları |
+| **Backlog** | Yapılacak işlerin öncelik sırasıyla tutulan listesi. Kendi projende GitHub Issues listesi |
+| **Ürün sahibi** | Neyin önce yapılacağına ve bir işin kabul edilip edilmediğine karar veren kişi. Takımda haftalık dönen bir rol |
+| **Kapsam / kapsam dışı** | Projede yapılacak ve bilerek yapılmayacak işler. Kapsam dışı bir fikir reddedilmez, backlog'a yazılır |
+| **Kapsam kayması** | İstenmeyen özelliklerin işe sessizce eklenmesi. AI'da sık görülür: istenmemiş paket, giriş ekranı, ek düğme |
+| **Önce plan, sonra kod** | AI'dan önce planı isteyip kabul kriterleriyle karşılaştırmak, onaylamadan kod yazdırmamak |
+| **Sonuç denetimi (✅)** | Kod okumadan, ekrana bakarak yapılan kabul testi. Dört soru: Ne istedik? Ne görüyoruz? Veri doğru mu? AI neyi değiştirdi? Herkes yapar |
+| **Teknik kontrol (🔍)** | Kodun ve veritabanının içine bakan ikinci denetim katmanı: anahtarlar, RLS, gereksiz paketler. Teknik asistan ve mentör yapar |
+| **Teknik asistan** | Canlı derste ana eğitmenin yanındaki teknik lider. Terminali ve konsolu izler, kod sorunlarını canlı çözer |
+| **B planı** | Canlı adım 3 dakikadan uzun takılırsa hazır dala (`lesson-N-step-K`) geçmek. Çözülmeyen hata Pazar kliniğine kalır |
+| **Sahadan vaka** | Eğitmenin gerçek bir CBS projesinden anlattığı 5 dakikalık deneyim; o günkü derste neyin neden önemli olduğunu gösterir |
+| **Issue** | GitHub'da bir iş ya da sorun kaydı. Atölyede her kullanıcı hikâyesi bir Issue olur |
+| **Commit** | Projenin o anki hâlinin kaydı, bir "kurtarma noktası" |
+| **Branch / dal** | Projenin paralel bir kopyası. Hazır adımlar dallarda durur |
+| **Diff** | İki kayıt arasındaki farkların listesi. "AI neyi değiştirdi?" sorusunun cevabı burada görünür |

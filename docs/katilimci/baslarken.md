@@ -4,6 +4,28 @@
 
 ---
 
+## 0. Bu atölyede nasıl çalışıyoruz? { #nasil-calisiyoruz }
+
+Dört hafta boyunca bir **proje ekibisin.** Canlı derslerde hep birlikte Kadıköy Belediyesi için **Kadıköy Kent Platformu**'nu geliştiriyoruz; ödevlerde aynı özellikleri kendi tema verine uyguluyorsun. Her hafta bir sprinttir: Hafta 0 kurulum (Sprint 0), Hafta 1–4 dört sprint, Hafta 5 final ise **kabul toplantısı**.
+
+| Gerçek bir CBS projesinde | Bu atölyede |
+|---|---|
+| Proje yöneticisi / ürün sahibi | **Ana eğitmen.** 10 yılı aşkın CBS projesi deneyimiyle ne istendiğini netleştirir, teslim edileni denetler. Kod yazmaz. |
+| Yazılım ekibi | **AI kod asistanı.** Kodu o yazar. |
+| Teknik lider | **Teknik asistan.** Canlı derste kod ve kurulum sorunlarını çözer, teknik kontrolü yapar. |
+| Teknik şartname, kullanıcı hikâyesi | **Prompt** |
+| Kabul testi | **Sonuç denetimi** |
+| Proje ekibi üyesi | **Sen.** Gereksinimi yazar, AI'dan plan alır, sonucu denetlersin. |
+
+**Kod bilmen gerekmiyor.** Bu atölyede öğrendiğin asıl beceri, iyi bir gereksinim yazmak (kullanıcı hikâyesi + kabul kriterleri K1, K2, …) ve teslim edileni kod okumadan denetlemek. Her adımın sonunda dört soru sorarız:
+
+1. **Ne istedik?** Kabul kriterleri neydi?
+2. **Ne görüyoruz?** Tarayıcıda dene: tıkla, filtrele, yakınlaştır.
+3. **Veri doğru mu?** Bildiğin bir yer doğru konumda mı, sayılar mantıklı mı?
+4. **AI neyi değiştirdi?** AI'a sor: hangi dosyalara dokundu, istemediğin bir şey ekledi mi?
+
+Grup karışık: kimimiz kod yazıyor, kimimiz hiç yazmadı. Bu yüzden her derste **temel** ve **ileri** görevler var. Temel görevler kod okumadan tamamlanır; ileri görevler kod merakı olanlar ya da daha fazlasını isteyenler içindir. İkisi de değerlidir, değerlendirmede kod yazmak ayrıca puan getirmez.
+
 ## 1. Hesaplar
 
 - [ ] [GitHub](https://github.com) hesabı
@@ -58,6 +80,7 @@ git push -u origin ilk-adim
 
 - [ ] Takımınla tanış, temanı seç
 - [ ] Temadaki kendi sorunu bir cümleyle yaz: *"Bu uygulama şu soruyu cevaplıyor…"*
+- [ ] Uygulamanın ilk kullanıcı hikâyesini yaz: *"Bir … olarak, … istiyorum, böylece …"* Ödevlerde bu hikâyeleri GitHub'da **Kullanıcı hikâyesi** issue'su olarak açacaksın ([ödev teslimi](odev-teslim.md))
 
 ---
 

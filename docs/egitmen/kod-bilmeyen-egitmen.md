@@ -88,7 +88,7 @@ AI'ın cevabında bunlardan birini görürseniz durun ve teknik asistana sorun:
 
 ---
 
-## Hata çıktığında
+## Hata çıktığında { #hata-ciktiginda }
 
 ```mermaid
 flowchart TD

@@ -4,6 +4,20 @@
 
 4 haftada açık kaynak araçlar ve yapay zekâ destekli geliştirmeyle, GitHub'da kodu ve canlı adresi olan bir Web GIS uygulaması.
 
+## Bir proje ekibi gibi çalışıyoruz
+
+Katılımcılar, Kadıköy Belediyesi için **Kadıköy Kent Platformu**'nu geliştiren bir proje ekibidir. Her hafta bir sprint, her Pazar sprint demosu ve kabul toplantısıdır. Prompt bir gereksinim belgesidir: kullanıcı hikâyesi ve kabul kriterleri (K1, K2, …). Önce plan istenir, sonra kod; teslim edilen iş iki katmanda denetlenir: ✅ **sonuç denetimi** (herkes, kod okumadan) ve 🔍 **teknik kontrol** (teknik asistan). Ayrıntı: [Proje modeli](genel/proje-modeli.md)
+
+| Rol | Projedeki karşılığı | İşi |
+|---|---|---|
+| 🎤 Ana eğitmen | Proje yöneticisi / ürün sahibi | Gereksinimi netleştirir, planı onaylar, sonucu denetler. Kod yazmaz. |
+| 🛠️ Teknik asistan | Teknik lider | Canlı derste teknik tarafı yürütür, hataları çözer, teknik kontrolü yapar. |
+| 🤖 AI kod asistanı | Yazılım ekibi | Kodu yazar; her adımı onaya sunar. |
+| 🧑‍🏫 Mentörler | Destek ekibi | Kurulum günü, alt odalar ve Pazar kliniği. |
+| 🎓 Katılımcılar | Proje ekibi | Karışık bir grup: her seviyeden kişi aynı platformu kendi deposunda geliştirir. |
+
+## Nereden başlamalı?
+
 | Rolünüz | Başlangıç |
 |---|---|
 | 🎓 Katılımcı | [Başlarken](katilimci/baslarken.md) → [Haftalık akış](katilimci/haftalik-akis.md) |

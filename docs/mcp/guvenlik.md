@@ -9,11 +9,24 @@ Bu kurallar videolarda, canlı derslerde ve Pazar oturumlarında tekrar edilir.
 5. **Prompt injection'a dikkat.** Veritabanındaki ya da bir web sayfasındaki metin AI'a talimat gibi görünebilir. Salt okunur modda bile birinci risk budur. Veriden gelen "şunu yap" cümlelerine göre işlem yapılmaz.
 6. **Service role key yok.** MCP ya da AI sohbeti üzerinden service role key paylaşılmaz; AI önerse bile reddedilir.
 7. **İz bırak.** MCP'nin yaptığı her şema değişikliği depodaki `supabase/migrations/` klasörüne de kaydedilir; böylece AI'ın yaptığı her şey GitHub'da görünür kalır.
-8. **`SECURITY DEFINER` önerisine dikkat.** AI "izin hatasını çözmek için" `SECURITY DEFINER` önerebilir. Bu RLS'i devre dışı bırakır; gerekçesi olmadan kabul edilmez.
+8. **`SECURITY DEFINER` yalnızca gerekçeyle.** AI "izin hatasını çözmek için" `SECURITY DEFINER` önerebilir. Bu, fonksiyonun RLS kurallarını atlayarak çalışması demektir; gerekçesi olmadan kabul edilmez. Atölyedeki bilinçli istisnalar Ders 7'dedir: yeni kullanıcı tetikleyicisi ve admin kontrolü. MVT ve istatistik fonksiyonları her zaman `SECURITY INVOKER` kalır.
 
 ## Onaylamadan önce sor
 
-- Bu SQL hangi tabloyu değiştiriyor? Silme ya da `DROP` var mı?
+!!! tip "Kod bilmeden onay · eğitmen sesli okur"
+    AI bir SQL ya da komut çalıştırmak için onay istediğinde, onaylamadan önce bu soruları sesli sorun. Cevabı AI'dan isteyin (*"Bu SQL'i sade Türkçeyle açıkla"*), teknik asistan doğrular.
+
+    1. **Hangi proje, hangi tablo?** Geliştirme projesinde miyiz? Hangi tablolara dokunuyor?
+    2. **Silme var mı?** `DROP`, `DELETE`, "tabloyu yeniden oluştur" geçiyor mu?
+    3. **`SECURITY DEFINER` var mı?** Varsa gerekçesi ne? Ders 7'deki bilinçli istisnalardan biri değilse reddedin.
+    4. **Gizli anahtar istiyor mu?** Service role key ya da başka bir gizli anahtar istiyorsa durun.
+    5. **Geri alınabilir mi?** Yanlış giderse nasıl geri döneriz? Migration dosyası ve commit var mı?
+
+    Bir soruya net cevap yoksa onaylamayın: *"Önce planı açıkla, kod yazma."*
+
+Teknik asistan için ek kontroller:
+
+- Değişiklik `supabase/migrations/` altına da yazılıyor mu?
 - Geometri tipi ve SRID doğru mu?
-- Fonksiyon `SECURITY INVOKER` mı?
+- Fonksiyon `SECURITY INVOKER` mı? (`SECURITY DEFINER` ise Ders 7'deki istisnalardan biri mi, `search_path` sabitlenmiş mi?)
 - Bir politika kullanıcının kendi rolünü değiştirmesine izin veriyor mu?

@@ -2,6 +2,10 @@
 
 MCP (Model Context Protocol), AI asistanının Supabase ve Cloudflare'de araç çalıştırmasını sağlar. Atölyede panelde tıklanarak ya da terminalde yazılarak yapılan tekrarlı işler AI'a MCP üzerinden yaptırılır.
 
+!!! info "Kurulumu kim yapar?"
+    - **Katılımcılar** kendi bağlantılarını [Kurulum günü](../dersler/ders-0-kurulum-gunu.md)nde mentörlerle birlikte kurar (Paket 0, video 0.6).
+    - **Ana eğitmenin demo projesini** teknik asistan hazırlar: geliştirme projesi, `project_ref` kısıtı ve test sorgusu ders öncesi provada denenir. Eğitmenin bu sayfadaki yapılandırmayı bilmesi gerekmez; [güvenlik kurallarını](guvenlik.md) bilmesi yeterlidir.
+
 ## Hangi işi MCP yapar?
 
 | İş | MCP ile | Sunucu | Ders |

@@ -8,6 +8,26 @@
 
 ![Ekran görüntüsü](docs/ekran.png)
 
+## Problem
+
+<Kim, hangi sorunu yaşıyor? Bu uygulama olmadan bugün nasıl çözülüyor? 2–3 cümle.>
+
+## Kullanıcı hikâyeleri
+
+| # | Hikâye | Issue |
+|---|---|---|
+| H1 | Bir <kullanıcı> olarak, <ne> istiyorum, böylece <neden>. | #… |
+| H2 | | |
+| H3 | | |
+
+## Kabul kriterleri
+
+| Hikâye | # | Kriter | Durum |
+|---|---|---|---|
+| H1 | K1 | <ekranda kontrol edilebilir bir cümle> | ✅ / ❌ |
+| H1 | K2 | | |
+| H2 | K1 | | |
+
 ## Özellikler
 
 - [ ] Veritabanından gelen vektör katmanlar (MVT)
@@ -17,11 +37,17 @@
 - [ ] 3D ve Story Map
 - [ ] Kullanıcı girişi ve RLS
 
-## Veri
+## Veri ve varsayımlar
 
 | Veri | Kaynak | Lisans | İndirme tarihi |
 |---|---|---|---|
 | | | | |
+
+**Varsayımlar:** <koordinat sistemi, birimler, tarih aralığı, eksik ya da temizlenen kayıtlar…>
+
+**Veriyi nasıl doğruladım?** <bildiğim bir yerin konumu, toplam sayı karşılaştırması…>
+
+**Bilinen sınırlar ve riskler:** <…>
 
 ## Kurulum
 
@@ -37,6 +63,10 @@ React + Vite · MapLibre GL JS · Supabase (PostGIS, Auth, RLS) · Turf.js · Ch
 
 ## AI ile geliştirme
 
-Kullandığım promptlar: [prompts.md](prompts.md)
+Kodun büyük kısmını AI kod asistanı yazdı; gereksinimleri yazmak ve sonucu denetlemek benim işimdi.
+
+Kullandığım promptlar ve sonuçları: [prompts.md](prompts.md)
+
+**AI ile çalışırken öğrendiğim bir şey:** <…>
 
 **Karşılaştığım bir hata ve çözümü:** <…>
