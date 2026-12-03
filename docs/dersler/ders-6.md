@@ -116,6 +116,20 @@ Renk yükseklikle koyulaşsın. Bu katman sadece zoom 15 ve üzerinde görünsü
 
 > İkinci satırdaki `6`, hiç bilgi olmayan binalar için varsayılan 6 metredir. Sahadan vakadaki gibi, bu varsayım README'ye yazılmalıdır.
 
+### Adım 4 · Zaman + hikâye
+
+```text
+story.json'daki adımlarda isteğe bağlı bir timeRange ["başlangıç", "bitiş"] alanı var.   ← K6, K8
+- timeRange olan bölüme gelince Ders 5'teki zaman animasyonunu bu aralıkta başlat.       ← K8
+- Bölümden çıkınca ya da sayfadan ayrılınca animasyonu durdur
+  (cancelAnimationFrame) ve tarih filtresini temizle.                                    ← K8
+- timeRange olmayan bölümlerde animasyon çalışmasın.                                     ← K8
+- Ders 5'teki animasyon kodunu yeniden kullan; aralığı ve tarihleri koda gömme.          ← K6
+Şimdilik KOD YAZMA, önce planı açıkla.
+```
+
+**Planı onaylamadan önce sor:** Tarih aralığı story.json'dan mı okunuyor, yoksa koda mı yazılıyor? Ders 5'teki animasyon mu kullanılıyor, yoksa ikinci bir animasyon mu yazılıyor? Bölümden çıkınca animasyonun durduğu ve filtrenin temizlendiği planda açıkça yazıyor mu? Kontrol: "Son bir yılın depremleri" bölümüne gel, animasyon başlasın; sonraki bölüme geç, noktalar kıpırdamasın.
+
 ## ✅ Sonuç denetimi · eğitmen ve katılımcılar
 
 Kod okumadan, ekrana bakarak:

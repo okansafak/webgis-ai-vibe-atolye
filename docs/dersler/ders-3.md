@@ -159,7 +159,7 @@ Kod okumadan, ekrana bakarak:
 
 | Belirti | Neden | Çözüm | Kim |
 |---|---|---|---|
-| Hover vurgusu çalışmıyor | MVT'de feature id yok | id'yi feature id yap ya da promoteId | Asistan |
+| Hover vurgusu çalışmıyor | MVT'de feature id yok | Kaynağa promoteId: 'id' ekle (id uuid) | Asistan |
 | Popup'ta `<b>` etiketi görünüyor | setText kullanılıyor (doğru) | Biçim için React bileşeni | Asistan |
 | Filtre sonrası harita boş | İfade sözdizimi hatalı | Konsoldaki hatayı AI'a aynen ver | Asistan |
 | Her tuşta yeni sorgu | Debounce yok | 300 ms debounce | Asistan |

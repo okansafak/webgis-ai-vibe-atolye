@@ -79,7 +79,7 @@ Kayıt ve kurgu genelde videonun kendi süresinin iki katı kadar sürer. Sonrad
 | 8.3 | Deploy sonrası hata ayıklama (MCP ile) | 12 dk | Canlıda giriş çalışmıyorsa ilk nereye bakılır? |
 | 8.4 | Performans ve final kontrol listesi | 10 dk | Kabul toplantısında hangi maddeleri canlı adreste denersin? |
 
-Konuşma metinleri: [Paket 1–2 senaryoları](senaryolar.md)
+Konuşma metinleri ve video hazırlıkları: [Paket 0–8 senaryoları](senaryolar.md)
 
 ## Video şablonu
 

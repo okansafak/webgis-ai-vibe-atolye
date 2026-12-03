@@ -102,6 +102,20 @@ Migration olarak önce göster, sonra test et.
 
 > Son satır, projedeki **onay adımının** karşılığıdır: AI veritabanını değiştirmeden önce ne yapacağını gösterir. `DROP` ya da `DELETE` görürseniz durun ve teknik asistana sorun.
 
+### Adım 2 · Tarih filtresi
+
+```text
+Haritaya başlangıç ve bitiş tarihi seçilen bir tarih filtresi ekle.            ← K1
+- Filtreyi events katmanında map.setFilter ile, MVT'deki sayısal 't' alanı
+  (milisaniye) üzerinden uygula: ['all', ['>=', ['get','t'], başlangıç], ['<=', ['get','t'], bitiş]].   ← K1
+- Filtre değişince kaynağı yeniden yükleme, yeni tile isteği yapma.            ← K2
+- Tarih seçicide Türkiye saatiyle göster; karşılaştırmada UTC milisaniye kullan.   ← K7
+- Bitiş günü dahil olsun (bitiş tarihinin gün sonu).                           ← K7
+Şimdilik KOD YAZMA, önce planı açıkla.
+```
+
+**Planı onaylamadan önce sor:** Filtre haritada mı (`setFilter`) uygulanıyor, yoksa her değişiklikte veritabanından yeniden mi isteniyor? (Haritada olmalı; K2.) Tarih metin olarak mı karşılaştırılıyor, sayı (`t`) olarak mı? Veritabanındaki tarih alanını değiştiren bir migration var mı? (Olmamalı: UTC olarak kalır.) Teknik asistan ağ sekmesini açık tutar: filtre değişince yeni tile isteği görünmemeli.
+
 ### Adım 4 · Heatmap
 
 ```text

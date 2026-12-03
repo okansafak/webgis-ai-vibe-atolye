@@ -107,6 +107,22 @@ Depoya wrangler.jsonc ekle: assets.directory './dist', not_found_handling 'singl
 Sonra wrangler ile deploy et.                                                                          ← K1
 ```
 
+### Adım 3 · Otomatik yayın
+
+```text
+GitHub deposunu Cloudflare Workers Builds ile bağlayıp her push'ta otomatik yayın kuracağım.   ← K4
+Adım adım hangi ekranda ne yapacağımı listele:
+- Build komutu npm run build, yayın klasörü ./dist (wrangler.jsonc ile aynı).                ← K1, K3
+- Build değişkenleri yalnızca VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY;
+  değerleri .env'den değil, Cloudflare build ayarlarından gelsin.                              ← K1, K5, K6
+- Supabase Auth → URL Configuration: Site URL canlı adres olsun,
+  canlı adres Redirect URLs listesine eklensin; localhost listede kalsın.                       ← K2
+- Service role key hiçbir değişkene, dosyaya ya da bu sohbete girmesin.                        ← K5
+Şimdilik ayar değiştirme ve KOD YAZMA, önce listeyi göster.
+```
+
+**Planı onaylamadan önce sor:** Build değişkenleri listesinde iki `VITE_` değişkeninden başka bir şey var mı? `SERVICE`, `SECRET` geçen bir ad görürseniz durun. `VITE_SUPABASE_URL` canlıda kullanılacak doğru projeyi mi gösteriyor (K6)? `.env` dosyasını commit etmeyi öneriyor mu? (Reddedin.) Kontrol: küçük bir metin değişikliğini push edin, birkaç dakika sonra canlı adreste görün (K4); canlıda giriş yapın, adres çubuğu yine canlı adreste kalsın (K2).
+
 ### Adım 4 · MCP ile kontrol
 
 ```text
@@ -116,6 +132,31 @@ Supabase MCP ile son 10 dakikadaki hatalı API isteklerini getir.               
 ```
 
 > Bu adım yalnızca **okuma** adımıdır. AI bu sırada yeniden deploy etmeyi, ayar değiştirmeyi ya da SQL çalıştırmayı önerirse durun ve teknik asistana sorun.
+
+### Adım 5 · Sunum provası
+
+Bu adım bir AI promptu değil, **kabul toplantısı provasıdır.** Bir gönüllü canlı adresinden 3 dakika sunar; eğitmen jüri gibi dinler ve süreyi tutar, teknik asistan canlı adresin açık olduğunu kontrol eder. Katılımcılar README'lerine şu taslağı kopyalayıp doldurur: ← K7
+
+```text
+SUNUM TASLAĞI · 3 dakika · Canlı adres: <https://...>
+0:00–0:20  Problem: Bu uygulama şu soruyu cevaplıyor: …
+0:20–0:40  Hikâyeler: Bir … olarak … istiyorum, böylece …
+0:40–1:50  Kabul kriterlerine göre demo (canlı adreste, kriter kriter):
+           K1 … → göster → ✅   K2 … → göster → ✅   Karşılanmayan: …
+1:50–2:10  Veri ve varsayımlar: kaynak ve lisans, tarih, birim, varsayılan değerler
+2:10–2:30  Riskler: bilinen sınırlar, yetkisiz erişim testi
+2:30–2:55  AI ile çalışma dersi: en işe yarayan prompt satırı ve
+           AI'ın yanlış anladığı bir an, nasıl yakaladım
+2:55–3:00  GitHub ve canlı adres
+```
+
+**Geri bildirim formu** (dinleyenler sohbete yazar, her soruya bir cümle):
+
+1. Hangi kabul kriterinin karşılandığını canlı adreste **gördün**?
+2. Hangi kriter ya da varsayım belirsiz kaldı?
+3. Sunucu finalden önce tek bir şeyi değiştirecekse ne olmalı?
+
+> Bu prova, [Final sunumu](../katilimci/final-sunumu.md) şablonuyla aynı süreleri kullanır. Kabul tablosunu sunumdan önce doldurun.
 
 ## ✅ Sonuç denetimi · eğitmen ve katılımcılar
 
@@ -164,10 +205,17 @@ Kod okumadan, telefona ve tarayıcıya bakarak:
 
 Final, projenin **kabul toplantısıdır**: jüri, kullanıcı hikâyelerinizin ve kabul kriterlerinizin canlı adreste karşılandığını görmek ister.
 
-1. 0:00–0:30 · Tema ve kendi sorun
-2. 0:30–1:45 · Canlı adreste demo
-3. 1:45–2:45 · En iyi prompt ve bir hata-çözüm
-4. 2:45–3:00 · GitHub ve canlı adres
+| Süre | Bölüm |
+|---|---|
+| 0:00–0:20 | Problem: tema ve kendi sorun |
+| 0:20–0:40 | Kullanıcı hikâyeleri (en önemli 2–3) |
+| 0:40–1:50 | Kabul kriterlerine karşı demo, canlı adreste |
+| 1:50–2:10 | Veri ve varsayımlar |
+| 2:10–2:30 | Riskler ve güvenlik kontrolü |
+| 2:30–2:55 | AI ile çalışma dersleri: en iyi prompt, bir hata-çözüm |
+| 2:55–3:00 | GitHub ve canlı adres |
+
+Ayrıntı ve kabul tablosu: [Final sunumu](../katilimci/final-sunumu.md)
 
 _README: canlı adres, promptlar, hata-çözüm notu · Jüri: ana eğitmen ve 2 grup mentörü_
 

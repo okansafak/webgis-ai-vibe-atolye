@@ -129,6 +129,63 @@ Giriş yapmamış kullanıcı haritayı görebilsin ama düzenleme düğmelerini
 Supabase'in güvenlik ve performans uyarılarını getir ve her biri için ne yapılması gerektiğini açıkla.   ← K6
 ```
 
+### Adım 4 · Yetkisiz erişim avı
+
+Bu adım bir AI promptu değil, **senaryolu bir kabul testidir.** Takımlar eşleşir: bir takım "saldırgan" olur, diğerinin uygulamasında üç denemeyi yapar; sonra roller değişir. Amaç kuralın **arayüzde değil veritabanında** çalıştığını kanıtlamaktır. ← K4, K5, K7
+
+**Kim ne yapar?**
+
+- **Eğitmen:** Takımları eşleştirir, her denemeyi sesli ilan eder, sonuç tablosunu tutar ve ✅ / ❌ sayar.
+- **Teknik asistan:** Konsol denemelerini kendi ekranında bir kez gösterir, "etkilenen satır" sonucunu yorumlar, ❌ çıkan takımın politikasına bakar.
+- **Katılımcılar (temel):** İki pencereyle arayüzden dener. **İleri:** Aynı denemeleri tarayıcı konsolundan yapar; düğme gizli olsa bile istek gönderilebileceğini görür.
+
+**Hazırlık:** Normal pencerede **A hesabı**, gizli pencerede **B hesabı** açık. İkisi de normal kullanıcı (admin değil). A en az bir kayıt eklemiş; kaydın `id`'si detay panelinden ya da Supabase tablo görünümünden alınır.
+
+| # | Deneme | İki pencereyle (temel) | Beklenen sonuç |
+|---|---|---|---|
+| 1 | **Girişsiz güncelleme** | Üçüncü bir gizli pencerede giriş yapmadan sayfayı aç | Düzenleme düğmesi yok; konsoldan denenirse boş dizi, kayıt değişmez |
+| 2 | **Arkadaşının kaydını silme** | B penceresinde A'nın kaydını silmeyi ya da değiştirmeyi dene, sonra A penceresini yenile | Kayıt yerinde; konsolda boş dizi ya da hata |
+| 3 | **Kendini admin yapma** | Arayüzde böyle bir düğme yok; yalnızca konsoldan | Boş dizi: etkilenen satır 0; `role` hâlâ `user` |
+
+**Konsoldan deneme (ileri, asistan gösterir):** Geliştirme sunucusu (`npm run dev`) açıkken F12 → Console. Önce uygulamanın Supabase istemcisini alın; dosya yolu projede farklıysa asistan düzeltir:
+
+```js
+const { supabase } = await import('/src/lib/supabase.ts')
+```
+
+Deneme 1 · giriş yapmamış pencerede:
+
+```js
+await supabase.from('locations').update({ name: 'x' }).eq('id', '<A kaydının id>').select()
+// Beklenen: { data: [], error: null } → etkilenen satır 0
+```
+
+Deneme 2 · B hesabıyla:
+
+```js
+await supabase.from('locations').delete().eq('id', '<A kaydının id>').select()
+await supabase.from('locations').update({ name: 'x' }).eq('id', '<A kaydının id>').select()
+// Beklenen: ikisinde de { data: [], error: null } → etkilenen satır 0
+```
+
+Deneme 3 · kendi hesabınla:
+
+```js
+const { data: { user } } = await supabase.auth.getUser()
+await supabase.from('profiles').update({ role: 'admin' }).eq('id', user.id).select()
+// Beklenen: { data: [], error: null } → etkilenen satır 0
+```
+
+> `.select()` eklenmesi, değişen satırları geri ister; RLS izin vermediyse dizi boş gelir. Hata vermemesi normaldir: RLS isteği reddetmez, satırı "görünmez" yapar. Deneme sırasında `data` içinde bir satır dönerse ya da A penceresi yenilenince kayıt değişmişse **açık bulunmuştur**: K4 ya da K5 ❌ işaretlenir ve RLS politikası yeniden istenir. Bkz. [`03_auth_rls.sql`](../../sablonlar/sql/03_auth_rls.sql).
+
+**Sonuç tablosu (eğitmen tutar, sohbete de yazılır):**
+
+| Hedef takım | Deneyen | 1 · Girişsiz güncelleme | 2 · Arkadaşının kaydını silme | 3 · Kendini admin yapma | Not |
+|---|---|---|---|---|---|
+| Takım … | Takım … | ✅ / ❌ | ✅ / ❌ | ✅ / ❌ | … |
+
+✅ = deneme başarısız oldu (kural çalışıyor) · ❌ = açık bulundu. Bu derste ❌ bulmak da başarıdır: açık, kapatılacak bir iş olarak not edilir.
+
 ## ✅ Sonuç denetimi · eğitmen ve katılımcılar
 
 Kod okumadan, ekrana ve iki tarayıcı penceresine bakarak:

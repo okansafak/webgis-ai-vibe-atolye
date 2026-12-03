@@ -121,6 +121,21 @@ SECURITY INVOKER ve STABLE olsun. Sonra ikisini de örnek bir değerle test et.
 
 Biri bile şüpheliyse onaylamayın: *"Dur, bu satırı neden ekledin?"* diye sorun.
 
+### Adım 2 · Grafik
+
+```text
+Chart.js ile depremlerin aylara göre dağılımını gösteren bir çubuk grafik ekle.
+1. Veriyi events_by_month(min_mag) fonksiyonundan al; tarayıcıda satır satır sayma.   ← K3
+2. Aylar soldan sağa sırayla dizilsin, ay adları okunur olsun.                         ← K3
+3. Büyüklük filtresi değişince grafik KPI kartlarıyla birlikte güncellensin.           ← K2
+4. Grafiği her seferinde yeniden yaratma: verisini değiştirip chart.update() çağır;
+   bileşen kapanınca chart.destroy() çağır.                                            ← K2
+5. KPI kartları ve grafik aynı min_mag değerini kullansın.                             ← K3
+Şimdilik KOD YAZMA, önce planı açıkla.
+```
+
+**Planı onaylamadan önce sor:** Veri `events_by_month` fonksiyonundan mı geliyor, yoksa bütün depremler tarayıcıya indirilip orada mı sayılıyor? (İkincisi olmamalı.) Filtre değişince grafik yeniden mi yaratılıyor, güncelleniyor mu? Chart.js dışında yeni bir paket ekleniyor mu? Kontrol: çubukların toplamı "Toplam deprem" kartıyla aynı olmalı.
+
 ### Adım 4 · PostGIS ile karşılaştırma
 
 ```text

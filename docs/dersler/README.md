@@ -20,7 +20,7 @@ Dört hafta boyunca katılımcılar, Kadıköy Belediyesi için halka açık bir
 
 | Ders | Gün | Konu | Video | Sunum |
 |---|---|---|---|---|
-| 0 | Hafta 0 · Pazar | [Kurulum günü](ders-0-kurulum-gunu.md) | Paket 0 | — |
+| 0 | Hafta 0 · Pazar | [Kurulum günü](ders-0-kurulum-gunu.md) | Paket 0 | [Sunum](../sunumlar/ders-0.html) |
 | 1 | Hafta 1 · Salı | [Proje iskeleti ve ilk harita](ders-1.md) | Paket 1 | [Sunum](../sunumlar/ders-1.html) |
 | 2 | Hafta 1 · Perşembe | [Supabase, MCP ve MVT katmanı](ders-2.md) | Paket 2 | [Sunum](../sunumlar/ders-2.html) |
 | 3 | Hafta 2 · Salı | [Etkileşim, filtre ve öznitelik tablosu](ders-3.md) | Paket 3 | [Sunum](../sunumlar/ders-3.html) |

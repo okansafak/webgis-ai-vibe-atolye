@@ -91,7 +91,7 @@ Kadıköy Belediyesi için halka açık bir kent platformu. Supabase geliştirme
 locations için MVT üreten bir fonksiyon yaz:                                  ← K4
 - z, x, y integer · dönüş tipi bytea
 - ST_TileEnvelope, ST_AsMVTGeom (3857), ST_AsMVT · katman adı 'locations'
-- id, name, category taşı; id'yi feature id olarak ver
+- id, name, category taşı (id uuid olduğu için feature id parametresini kullanma; haritada promoteId: 'id' ile eşleşecek)
 - SECURITY INVOKER ve STABLE                                                  ← K8
 SIRA:
 Migration olarak hazırla, UYGULAMADAN ÖNCE GÖSTER.                            ← K7

@@ -69,6 +69,15 @@ nav:
   - Videolar:
       - Üretim planı: videolar/README.md
       - Senaryolar: videolar/senaryolar.md
+      - "Paket 0": videolar/senaryolar/paket-0.md
+      - "Paket 1": videolar/senaryolar/paket-1.md
+      - "Paket 2": videolar/senaryolar/paket-2.md
+      - "Paket 3": videolar/senaryolar/paket-3.md
+      - "Paket 4": videolar/senaryolar/paket-4.md
+      - "Paket 5": videolar/senaryolar/paket-5.md
+      - "Paket 6": videolar/senaryolar/paket-6.md
+      - "Paket 7": videolar/senaryolar/paket-7.md
+      - "Paket 8": videolar/senaryolar/paket-8.md
   - Kaynaklar:
       - MCP kurulumu: mcp/kurulum.md
       - MCP güvenliği: mcp/guvenlik.md

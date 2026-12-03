@@ -1,6 +1,6 @@
 # Ders 0 · Kurulum günü
 
-> Hafta 0 · Pazar 20:30–22:30 · Yürüten: mentörler · Video: Paket 0
+> Hafta 0 · Pazar 20:30–22:30 · Yürüten: mentörler · Video: Paket 0 · Sunum: [ders-0.html](../sunumlar/ders-0.html)
 > Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
 
 ---
