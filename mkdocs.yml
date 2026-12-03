@@ -51,6 +51,7 @@ nav:
       - Kod inceleme: mentor/kod-inceleme.md
       - Tanınma: mentor/taninma.md
   - Eğitmen:
+      - Kod bilmeyen eğitmen için: egitmen/kod-bilmeyen-egitmen.md
       - Ders öncesi: egitmen/ders-oncesi.md
       - Starter deposu: egitmen/starter-deposu.md
   - Dersler:
