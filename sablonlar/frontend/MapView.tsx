@@ -1,0 +1,68 @@
+// Ders 1–2 · Harita bileşeni iskeleti (referans)
+// Kontrol: useRef, tek seferlik useEffect, temizlikte map.remove(), CSS importu, kabın yüksekliği
+import { useEffect, useRef } from 'react';
+import maplibregl from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { registerSupabaseMvt, locationsSource, locationsLayer } from './supabaseMvt';
+
+registerSupabaseMvt();
+
+type Props = { onSelect?: (props: Record<string, unknown>) => void };
+
+export default function MapView({ onSelect }: Props) {
+  const container = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+
+  useEffect(() => {
+    if (!container.current) return;
+    const map = new maplibregl.Map({
+      container: container.current,
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [29.03, 40.99], // Kadıköy (boylam, enlem)
+      zoom: 13,
+    });
+    mapRef.current = map;
+    map.addControl(new maplibregl.NavigationControl(), 'top-right');
+
+    let hoveredId: string | number | undefined;
+
+    map.on('load', () => {
+      map.addSource('locations', locationsSource);
+      map.addLayer(locationsLayer);
+    });
+
+    map.on('mousemove', 'locations', (e) => {
+      const f = e.features?.[0];
+      if (!f) return;
+      if (hoveredId !== undefined)
+        map.setFeatureState({ source: 'locations', sourceLayer: 'locations', id: hoveredId }, { hover: false });
+      hoveredId = f.id;
+      map.setFeatureState({ source: 'locations', sourceLayer: 'locations', id: hoveredId! }, { hover: true });
+      map.getCanvas().style.cursor = 'pointer';
+    });
+
+    map.on('mouseleave', 'locations', () => {
+      if (hoveredId !== undefined)
+        map.setFeatureState({ source: 'locations', sourceLayer: 'locations', id: hoveredId }, { hover: false });
+      hoveredId = undefined;
+      map.getCanvas().style.cursor = '';
+    });
+
+    map.on('click', 'locations', (e) => {
+      const f = e.features?.[0];
+      if (!f) return;
+      new maplibregl.Popup()
+        .setLngLat(e.lngLat)
+        .setText(`${f.properties?.name ?? ''} · ${f.properties?.category ?? ''}`) // setHTML değil
+        .addTo(map);
+      onSelect?.(f.properties ?? {});
+    });
+
+    return () => {
+      map.remove(); // temizlik: olmazsa geliştirmede haritalar üst üste oluşur
+      mapRef.current = null;
+    };
+  }, []);
+
+  return <div ref={container} style={{ position: 'absolute', inset: 0 }} />;
+}

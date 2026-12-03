@@ -1,0 +1,58 @@
+# 🔌 MCP kurulumu
+
+MCP (Model Context Protocol), AI asistanının Supabase ve Cloudflare'de araç çalıştırmasını sağlar. Atölyede panelde tıklanarak ya da terminalde yazılarak yapılan tekrarlı işler AI'a MCP üzerinden yaptırılır.
+
+## Hangi işi MCP yapar?
+
+| İş | MCP ile | Sunucu | Ders |
+|---|---|---|---|
+| PostGIS'i açmak, tablo oluşturmak | AI SQL'i migration olarak hazırlar, sen okuyup onaylarsın | Supabase | 2 |
+| Veriyi kontrol etmek | Salt okunur sorgu: kayıt sayısı, geometri tipi, SRID | Supabase | 2 |
+| MVT ve istatistik fonksiyonları | Migration + test sorgusu | Supabase | 2, 4, 5 |
+| RLS ve güvenlik denetimi | Politikalar migration olarak; ardından Supabase güvenlik uyarıları | Supabase | 7 |
+| Veritabanı ve API hataları | Son hatalı isteklerin logları | Supabase | 8 |
+| Build durumu | Son build başarılı mı, hata nerede? | Cloudflare Builds | 8 |
+| Canlı uygulamadaki hatalar | Logları ve istatistikleri getir | Cloudflare Observability | 8 |
+
+**Elle kalacak işler:** hesap açmak, MCP bağlantısını ilk kez onaylamak, Google Cloud Console'da OAuth istemcisi oluşturmak, anahtarları `.env` dosyasına koymak.
+
+## Örnek yapılandırma
+
+```json
+{
+  "mcpServers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=<GELISTIRME_PROJE_ID>"
+    },
+    "cloudflare-builds": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://builds.mcp.cloudflare.com/mcp"]
+    },
+    "cloudflare-observability": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://observability.mcp.cloudflare.com/mcp"]
+    }
+  }
+}
+```
+
+- `project_ref` parametresi MCP'yi **tek bir projeye** kısıtlar. Bu parametre olmadan MCP hesaptaki bütün projelere erişir.
+- Uzak MCP'yi doğrudan destekleyen istemcilerde Cloudflare adresleri `mcp-remote` olmadan eklenebilir.
+- Araç gruplarını daraltmak (`features`) ve salt okunur mod (`read_only=true`) için Supabase belgelerindeki URL oluşturucuyu kullanın.
+
+## Test
+
+AI asistanına sor:
+
+```text
+Veritabanımda hangi tablolar var? MCP araçlarını kullan.
+```
+
+Liste dönüyorsa bağlantı hazır. Dönmüyorsa: bağlantıyı yeniden yetkilendir, istemciyi yeniden başlat, `project_ref` değerini kontrol et.
+
+## Kaynaklar
+
+- [Supabase MCP belgeleri](https://supabase.com/docs/guides/ai-tools/mcp)
+- [supabase/mcp (GitHub)](https://github.com/supabase/mcp)
+- [Cloudflare MCP sunucuları (GitHub)](https://github.com/cloudflare/mcp-server-cloudflare)

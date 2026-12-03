@@ -1,0 +1,76 @@
+site_name: OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+site_description: Katılımcılar, mentörler ve eğitmenler için atölye el kitabı
+repo_url: https://github.com/opengisturkiye/opengis-webgis-atolye
+docs_dir: docs
+theme:
+  name: material
+  language: tr
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  palette:
+    primary: orange
+    accent: green
+  font:
+    text: Poppins
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
+  - pymdownx.details
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Ana sayfa: index.md
+  - Genel:
+      - Program: genel/program.md
+      - Proje modeli: genel/proje-modeli.md
+      - Mimari: genel/mimari.md
+      - Sözlük: genel/sozluk.md
+  - Katılımcı:
+      - Başlarken: katilimci/baslarken.md
+      - Haftalık akış: katilimci/haftalik-akis.md
+      - Ödev teslimi: katilimci/odev-teslim.md
+      - Değerlendirme: katilimci/degerlendirme.md
+      - Final sunumu: katilimci/final-sunumu.md
+      - SSS: katilimci/sss.md
+  - Mentör:
+      - Roller: mentor/rol-ve-sorumluluklar.md
+      - Hazırlık: mentor/hazirlik.md
+      - Pazar oturumu: mentor/pazar-oturumu.md
+      - Kod inceleme: mentor/kod-inceleme.md
+      - Tanınma: mentor/taninma.md
+  - Eğitmen:
+      - Ders öncesi: egitmen/ders-oncesi.md
+      - Starter deposu: egitmen/starter-deposu.md
+  - Dersler:
+      - Genel bakış: dersler/README.md
+      - "Ders 0 · Kurulum günü": dersler/ders-0-kurulum-gunu.md
+      - "Ders 1 · Proje iskeleti": dersler/ders-1.md
+      - "Ders 2 · Supabase, MCP, MVT": dersler/ders-2.md
+      - "Ders 3 · Etkileşim": dersler/ders-3.md
+      - "Ders 4 · Dashboard ve buffer": dersler/ders-4.md
+      - "Ders 5 · Zaman serisi": dersler/ders-5.md
+      - "Ders 6 · 3D ve Story Map": dersler/ders-6.md
+      - "Ders 7 · Auth ve RLS": dersler/ders-7.md
+      - "Ders 8 · Deploy": dersler/ders-8.md
+      - Sunumlar: sunumlar/index.html
+  - Videolar:
+      - Üretim planı: videolar/README.md
+      - Senaryolar: videolar/senaryolar.md
+  - Kaynaklar:
+      - MCP kurulumu: mcp/kurulum.md
+      - MCP güvenliği: mcp/guvenlik.md
+      - Prompt kütüphanesi: promptlar/README.md
+      - Veri setleri: veri/veri-setleri.md
+      - Sorun giderme: sorun-giderme/README.md
