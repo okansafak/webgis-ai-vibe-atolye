@@ -70,6 +70,28 @@ td.b{font-weight:600;color:#2B2522}
 .hwi p{font-size:34px;color:#2B2522}
 .meta{font-size:26px;font-weight:600;color:#157A07}
 
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
 #hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
 @media print{
@@ -86,30 +108,48 @@ td.b{font-weight:600;color:#2B2522}
 <section id="cover" class="cover" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
 <img class="logo-big" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
-<p class="eyebrow">Hafta 4 · Perşembe · 20:30–22:00</p>
+<p class="eyebrow">Hafta 4 · Perşembe · 20:30–22:00 · Sprint 4</p>
 <h1>Ders 8</h1>
 <p class="subtitle">Deploy ve final hazırlığı</p>
 <p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
-<aside>Son ders: uygulamayı yayına alıyoruz ve final sunumuna hazırlanıyoruz.</aside>
+<aside>Son ders: uygulamayı yayına alıyoruz ve final sunumuna hazırlanıyoruz. Bugün projenin canlıya geçiş günü; gelecek haftaki final, belediyeyle yapılan kabul toplantısı.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 4, ikinci gün</p><h2>Canlıya geçiş günü</h2></div>
+<p class="note">Kadıköy Kent Platformu'nun son iş günü. Uygulama bizim bilgisayarımızda çalışıyor, güvenlik kuralları yerinde. Ama belediye için bir uygulama ancak herkesin açabildiği bir adreste çalıştığında teslim edilmiş sayılır.</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: gereksinimi yazar, planı onaylar, sonucu denetler</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: planı ve kodu üretir</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Teknik asistan</h3><p>Teknik lider: hataları okur, gerekirse ekranı devralır</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri: kendi uygulamanızı kontrol listesiyle yayına alırsınız</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: kontrol listesiyle yayına çıkmış, gizli anahtarı sızmamış bir uygulama ve kabul toplantısına hazırlık.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
+<p class="pg">02</p>
+<aside>"Bilgisayarımda çalışıyor" teslim değildir; vatandaşın telefonunda açılan adres teslimdir. Bugün yayına çıkıyoruz, gizli anahtarın sızmadığını doğruluyoruz ve finale, yani kabul toplantısına hazırlanıyoruz.</aside>
 </section>
 
 <section id="akis" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Bu akşam</p><h2>Dersin akışı</h2></div>
 <div class="row">
-<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Deploy kontrol listesi</h3></div>
-<div class="tcard"><p class="num">02</p><p class="min">05–12 dk</p><h3>Paket 8 özeti</h3></div>
-<div class="tcard live"><p class="num">03</p><p class="min">12–25 dk</p><h3>Build ve kontrol</h3></div>
-<div class="tcard live"><p class="num">04</p><p class="min">25–45 dk</p><h3>İlk deploy</h3></div>
-<div class="tcard live"><p class="num">05</p><p class="min">45–60 dk</p><h3>Otomatik yayın</h3></div>
-<div class="tcard live"><p class="num">06</p><p class="min">60–72 dk</p><h3>MCP ile kontrol</h3></div>
-<div class="tcard live"><p class="num">07</p><p class="min">72–85 dk</p><h3>Sunum provası</h3></div>
+<div class="tcard"><p class="num">01</p><p class="min">00–07 dk</p><h3>Kontrol listesi ve Paket 8 özeti</h3><p class="who">🎤 Dört fikir · 🛠️ Cloudflare giriş sorunları</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">07–12 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard live"><p class="num">03</p><p class="min">12–25 dk</p><h3>Build ve kontrol</h3><p class="who">🎤 Taramayı okur · 🛠️ Build hataları</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">25–45 dk</p><h3>İlk deploy</h3><p class="who">🎤 Telefondan açtırır (K1) · 🛠️ wrangler</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">45–60 dk</p><h3>Otomatik yayın</h3><p class="who">🎤 K2, K4 · 🛠️ VITE_ ve yönlendirme</p></div>
+<div class="tcard live"><p class="num">06</p><p class="min">60–72 dk</p><h3>MCP ile kontrol</h3><p class="who">🎤 "Logda ne yazıyor?" · 🛠️ Hatayı hazırlar</p></div>
+<div class="tcard live"><p class="num">07</p><p class="min">72–85 dk</p><h3>Sunum provası</h3><p class="who">🎤 Süreyi tutar · 🛠️ Canlı adres açık mı</p></div>
+<div class="tcard"><p class="num">08</p><p class="min">85–90 dk</p><h3>Final hazırlığı</h3><p class="who">🎤 Final formatı · 🛠️ Listeyi mentörlere</p></div>
 </div>
-<p class="note">Turuncu: slayt · Yeşil: canlı uygulama. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<p class="note">Turuncu: slayt · Yeşil: canlı uygulama · Mor: sahadan vaka. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
-<p class="pg">02</p>
-<aside>Akışı kısaca okuyun. Slayt bölümleri kısa, asıl zaman canlı uygulamada.</aside>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. 🎤 eğitmenin, 🛠️ teknik asistanın görevi. Asıl zaman canlı uygulamada; Cloudflare giriş sorunu olanları teknik asistan alt odaya alır.</aside>
 </section>
 
 <section id="cikis" class="orange" data-transition="fade">
@@ -120,19 +160,54 @@ td.b{font-weight:600;color:#2B2522}
 <aside>Dersin sonunda herkesin ekranında ne olacağını net söyleyin. Çıkış kriteri karşılanmadıysa Pazar kliniğine not düşülür.</aside>
 </section>
 
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir belediye bilgi işlem sorumlusu olarak</b>, platformun herkese açık bir adreste çalışmasını ve her güncellemenin kontrollü biçimde yayına çıkmasını istiyorum, <b>böylece</b> kabul toplantısında vatandaşın göreceği sistemi gösterebilir ve hiçbir gizli anahtarın sızmadığından emin olabilirim.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1</td><td>Canlı adres telefonda açılıyor, veriler görünüyor</td><td>Linki telefondan aç: harita ve katmanlar ekranda</td></tr>
+<tr><td class="b">K2</td><td>Canlıda giriş çalışıyor, localhost'a dönmüyor</td><td>Giriş yap: adres çubuğu yine canlı adreste</td></tr>
+<tr><td class="b">K3</td><td>Alt sayfa yenilenince hata vermiyor</td><td>/story sayfasını yenile: 404 yok</td></tr>
+<tr><td class="b">K4</td><td>Her push otomatik yayına çıkıyor</td><td>Küçük bir değişikliği push et, canlıda gör</td></tr>
+<tr><td class="b">K5</td><td>Repoda gizli anahtar ve .env yok</td><td>GitHub dosya listesinde .env yok, AI taraması temiz</td></tr>
+<tr><td class="b">K6</td><td>Canlı uygulama doğru Supabase projesine bağlı</td><td>Canlıdan kayıt ekle, doğru projenin tablosunda gör</td></tr>
+</table>
+<p class="meta">K7 · 3 dakikalık sunum taslağı hazır: README'de canlı adres ve sunum akışı yazılı.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. K1–K3 üç klasik hatayı ekrandan yakalar; K5 ve K6 sahadan vakanın dersidir. K7 sunum taslağı, finalin ön koşulu.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Canlı sistem test veritabanına yazdı"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir kamu kurumu için başvuru ve harita uygulaması (2020'lerin başı).</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>Belirli bir günde canlıya geçiş: başvurular ilk günden gerçek veritabanına kaydedilecekti.</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>Test ortamının adresi ve anahtarı uygulamada unutulmuştu. Başvurular gece sıfırlanan test veritabanına yazıldı; bir kısmı vatandaşlara yeniden girdirildi.</p></div>
+<div class="card hl"><h3>Ders</h3><p>Canlıya geçiş kontrol listesiyle yapılır. Anahtarlar ortam değişkenine, gizli anahtar asla repoya; ilk iş canlıdan bir kayıt girip doğru yere düştüğünü görmek. K5 ve K6 bu yüzden var.</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
+<p class="pg">06</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Örnek vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Şablon: Kod bilmeyen eğitmen rehberi.</aside>
+</section>
+
 <section id="ozet" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Paket 8 · videolardan</p><h2>Dört fikir</h2></div>
 <div class="grid2">
-<div class="card"><h3>VITE_ herkese açıktır</h3><p>Anon key sorun değil, gizli anahtar asla.</p></div>
-<div class="card"><h3>SPA yönlendirmesi</h3><p>not_found_handling: single-page-application</p></div>
-<div class="card"><h3>Üç klasik hata</h3><p>Boş harita, localhost'a dönen giriş, yenilemede 404.</p></div>
-<div class="card"><h3>Loglar MCP'den</h3><p>Builds, Observability ve Supabase.</p></div>
+<div class="card"><h3>Tarayıcıya giden her şey açıktır <span class="tn">teknik not</span></h3><p>Anon key sorun değil, gizli anahtar asla. VITE_ ile başlayan her değişken tarayıcıya gömülür.</p></div>
+<div class="card"><h3>SPA yönlendirmesi <span class="tn">teknik not</span></h3><p>not_found_handling: single-page-application. Alt sayfalar yenilenince de açılır.</p></div>
+<div class="card"><h3>Üç klasik hata</h3><p>Boş harita, localhost'a dönen giriş, yenilemede 404. Üçü de K1–K3 ile ekrandan yakalanır.</p></div>
+<div class="card"><h3>Loglar MCP'den</h3><p>Builds, Observability ve Supabase. Hata olunca AI'a "logda ne yazıyor?" diye sorulur.</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
-<p class="pg">04</p>
-<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. Konu anlatımı videoda; burada tekrar etmeyin.</aside>
+<p class="pg">07</p>
+<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. "Teknik not" kartlarını teknik asistan bir cümleyle açıklayabilir. Konu anlatımı videoda; burada tekrar etmeyin.</aside>
 </section>
 
 <section id="adimlar" data-transition="fade">
@@ -147,66 +222,128 @@ td.b{font-weight:600;color:#2B2522}
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
-<p class="pg">05</p>
-<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız lesson-8-step-K branch'ine geçin.</aside>
+<p class="pg">08</p>
+<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız teknik asistan lesson-8-step-K dalına geçer.</aside>
 </section>
 
 <section id="prompt" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Ana prompt · Prompt 9a</p><h2>Deploy öncesi kontrol</h2></div>
+<div class="head"><p class="eyebrow">Ana prompt · Prompt 9a</p><h2>Önce tara, sonra yayınla</h2></div>
 <div class="prompt">
 <p>React + Vite + Supabase uygulamamı Cloudflare Workers Static Assets ile yayınlayacağım.</p>
 <p>KOD DEĞİŞTİRMEDEN önce kontrol listesi çıkar ve depoyu tara:</p>
-<p>- Kaynak kodda gizli anahtar var mı? .env .gitignore'da mı?</p>
-<p>- Sadece VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY mi kullanılıyor?</p>
-<p>- npm run build hatasız mı?</p>
-<p>- /story gibi alt sayfalar yenilenince çalışacak mı?</p>
+<p>- Kaynak kodda gizli anahtar var mı? .env .gitignore'da mı? <span class="kk">← K5</span></p>
+<p>- Sadece VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY mi kullanılıyor? <span class="kk">← K5, K6</span></p>
+<p>- npm run build hatasız mı? <span class="kk">← K1</span></p>
+<p>- /story gibi alt sayfalar yenilenince çalışacak mı? <span class="kk">← K3</span></p>
 <p class="c">Sonra</p>
-<p>wrangler.jsonc: assets.directory './dist', not_found_handling 'single-page-application'</p>
+<p>wrangler.jsonc: assets.directory './dist', not_found_handling 'single-page-application' <span class="kk">← K3</span></p>
 </div>
-<p class="note">Canlı gösterim: build ortam değişkenini bilerek silin ve hatayı Cloudflare Builds MCP ile bulun.</p>
+<p class="note">Canlı gösterim: build ortam değişkenini bilerek silin ve hatayı Cloudflare Builds MCP ile bulun. ← açıklamaları yapıştırırken silinebilir.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
-<p class="pg">06</p>
-<aside>Promptun tam metni canlı ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
+<p class="pg">09</p>
+<aside>Her satırın hangi kabul kriterine karşılık geldiğini sesli eşleştirin. AI'ın tarama sonucunu sesli okuyun. Promptun tam metni ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
 </section>
 
-<section id="inceleme" class="cream" data-transition="fade">
+<section id="prompt2" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Kod inceleme</p><h2>AI çıktısında neye bakıyoruz?</h2></div>
+<div class="head"><p class="eyebrow">Adım 2 ve Adım 4 · promptlar</p><h2>Deploy et, sonra logları oku</h2></div>
+<div class="prompt">
+<p class="c">Adım 2 · İlk deploy</p>
+<p>Depoya wrangler.jsonc ekle: assets.directory './dist', not_found_handling 'single-page-application'. <span class="kk">← K3</span></p>
+<p>Sonra wrangler ile deploy et. <span class="kk">← K1</span></p>
+<p class="c">Adım 4 · MCP ile kontrol</p>
+<p>Cloudflare Builds MCP ile son build'in durumunu getir. Başarısızsa logdaki hatayı açıkla. <span class="kk">← K4</span></p>
+<p>Observability MCP ile canlı uygulamadaki son hataları getir. <span class="kk">← K1</span></p>
+<p>Supabase MCP ile son 10 dakikadaki hatalı API isteklerini getir. <span class="kk">← K2, K6</span></p>
+</div>
+<div class="callout"><p>Adım 4 yalnızca okuma adımıdır. AI yeniden deploy, ayar değişikliği ya da SQL önerirse durun ve teknik asistana sorun.</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
+<p class="pg">10</p>
+<aside>Adım 2'de canlı adresi herkese telefondan açtırın (K1). Adım 4'te teknik asistan build değişkenini bilerek silip hatayı hazırlar; siz yalnızca "logda ne yazıyor?" diye sorun.</aside>
+</section>
+
+<section id="onay" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Deploy'u onaylamadan önce</p><h2>Proje yöneticisi soruları</h2></div>
 <div class="checklist">
-<div class="ck"><p>Kaynak kodda ve dist/ içinde gizli anahtar yok</p></div>
-<div class="ck"><p>Cloudflare build ayarlarında iki VITE_ değişkeni var</p></div>
-<div class="ck"><p>Canlı adres Supabase yönlendirme listesinde</p></div>
-<div class="ck"><p>/story sayfası yenilenince 404 vermiyor</p></div>
+<div class="ck"><p><b>Gizli anahtar bulundu mu?</b> Bulunduysa deploy durur; önce anahtar koddan çıkarılır.</p></div>
+<div class="ck"><p><b>Service role key geçiyor mu?</b> SERVICE, SECRET gibi bir ad, özellikle VITE_ ile, görürseniz durun.</p></div>
+<div class="ck"><p><b>Hangi proje, hangi hesap?</b> VITE_SUPABASE_URL doğru projede mi, Cloudflare hesabı sizin mi?</p></div>
+<div class="ck"><p><b>Kapsam dışı değişiklik var mı?</b> Değişmesi beklenen tek dosya wrangler.jsonc.</p></div>
+<div class="ck"><p><b>Silme var mı?</b> Dosya, dal ya da Cloudflare uygulaması silinecekse önce nedenini sorun.</p></div>
+</div>
+<div class="callout"><p>Tarayıcıda yalnızca anon key bulunur. Teknik asistan "tamam" demeden deploy edilmez.</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
+<p class="pg">11</p>
+<aside>AI'ın tarama sonucunu ve önerdiği değişiklikleri ekranda sesli okuyun. Bu soruların hiçbiri kod bilgisi gerektirmez. Son onay teknik asistanda.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim</p><h2>Teslim edileni kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1</b> Canlı adres telefonda açılıyor, veriler görünüyor</p></div>
+<div class="ck"><p><b>K2–K3</b> Giriş sonrası canlı adreste; /story yenilenince 404 yok</p></div>
+<div class="ck"><p><b>K4</b> Son push birkaç dakikada canlıda</p></div>
+<div class="ck"><p><b>K5</b> GitHub'da .env yok, AI taraması temiz</p></div>
+<div class="ck"><p><b>K6</b> Canlıdan eklenen kayıt doğru projede</p></div>
+<div class="ck"><p><b>K7</b> README'de canlı adres ve sunum akışı</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
+<div class="ck g"><p>Kaynak kodda ve dist/ içinde gizli anahtar yok</p></div>
+<div class="ck g"><p>Cloudflare build ayarlarında iki VITE_ değişkeni var</p></div>
+<div class="ck g"><p>Canlı adres Supabase yönlendirme listesinde</p></div>
+<div class="ck g"><p>/story sayfası yenilenince 404 vermiyor</p></div>
+</div>
 </div>
 <div class="callout"><p>Canlı adresinde haritanı görenler linki sohbete bıraksın.</p></div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
-<p class="pg">07</p>
-<aside>Bir gönüllünün ekranında bu listeyi birlikte yürütün.</aside>
+<p class="pg">12</p>
+<aside>Sol sütunu kod okumadan, telefona ve tarayıcıya bakarak bir gönüllünün ekranında birlikte yürütün. Sağ sütunu teknik asistan kendi ekranında kontrol eder ve sonucu bir cümleyle söyler.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Dersteki adımları kendi deponda tamamla, canlı adresini sohbete bırak.</p><p class="meta">Başarı: K1–K7 karşılandı</p></div>
+<div class="card hl"><h3>İleri</h3><p>Kendi projen için bir canlıya geçiş kontrol listesini kabul kriteri biçiminde ("Kriter · Nasıl kontrol edilir?") README'ye yaz, sonra bir takım arkadaşının canlı adresinde uygula: kabul toplantısı provası.</p><p class="meta">Başarı: liste README'de; arkadaşının uygulamasında en az bir ❌ bulundu ya da hepsinin ✅ olduğu belgelendi</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
+<p class="pg">13</p>
+<aside>Temel görevi bitirenler ileri göreve geçer. İleri görevde asıl beceri kod değil, başkasının teslimatını kabul kriterleriyle denetlemek: finaldeki jürinin yapacağı iş.</aside>
 </section>
 
 <section id="hatalar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık hatalar</h2></div>
-<table>
-<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th></tr>
-<tr><td class="b">Canlıda harita boş</td><td>Build sırasında VITE_ değişkenleri yok</td><td>Build ayarlarına ekle, yeniden build</td></tr>
-<tr><td class="b">Giriş sonrası localhost</td><td>Canlı adres yönlendirme listesinde yok</td><td>URL Configuration'a ekle</td></tr>
-<tr><td class="b">Yenilemede 404</td><td>SPA ayarı eksik</td><td>not_found_handling</td></tr>
-<tr><td class="b">wrangler login açılmıyor</td><td>Tarayıcı izni ya da kurumsal ağ</td><td>API token ile giriş</td></tr>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">Canlıda harita boş</td><td>Build sırasında VITE_ değişkenleri yok</td><td>Build ayarlarına ekle, yeniden build</td><td>🛠️</td></tr>
+<tr><td class="b">Giriş sonrası localhost</td><td>Canlı adres yönlendirme listesinde yok</td><td>URL Configuration'a ekle</td><td>🛠️</td></tr>
+<tr><td class="b">Yenilemede 404</td><td>SPA ayarı eksik</td><td>not_found_handling</td><td>🛠️</td></tr>
+<tr><td class="b">wrangler login açılmıyor</td><td>Tarayıcı izni ya da kurumsal ağ</td><td>API token ile giriş</td><td>🛠️ / 🧑‍🏫</td></tr>
+<tr><td class="b">AI service role key'i Cloudflare'e ya da VITE_ değişkenine eklemek istedi</td><td>Canlıdaki izin hatası kolay yoldan çözülmeye çalışılıyor</td><td>Reddedin: tarayıcıda yalnızca anon key, yetkiyi RLS verir</td><td>🎤</td></tr>
+<tr><td class="b">AI .env'i commit etmek ya da .gitignore'dan çıkarmak istedi</td><td>Build değişkenleri yanlış yere konuyor</td><td>Reddedin: değişkenler Cloudflare build ayarlarına</td><td>🎤</td></tr>
 </table>
-<p class="note">B planı: <b>lesson-8-done</b> branch'i. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<p class="note">B planı: 3 dakikayı geçerse <b>lesson-8-step-K</b>, dersin sonu <b>lesson-8-done</b>. Çözülmeyen hata Pazar kliniğine kalır.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
-<p class="pg">08</p>
-<aside>Bu tabloyu ders sırasında hata çıktığında açın; baştan anlatmaya gerek yok.</aside>
+<p class="pg">14</p>
+<aside>Bu tabloyu ders sırasında hata çıktığında açın. 🛠️ satırları teknik asistan, 🧑‍🏫 mentör, 🎤 satırları eğitmen çözer. Son iki satır güvenlik: AI ısrar etse de reddedin.</aside>
 </section>
 
 <section id="kapanis" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Final · Hafta 5 · Salı ve Perşembe 20:30</p><h2>3 dakikada uygulaman</h2></div>
+<div class="head"><p class="eyebrow">Final · Hafta 5 · Salı ve Perşembe 20:30</p><h2>Kabul toplantısı: 3 dakikada uygulaman</h2></div>
+<p class="note">Jüri, kullanıcı hikâyelerinizin ve kabul kriterlerinizin canlı adreste karşılandığını görmek ister.</p>
 <div class="hw">
 <div class="hwi"><p class="n">1</p><p>0:00–0:30 · Tema ve kendi sorun</p></div>
 <div class="hwi"><p class="n">2</p><p>0:30–1:45 · Canlı adreste demo</p></div>
@@ -216,8 +353,8 @@ td.b{font-weight:600;color:#2B2522}
 <p class="meta">README: canlı adres, promptlar, hata-çözüm notu · Jüri: ana eğitmen ve 2 grup mentörü</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 8</p>
-<p class="pg">09</p>
-<aside>Kapanış: soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
+<p class="pg">15</p>
+<aside>Kapanış: final formatını anlatın, soruları alın. Canlı adresi olmayanların listesi mentörlere iletilir. Dört haftalık sprintin sonu: teşekkürler.</aside>
 </section>
 
 </div>

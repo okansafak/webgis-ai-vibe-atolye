@@ -70,6 +70,28 @@ td.b{font-weight:600;color:#2B2522}
 .hwi p{font-size:34px;color:#2B2522}
 .meta{font-size:26px;font-weight:600;color:#157A07}
 
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
 #hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
 @media print{
@@ -86,30 +108,48 @@ td.b{font-weight:600;color:#2B2522}
 <section id="cover" class="cover" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
 <img class="logo-big" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
-<p class="eyebrow">Hafta 1 · Salı · 20:30–22:00</p>
+<p class="eyebrow">Hafta 1 · Salı · 20:30–22:00 · Sprint 1</p>
 <h1>Ders 1</h1>
 <p class="subtitle">Proje iskeleti ve ilk harita</p>
 <p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
-<aside>Hoş geldiniz. Dört hafta boyunca her hafta aynı uygulamaya yeni bir kat ekleyeceğiz. Bu akşam iskeleti kuruyoruz.</aside>
+<aside>Hoş geldiniz. Dört hafta boyunca bir proje ekibiyiz: her hafta bir sprint, her sprintte aynı uygulamaya yeni bir kat. Bu akşam projenin başlangıç toplantısı.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 1, ilk gün</p><h2>Kadıköy Kent Platformu</h2></div>
+<p class="note">Kadıköy Belediyesi; yeşil alanları, deprem verisini ve binaları tek bir web haritasında gösteren halka açık bir uygulama istiyor. Bu dört haftada projenin ekibi sizsiniz.</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: gereksinimi yazar, planı onaylar, sonucu denetler</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: planı ve kodu üretir</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Teknik asistan</h3><p>Teknik lider: hataları okur, gerekirse ekranı devralır</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri: kendi deponuzda aynı adımları yürütürsünüz</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: veri yok, ama harita açılıyor ve ekranın düzeni belli.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
+<p class="pg">02</p>
+<aside>Proje ekibi benzetmesini açıkça söyleyin: "Ben kod yazmıyorum, siz de çoğunlukla yazmayacaksınız. İyi bir şartname yazıp teslim edileni denetlemeyi öğreneceğiz."</aside>
 </section>
 
 <section id="akis" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Bu akşam</p><h2>Dersin akışı</h2></div>
 <div class="row">
-<div class="tcard"><p class="num">01</p><p class="min">00–10 dk</p><h3>Hoş geldiniz ve atölye modeli</h3></div>
-<div class="tcard"><p class="num">02</p><p class="min">10–20 dk</p><h3>Paket 1 özeti</h3></div>
-<div class="tcard live"><p class="num">03</p><p class="min">20–30 dk</p><h3>Plan iste</h3></div>
-<div class="tcard live"><p class="num">04</p><p class="min">30–50 dk</p><h3>Kodu üret ve çalıştır</h3></div>
-<div class="tcard live"><p class="num">05</p><p class="min">50–60 dk</p><h3>Commit ve push</h3></div>
-<div class="tcard live"><p class="num">06</p><p class="min">60–80 dk</p><h3>Kod inceleme</h3></div>
-<div class="tcard"><p class="num">07</p><p class="min">80–90 dk</p><h3>Perşembe'ye hazırlık</h3></div>
+<div class="tcard"><p class="num">01</p><p class="min">00–10 dk</p><h3>Hoş geldiniz ve atölye modeli</h3><p class="who">🎤 Proje ekibi benzetmesi</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">10–15 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard"><p class="num">03</p><p class="min">15–20 dk</p><h3>Paket 1 özeti</h3><p class="who">🎤 Dört fikir</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">20–30 dk</p><h3>Gereksinim → plan</h3><p class="who">🎤 Planı okur · 🛠️ Not geçer</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">30–50 dk</p><h3>Kodu üret ve çalıştır</h3><p class="who">🎤 ✅/❌ sayar · 🛠️ Hataları çözer</p></div>
+<div class="tcard live"><p class="num">06</p><p class="min">50–60 dk</p><h3>Commit ve push</h3><p class="who">🎤 "Neyi değiştirdin?" · 🛠️ Komutlar</p></div>
+<div class="tcard live"><p class="num">07</p><p class="min">60–80 dk</p><h3>Sonuç denetimi</h3><p class="who">🎤 K1–K6 · 🛠️ Teknik kontrol</p></div>
+<div class="tcard"><p class="num">08</p><p class="min">80–90 dk</p><h3>Perşembe'ye hazırlık</h3><p class="who">🎤 Ödev</p></div>
 </div>
-<p class="note">Turuncu: slayt · Yeşil: canlı uygulama. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<p class="note">Turuncu: slayt · Yeşil: canlı uygulama · Mor: sahadan vaka. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
-<p class="pg">02</p>
-<aside>Akışı kısaca okuyun. Slayt bölümleri kısa, asıl zaman canlı uygulamada.</aside>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. 🎤 eğitmenin, 🛠️ teknik asistanın görevi. Asıl zaman canlı uygulamada.</aside>
 </section>
 
 <section id="cikis" class="orange" data-transition="fade">
@@ -120,34 +160,68 @@ td.b{font-weight:600;color:#2B2522}
 <aside>Dersin sonunda herkesin ekranında ne olacağını net söyleyin. Çıkış kriteri karşılanmadıysa Pazar kliniğine not düşülür.</aside>
 </section>
 
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir belediye çalışanı olarak</b>, platformu açtığımda Kadıköy'ü ortalayan bir harita ve katmanlar, arama ve detay için ayrılmış alanlar görmek istiyorum, <b>böylece</b> sonraki sprintlerde gelecek verinin nereye yerleşeceğini şimdiden onaylayabilirim.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1</td><td>Harita tam ekran, merkezi Kadıköy</td><td>Moda ve Kadıköy iskelesi ekranda</td></tr>
+<tr><td class="b">K2</td><td>Altlık anahtarsız ve atıflı</td><td>Sağ altta © OpenStreetMap atfı</td></tr>
+<tr><td class="b">K3</td><td>Katman paneli, arama, detay paneli var</td><td>Üç alan ekranda, boş olmaları normal</td></tr>
+<tr><td class="b">K4</td><td>Pencere küçülünce düzen bozulmuyor</td><td>Tarayıcıyı daralt, harita kaybolmuyor</td></tr>
+<tr><td class="b">K5</td><td>Kod GitHub'da</td><td>Depo sayfasında ilk commit</td></tr>
+<tr><td class="b">K6</td><td>Kapsam dışı bir şey eklenmemiş</td><td>Veritabanı, giriş ekranı vb. yok</td></tr>
+</table>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. Promptu göstermeden önce "dersin sonunda neyi kontrol edeceğiz?" sorusunun cevabı bu tablo.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Harita olsun yeter"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir il belediyesi için kent rehberi (2010'ların ortası).</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>Şartnamede tek satır vardı: "Web tabanlı harita uygulaması."</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>Üç ay sonra masaüstü bir görüntüleyici teslim edildi; belediye vatandaşın telefondan kullanacağı bir uygulama bekliyordu. Sonuç: ikinci ihale.</p></div>
+<div class="card hl"><h3>Ders</h3><p>Belirsiz gereksinimin boşluklarını AI da kendi tahminiyle doldurur. Promptta "responsive" ve "henüz veritabanı bağlama" satırları bu yüzden var.</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
+<p class="pg">06</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Örnek vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Şablon: Kod bilmeyen eğitmen rehberi.</aside>
+</section>
+
 <section id="ozet" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Paket 1 · videolardan</p><h2>Dört fikir</h2></div>
 <div class="grid2">
-<div class="card"><h3>8 adımlı döngü</h3><p>Problemi tanımla, kodu oku, çalıştır, test et, commit et.</p></div>
-<div class="card"><h3>Promptun 5 parçası</h3><p>Rol, bağlam, gereksinimler, kısıtlar, çıktının biçimi.</p></div>
-<div class="card"><h3>Git geri alma tuşun</h3><p>Denemeden önce commit, çalışınca yine commit.</p></div>
-<div class="card"><h3>Harita React'in dışında</h3><p>useRef + useEffect, temizlikte map.remove().</p></div>
+<div class="card"><h3>8 adımlı döngü</h3><p>Problemi tanımla, gereksinimi yaz, promptla üret, değişikliği oku (gerekirse AI'a açıklat), çalıştır, test et, hatayı AI'a geri ver, commit et.</p></div>
+<div class="card"><h3>Promptun 5 parçası = gereksinim belgesi</h3><p>Rol, bağlam, gereksinimler, kısıtlar, çıktının biçimi.</p></div>
+<div class="card"><h3>Git geri alma tuşun</h3><p>Denemeden önce commit, çalışınca yine commit. Bozulursa bir önceki kayda dönülür.</p></div>
+<div class="card"><h3>Harita ayrı bir parça <span class="tn">teknik not</span></h3><p>Harita React'in dışında yaşar: useRef + useEffect, temizlikte map.remove().</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
-<p class="pg">04</p>
-<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. Konu anlatımı videoda; burada tekrar etmeyin.</aside>
+<p class="pg">07</p>
+<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. "Teknik not" kartını teknik asistan bir cümleyle açıklayabilir.</aside>
 </section>
 
 <section id="adimlar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Canlı uygulama</p><h2>Bugün birlikte</h2></div>
 <div class="steps">
-<div class="step"><p class="n">1</p><div class="st"><p class="t">Plan iste</p><p class="d">Prompt 1a: kod yok, sadece klasör yapısı ve bileşenler</p></div><p class="tag">20–30 dk</p></div>
+<div class="step"><p class="n">1</p><div class="st"><p class="t">Gereksinim → plan</p><p class="d">Prompt 1a: kod yok, sadece klasör yapısı ve bileşenler. Plan kabul kriterleriyle karşılaştırılır.</p></div><p class="tag">20–30 dk</p></div>
 <div class="step"><p class="n">2</p><div class="st"><p class="t">Kodu üret</p><p class="d">Prompt 1b: Vite projesi ve başlangıç bileşenleri</p></div><p class="tag">30–40 dk</p></div>
-<div class="step"><p class="n">3</p><div class="st"><p class="t">Çalıştır</p><p class="d">npm install · npm run dev · localhost</p></div><p class="tag">40–50 dk</p></div>
-<div class="step"><p class="n">4</p><div class="st"><p class="t">Commit ve push</p><p class="d">Diff'e birlikte bak, anlamlı bir mesaj yaz</p></div><p class="tag">50–60 dk</p></div>
+<div class="step"><p class="n">3</p><div class="st"><p class="t">Çalıştır</p><p class="d">npm install · npm run dev · tarayıcıda localhost adresi</p></div><p class="tag">40–50 dk</p></div>
+<div class="step"><p class="n">4</p><div class="st"><p class="t">Commit ve push</p><p class="d">AI'a "neyi değiştirdin?" diye sor, anlamlı bir commit mesajı yaz</p></div><p class="tag">50–60 dk</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
-<p class="pg">05</p>
-<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız lesson-1-step-K branch'ine geçin.</aside>
+<p class="pg">08</p>
+<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız teknik asistan lesson-1-step-K dalına geçer.</aside>
 </section>
 
 <section id="prompt" data-transition="fade">
@@ -157,53 +231,95 @@ td.b{font-weight:600;color:#2B2522}
 <p class="c">Rol</p>
 <p>Sen deneyimli bir Web GIS yazılım mimarısın.</p>
 <p class="c">Bağlam ve teknolojiler</p>
+<p>Kadıköy Belediyesi için halka açık bir kent platformu.</p>
 <p>React + Vite + TypeScript · MapLibre GL JS · Tailwind CSS</p>
 <p class="c">Gereksinimler</p>
-<p>1. Tam ekran harita: OpenFreeMap liberty, merkez Kadıköy [29.03, 40.99], zoom 13</p>
-<p>2. Solda katman paneli, üstte arama, sağda detay paneli</p>
-<p>3. Responsive, bileşen tabanlı mimari</p>
+<p>1. Tam ekran harita: OpenFreeMap liberty, merkez Kadıköy [29.03, 40.99], zoom 13 <span class="kk">← K1, K2</span></p>
+<p>2. Solda katman paneli, üstte arama, sağda detay paneli <span class="kk">← K3</span></p>
+<p>3. Responsive, bileşen tabanlı mimari <span class="kk">← K4</span></p>
 <p class="c">Kısıtlar</p>
-<p>Tek dosyada toplama. Henüz veritabanı bağlama.</p>
+<p>Tek dosyada toplama. Henüz veritabanı bağlama. <span class="kk">← K6</span></p>
 <p>Şimdilik KOD YAZMA: klasör yapısını ve bileşenlerin görevini açıkla.</p>
 </div>
 <p class="note">Planı onayladıktan sonra Prompt 1b ile kodu istiyoruz: useRef, useEffect, map.remove() ve maplibre-gl.css importu.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
-<p class="pg">06</p>
-<aside>Promptun tam metni canlı ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
+<p class="pg">09</p>
+<aside>Her satırın hangi kabul kriterine karşılık geldiğini sesli eşleştirin. Promptun tam metni ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
 </section>
 
-<section id="inceleme" class="cream" data-transition="fade">
+<section id="onay" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Kod inceleme</p><h2>AI çıktısında neye bakıyoruz?</h2></div>
+<div class="head"><p class="eyebrow">Planı onaylamadan önce</p><h2>Proje yöneticisi soruları</h2></div>
 <div class="checklist">
-<div class="ck"><p>map.remove() temizlik fonksiyonu var mı?</p></div>
-<div class="ck"><p>Harita kabının yüksekliği tanımlı mı?</p></div>
-<div class="ck"><p>Bileşenler ayrı dosyalarda mı, App sadece bir araya mı getiriyor?</p></div>
-<div class="ck"><p>AI istenmeyen bir paket ya da özellik eklemiş mi?</p></div>
+<div class="ck"><p>Plan her kabul kriterini karşılıyor mu? K1'den K6'ya tek tek bakın.</p></div>
+<div class="ck"><p>Kapsam dışı bir şey var mı: giriş ekranı, veritabanı, ek paket?</p></div>
+<div class="ck"><p>Varsa AI'a söyleyin: "Bunu plandan çıkar, kapsam dışı."</p></div>
+<div class="ck"><p>Kod geldikten sonra: "Hangi dosyalara dokundun, neden? İstemediğim bir şey ekledin mi?"</p></div>
+</div>
+<div class="callout"><p>Planı okuyup onaylamak kod bilmeyi gerektirmez. Bu, dersin asıl öğrettiği beceri.</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
+<p class="pg">10</p>
+<aside>AI'ın planını ekranda sesli okuyun. Teknik asistan planda teknik bir eksik görürse sohbete not geçer.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim</p><h2>Teslim edileni kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1</b> Harita tam ekran, Kadıköy ortada</p></div>
+<div class="ck"><p><b>K2</b> Altlık yüklendi, atıf görünüyor</p></div>
+<div class="ck"><p><b>K3</b> Üç panel yerinde</p></div>
+<div class="ck"><p><b>K4</b> Pencere daralınca harita kaybolmuyor</p></div>
+<div class="ck"><p><b>K5</b> GitHub'da commit, mesajı anlamlı</p></div>
+<div class="ck"><p><b>K6</b> Kapsam dışı bir şey yok</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
+<div class="ck g"><p>map.remove() temizlik fonksiyonu var mı?</p></div>
+<div class="ck g"><p>Harita kabının yüksekliği tanımlı mı?</p></div>
+<div class="ck g"><p>Bileşenler ayrı dosyalarda mı?</p></div>
+<div class="ck g"><p>package.json'a istenmeyen paket eklenmiş mi?</p></div>
+</div>
 </div>
 <div class="callout"><p>Kadıköy haritasını ve üç paneli görenler sohbete ✅ yazsın.</p></div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
-<p class="pg">07</p>
-<aside>Bir gönüllünün ekranında bu listeyi birlikte yürütün.</aside>
+<p class="pg">11</p>
+<aside>Sol sütunu bir gönüllünün ekranında kod okumadan birlikte yürütün. Sağ sütunu teknik asistan kendi ekranında kontrol eder ve sonucu bir cümleyle söyler.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Dersteki adımları kendi deponda tamamla.</p><p class="meta">Başarı: K1–K6 karşılandı</p></div>
+<div class="card hl"><h3>İleri</h3><p>Ölçek çubuğu ve "Kadıköy'e dön" düğmesi için önce kullanıcı hikâyesini ve kabul kriterlerini yaz, sonra promptu ondan üret.</p><p class="meta">Başarı: hikâye + kriterler prompts.md'de, özellik çalışıyor</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
+<p class="pg">12</p>
+<aside>Temel görevi bitirenler ileri göreve geçer. İleri görevde asıl beceri kodu değil, gereksinimi yazmak.</aside>
 </section>
 
 <section id="hatalar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık hatalar</h2></div>
-<table>
-<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th></tr>
-<tr><td class="b">Sayfa boş, harita yok</td><td>Harita kabının yüksekliği 0</td><td>Kaba h-screen ya da 100vh ver</td></tr>
-<tr><td class="b">Zoom düğmeleri dağınık</td><td>maplibre-gl.css import edilmemiş</td><td>CSS importunu ekle</td></tr>
-<tr><td class="b">Geliştirmede iki harita</td><td>Temizlik fonksiyonu yok</td><td>return () =&gt; map.remove()</td></tr>
-<tr><td class="b">npm create hata veriyor</td><td>Eski Node.js sürümü</td><td>Node LTS kur (Video 0.1)</td></tr>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">Sayfa boş, harita yok</td><td>Harita kabının yüksekliği 0</td><td>Kaba h-screen ya da 100vh ver</td><td>🛠️</td></tr>
+<tr><td class="b">Zoom düğmeleri dağınık</td><td>maplibre-gl.css import edilmemiş</td><td>CSS importunu ekle</td><td>🛠️</td></tr>
+<tr><td class="b">Geliştirmede iki harita</td><td>Temizlik fonksiyonu yok</td><td>return () =&gt; map.remove()</td><td>🛠️</td></tr>
+<tr><td class="b">npm create hata veriyor</td><td>Eski Node.js sürümü</td><td>Node LTS kur (Video 0.1)</td><td>🛠️</td></tr>
+<tr><td class="b">AI planı atlayıp kod yazdı</td><td>"KOD YAZMA" satırı silinmiş</td><td>"Dur, önce planı göster"</td><td>🎤</td></tr>
+<tr><td class="b">AI giriş ekranı, veritabanı ekledi</td><td>Kısıt satırı eksik ya da göz ardı edildi</td><td>"Bunu kaldır, kapsam dışı"</td><td>🎤</td></tr>
 </table>
-<p class="note">B planı: <b>lesson-1-done</b> branch'i. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<p class="note">B planı: 3 dakikayı geçerse <b>lesson-1-step-K</b>, dersin sonu <b>lesson-1-done</b>. Çözülmeyen hata Pazar kliniğine kalır.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
-<p class="pg">08</p>
-<aside>Bu tabloyu ders sırasında hata çıktığında açın; baştan anlatmaya gerek yok.</aside>
+<p class="pg">13</p>
+<aside>Bu tabloyu ders sırasında hata çıktığında açın. 🛠️ satırları teknik asistan, 🎤 satırları eğitmen çözer.</aside>
 </section>
 
 <section id="kapanis" class="cream" data-transition="fade">
@@ -211,13 +327,13 @@ td.b{font-weight:600;color:#2B2522}
 <div class="head"><p class="eyebrow">Perşembe'ye hazırlık</p><h2>Temanı ve sorunu netleştir</h2></div>
 <div class="hw">
 <div class="hwi"><p class="n">1</p><p>Takımla temayı kesinleştir</p></div>
-<div class="hwi"><p class="n">2</p><p>Temadaki kendi sorunu README'ye yaz</p></div>
+<div class="hwi"><p class="n">2</p><p>Kendi sorununu README'ye kullanıcı hikâyesi olarak yaz: "Bir … olarak … istiyorum, böylece …"</p></div>
 <div class="hwi"><p class="n">3</p><p>İlk GeoJSON dosyanı data/ klasörüne koy ve commit et</p></div>
 </div>
 <p class="meta">Perşembe 20:30 · Ders 2: Supabase, MCP ve MVT</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 1</p>
-<p class="pg">09</p>
+<p class="pg">14</p>
 <aside>Kapanış: soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
 </section>
 

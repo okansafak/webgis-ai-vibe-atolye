@@ -70,6 +70,28 @@ td.b{font-weight:600;color:#2B2522}
 .hwi p{font-size:34px;color:#2B2522}
 .meta{font-size:26px;font-weight:600;color:#157A07}
 
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
 #hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
 @media print{
@@ -86,30 +108,48 @@ td.b{font-weight:600;color:#2B2522}
 <section id="cover" class="cover" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
 <img class="logo-big" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
-<p class="eyebrow">Hafta 3 · Salı · 20:30–22:00</p>
+<p class="eyebrow">Hafta 3 · Salı · 20:30–22:00 · Sprint 3</p>
 <h1>Ders 5</h1>
 <p class="subtitle">Zaman filtresi ve animasyon</p>
 <p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
-<aside>Haritaya zaman boyutunu ekliyoruz. Depremler gün gün belirecek.</aside>
+<aside>Haritaya zaman boyutunu ekliyoruz. Depremler gün gün belirecek. Sprint 3'ün konusu anlatmak; bugün ilk adım zaman.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 3, ilk gün</p><h2>Anlatmak: önce zaman</h2></div>
+<p class="note">İlk iki sprint tamam: veri veritabanından haritaya geliyor, dashboard ve buffer Pazar demosunda kabul edildi. Şimdi afet ekibi Marmara depremlerinin zaman içinde nasıl dağıldığını görmek istiyor: hangi dönemde yoğunlaştı, büyük bir depremden sonra ne oldu?</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: gereksinimi yazar, planı onaylar, sonucu denetler</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: planı, migration'ı ve kodu üretir</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Teknik asistan</h3><p>Teknik lider: hataları okur, gerekirse ekranı devralır</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri: kendi deponuzda aynı adımları yürütürsünüz</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: tarih filtresi, oynatılabilir zaman çizelgesi ve ısı haritası.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
+<p class="pg">02</p>
+<aside>Sprint 2'nin kabul edildiğini söyleyerek açın. Yeni sprintin konusu "anlatmak": haritayı toplantıda bir hikâye anlatır gibi kullanmak. Bugün bunun ilk parçası zaman.</aside>
 </section>
 
 <section id="akis" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Bu akşam</p><h2>Dersin akışı</h2></div>
 <div class="row">
-<div class="tcard"><p class="num">01</p><p class="min">00–10 dk</p><h3>Hafta 2'den örnekler</h3></div>
-<div class="tcard"><p class="num">02</p><p class="min">10–18 dk</p><h3>Paket 5 özeti</h3></div>
-<div class="tcard live"><p class="num">03</p><p class="min">18–30 dk</p><h3>Zaman alanı (MCP)</h3></div>
-<div class="tcard live"><p class="num">04</p><p class="min">30–45 dk</p><h3>Tarih filtresi</h3></div>
-<div class="tcard live"><p class="num">05</p><p class="min">45–70 dk</p><h3>Kaydırıcı ve Play/Pause</h3></div>
-<div class="tcard live"><p class="num">06</p><p class="min">70–80 dk</p><h3>Heatmap</h3></div>
-<div class="tcard"><p class="num">07</p><p class="min">80–90 dk</p><h3>Hikâye fikri</h3></div>
+<div class="tcard"><p class="num">01</p><p class="min">00–07 dk</p><h3>Hafta 2'den örnekler</h3><p class="who">🎤 İki demo · 🛠️ Takılanları not eder</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">07–12 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard"><p class="num">03</p><p class="min">12–18 dk</p><h3>Paket 5 özeti</h3><p class="who">🎤 "Pencereli mi, birikimli mi?"</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">18–30 dk</p><h3>Zaman alanı (MCP)</h3><p class="who">🎤 Migration soruları · 🛠️ t alanını doğrular</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">30–45 dk</p><h3>Tarih filtresi</h3><p class="who">🎤 K1, K7 · 🛠️ Ağ sekmesi (K2)</p></div>
+<div class="tcard live"><p class="num">06</p><p class="min">45–70 dk</p><h3>Kaydırıcı ve Play/Pause</h3><p class="who">🎤 Prompt 6, ✅/❌ · 🛠️ React DevTools</p></div>
+<div class="tcard live"><p class="num">07</p><p class="min">70–80 dk</p><h3>Heatmap</h3><p class="who">🎤 Hangi soruya cevap? · 🛠️ Ağırlık</p></div>
+<div class="tcard"><p class="num">08</p><p class="min">80–90 dk</p><h3>Hikâye fikri</h3><p class="who">🎤 Ödev · 🛠️ Liste mentörlere</p></div>
 </div>
-<p class="note">Turuncu: slayt · Yeşil: canlı uygulama. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<p class="note">Turuncu: slayt · Yeşil: canlı uygulama · Mor: sahadan vaka. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
-<p class="pg">02</p>
-<aside>Akışı kısaca okuyun. Slayt bölümleri kısa, asıl zaman canlı uygulamada.</aside>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. 🎤 sizin, 🛠️ teknik asistanın görevi. Asıl zaman canlı uygulamada; en uzun blok Play/Pause.</aside>
 </section>
 
 <section id="cikis" class="orange" data-transition="fade">
@@ -120,34 +160,68 @@ td.b{font-weight:600;color:#2B2522}
 <aside>Dersin sonunda herkesin ekranında ne olacağını net söyleyin. Çıkış kriteri karşılanmadıysa Pazar kliniğine not düşülür.</aside>
 </section>
 
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir belediye afet ekibi uzmanı olarak</b>, depremleri bir tarih aralığına göre süzmek ve zaman içinde oynatarak izlemek istiyorum, <b>böylece</b> depremlerin hangi dönemlerde ve nerelerde yoğunlaştığını toplantıda kolayca anlatabilirim.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1–K2</td><td>Tarih aralığı süzüyor; veri yeniden indirilmiyor</td><td>Daralt: noktalar azalıyor, genişlet: geri geliyor; harita yanıp sönmüyor</td></tr>
+<tr><td class="b">K3</td><td>Kaydırıcı, Play/Pause ve hız seçimi; animasyon akıcı</td><td>Play: noktalar takılmadan akıyor; 1 gün / 1 hafta / 1 ay</td></tr>
+<tr><td class="b">K4</td><td>Pause'da animasyon tamamen duruyor</td><td>Pause, birkaç saniye bekle: hiçbir şey kıpırdamıyor</td></tr>
+<tr><td class="b">K5</td><td>Animasyonda son 7 günlük pencere</td><td>Eski depremler çıkıyor, yenileri giriyor</td></tr>
+<tr><td class="b">K6</td><td>Heatmap büyüklüğe göre ağırlıklı, "Birikimli" seçeneği var</td><td>Büyük depremlerin yeri daha sıcak; Birikimli'de noktalar birikiyor</td></tr>
+<tr><td class="b">K7</td><td>Tarihler doğru günde</td><td>Bilinen bir deprem: tarih ve konum AFAD kataloğuyla aynı</td></tr>
+</table>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. Yer kazanmak için K1 ve K2 aynı satırda; K2'yi teknik asistan ağ sekmesinden doğrular. K7'nin neden var olduğunu sahadan vaka anlatacak.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Gece yarısı olayları"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir kamu kurumu için olay kayıtlarından aylık rapor üreten bir harita uygulaması.</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>"Olaylar günlere göre haritada ve raporda gösterilsin." Zaman dilimi ve tarih biçimi şartnamede yoktu.</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>Kayıtların bir kısmı yerel saatle, bir kısmı UTC ile tutulmuştu. Gece yarısına yakın olaylar komşu güne düştü; ay sonu sayıları sahayla uyuşmadı. Rapor geri çekildi.</p></div>
+<div class="card hl"><h3>Ders</h3><p>Zaman dilimini gereksinime yazın: "veri UTC saklanır, ekranda Türkiye saati gösterilir". Teslimde tarihini bildiğiniz bir olayı kontrol edin. K7 bu yüzden var.</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
+<p class="pg">06</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Örnek vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Şablon: Kod bilmeyen eğitmen rehberi.</aside>
+</section>
+
 <section id="ozet" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Paket 5 · videolardan</p><h2>Dört fikir</h2></div>
 <div class="grid2">
-<div class="card"><h3>UTC sakla, yerelde göster</h3><p>timestamptz ile gün kaymaz.</p></div>
-<div class="card"><h3>MVT'de tarih = sayı</h3><p>Milisaniye cinsinden t alanı.</p></div>
-<div class="card"><h3>requestAnimationFrame + useRef</h3><p>Her karede React state'i güncellenmez.</p></div>
-<div class="card"><h3>Pencereli mi, birikimli mi?</h3><p>İki gösterim iki farklı soruya cevap verir.</p></div>
+<div class="card"><h3>UTC sakla, yerelde göster</h3><p>Veritabanında saat evrensel (UTC) tutulur, ekranda Türkiye saatiyle gösterilir. timestamptz ile gün kaymaz.</p></div>
+<div class="card"><h3>MVT'de tarih = sayı <span class="tn">teknik not</span></h3><p>Milisaniye cinsinden t alanı. Harita karoları tarihi metin olarak süzemez.</p></div>
+<div class="card"><h3>requestAnimationFrame + useRef <span class="tn">teknik not</span></h3><p>Her karede React state'i güncellenmez; animasyon bu yüzden akıcı kalır.</p></div>
+<div class="card"><h3>Pencereli mi, birikimli mi?</h3><p>İki gösterim iki soruya cevap verir: "şu hafta ne oluyor?" ile "bugüne kadar ne birikti?"</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
-<p class="pg">04</p>
-<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. Konu anlatımı videoda; burada tekrar etmeyin.</aside>
+<p class="pg">07</p>
+<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın; son kartta "pencereli mi birikimli mi?" sorusunu salona sorun. "Teknik not" kartlarını teknik asistan bir cümleyle açıklayabilir.</aside>
 </section>
 
 <section id="adimlar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Canlı uygulama</p><h2>Bugün birlikte</h2></div>
 <div class="steps">
-<div class="step"><p class="n">1</p><div class="st"><p class="t">Zaman alanı</p><p class="d">MCP ile events_mvt ve t alanı</p></div><p class="tag">18–30 dk</p></div>
-<div class="step"><p class="n">2</p><div class="st"><p class="t">Tarih filtresi</p><p class="d">setFilter, yeni istek yok</p></div><p class="tag">30–45 dk</p></div>
-<div class="step"><p class="n">3</p><div class="st"><p class="t">Kaydırıcı ve Play/Pause</p><p class="d">Hız seçimi, 7 günlük pencere</p></div><p class="tag">45–70 dk</p></div>
+<div class="step"><p class="n">1</p><div class="st"><p class="t">Zaman alanı</p><p class="d">MCP ile events_mvt ve t alanı. Migration onaydan önce gösterilir.</p></div><p class="tag">18–30 dk</p></div>
+<div class="step"><p class="n">2</p><div class="st"><p class="t">Tarih filtresi</p><p class="d">setFilter, yeni ağ isteği yok</p></div><p class="tag">30–45 dk</p></div>
+<div class="step"><p class="n">3</p><div class="st"><p class="t">Kaydırıcı ve Play/Pause</p><p class="d">Prompt 6: hız seçimi, 7 günlük pencere</p></div><p class="tag">45–70 dk</p></div>
 <div class="step"><p class="n">4</p><div class="st"><p class="t">Heatmap</p><p class="d">Büyüklüğe göre ağırlık, birikimli görünüm</p></div><p class="tag">70–80 dk</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
-<p class="pg">05</p>
-<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız lesson-5-step-K branch'ine geçin.</aside>
+<p class="pg">08</p>
+<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız teknik asistan lesson-5-step-K dalına geçer.</aside>
 </section>
 
 <section id="prompt" data-transition="fade">
@@ -155,51 +229,113 @@ td.b{font-weight:600;color:#2B2522}
 <div class="head"><p class="eyebrow">Ana prompt · Prompt 6</p><h2>Zaman animasyonu</h2></div>
 <div class="prompt">
 <p>Zaman animasyonu ekle:</p>
-<p>- Kaydırıcı, Play/Pause ve hız seçimi (1 gün / 1 hafta / 1 ay per saniye).</p>
-<p>- requestAnimationFrame kullan; geçerli zamanı useRef'te tut.</p>
-<p>- Her karede React state'ini değil, sadece haritanın filtresini güncelle.</p>
-<p>- Kaydırıcıyı saniyede en fazla 10 kez güncelle.</p>
-<p>- Son 7 günlük pencereyi göster.</p>
-<p>- Pause'da ve bileşen kapanınca cancelAnimationFrame çağır.</p>
+<p>- Kaydırıcı, Play/Pause ve hız seçimi (1 gün / 1 hafta / 1 ay per saniye). <span class="kk">← K3</span></p>
+<p>- requestAnimationFrame kullan; geçerli zamanı useRef'te tut. <span class="kk">← K3</span></p>
+<p>- Her karede React state'ini değil, sadece haritanın filtresini güncelle. <span class="kk">← K3</span></p>
+<p>- Kaydırıcıyı saniyede en fazla 10 kez güncelle. <span class="kk">← K3</span></p>
+<p>- Son 7 günlük pencereyi göster. <span class="kk">← K5</span></p>
+<p>- Pause'da ve bileşen kapanınca cancelAnimationFrame çağır. <span class="kk">← K4</span></p>
 </div>
 <p class="note">React DevTools 'Highlight updates' ile gösterin: doğru kodda animasyonda yalnızca kaydırıcı yeniden çiziliyor.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
-<p class="pg">06</p>
-<aside>Promptun tam metni canlı ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
+<p class="pg">09</p>
+<aside>Her satırın hangi kabul kriterine karşılık geldiğini sesli eşleştirin. Önce planı isteyin: "Şimdilik KOD YAZMA, önce planı açıkla." DevTools gösterimini teknik asistan yapar. Promptun tam metni ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
 </section>
 
-<section id="inceleme" class="cream" data-transition="fade">
+<section id="prompt2" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Kod inceleme</p><h2>AI çıktısında neye bakıyoruz?</h2></div>
-<div class="checklist">
-<div class="ck"><p>t alanı MVT'de sayı (milisaniye) olarak mı geliyor?</p></div>
-<div class="ck"><p>Animasyonda React state'i her karede güncelleniyor mu?</p></div>
-<div class="ck"><p>cancelAnimationFrame çağrılıyor mu?</p></div>
-<div class="ck"><p>Tarih filtresi yeni ağ isteği oluşturuyor mu?</p></div>
+<div class="head"><p class="eyebrow">Adım 1 ve Adım 4 · Supabase MCP</p><h2>Zaman alanı ve heatmap</h2></div>
+<div class="prompt">
+<p class="c">Adım 1 · Zaman alanı (MCP)</p>
+<p>events için locations_mvt'ye benzer bir events_mvt fonksiyonu yaz. <span class="kk">← K1, K6</span></p>
+<p>id, magnitude ve event_date'i taşı.</p>
+<p>Tarihi extract(epoch from event_date) * 1000 ile milisaniye cinsinden 't' adlı bir sayı olarak ekle. <span class="kk">← K1, K7</span></p>
+<p>Migration olarak önce göster, sonra test et.</p>
+<p class="c">Adım 4 · Heatmap</p>
+<p>events için bir heatmap katmanı ekle; ağırlığı büyüklüğe bağla. <span class="kk">← K6</span></p>
+<p>'Birikimli' seçeneği açıkken filtre başlangıcı sabit kalsın, sadece bitiş ilerlesin. <span class="kk">← K6</span></p>
 </div>
-<div class="callout"><p>Pause'a basınca animasyon tamamen duruyor mu? ✅ / ❌</p></div>
+<p class="note">"Önce göster" satırı onay adımının karşılığı: AI veritabanını değiştirmeden önce ne yapacağını gösterir.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
-<p class="pg">07</p>
-<aside>Bir gönüllünün ekranında bu listeyi birlikte yürütün.</aside>
+<p class="pg">10</p>
+<aside>Adım 1 canlıda Prompt 6'dan önce gelir (18–30 dk), heatmap ise en sonda. Migration ekrana gelince bir sonraki slayttaki soruları sorun; DROP ya da DELETE görürseniz durun ve teknik asistana sorun.</aside>
+</section>
+
+<section id="onay" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Planı ve migration'ı onaylamadan önce</p><h2>Proje yöneticisi soruları</h2></div>
+<div class="checklist">
+<div class="ck"><p>Tarih alanı UTC olarak mı kalıyor, ekranda yerel saat mi gösterilecek?</p></div>
+<div class="ck"><p>Plan her kabul kriterini karşılıyor mu? K1'den K7'ye tek tek bakın.</p></div>
+<div class="ck"><p>Kapsam dışı bir şey var mı: yeni tablo, ek paket, veriyi yeniden yükleme?</p></div>
+<div class="ck"><p>Migration'da DROP ya da DELETE var mı? Varsa durun, teknik asistana sorun.</p></div>
+<div class="ck"><p>Kod geldikten sonra: "Hangi dosyalara dokundun? İstemediğim bir şey ekledin mi?"</p></div>
+</div>
+<div class="callout"><p>Kapsam dışı bir şey varsa AI'a söyleyin: "Bunu plandan çıkar."</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
+<p class="pg">11</p>
+<aside>AI'ın planını ya da migration'ını ekranda sesli okuyun. Teknik asistan migration'ı okur ve t alanını doğrular; teknik bir eksik görürse sohbete not geçer.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim</p><h2>Teslim edileni kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1–K2</b> Aralık daralınca noktalar azalıyor; harita yanıp sönmüyor</p></div>
+<div class="ck"><p><b>K3</b> Play'de noktalar akıcı, üç hız da çalışıyor</p></div>
+<div class="ck"><p><b>K4</b> Pause'da her şey duruyor</p></div>
+<div class="ck"><p><b>K5</b> Oynarken eski depremler ekrandan çıkıyor</p></div>
+<div class="ck"><p><b>K6</b> Büyük depremlerin yeri daha sıcak; Birikimli'de birikiyor</p></div>
+<div class="ck"><p><b>K7</b> Bilinen bir deprem AFAD kataloğuyla aynı günde</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
+<div class="ck g"><p>t alanı MVT'de sayı (milisaniye) olarak mı geliyor?</p></div>
+<div class="ck g"><p>Animasyonda React state'i her karede güncelleniyor mu?</p></div>
+<div class="ck g"><p>cancelAnimationFrame çağrılıyor mu?</p></div>
+<div class="ck g"><p>Tarih filtresi yeni ağ isteği oluşturuyor mu?</p></div>
+</div>
+</div>
+<div class="callout"><p>Pause'a basınca animasyon tamamen duruyor mu? Sohbete ✅ / ❌ yazın.</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
+<p class="pg">12</p>
+<aside>Sol sütunu bir gönüllünün ekranında kod okumadan birlikte yürütün. K7 için gece yarısına yakın bir depremi de deneyin; Sprint 2 grafiğinde yoğun görünen ay animasyonda da yoğun olmalı. Sağ sütunu teknik asistan kendi ekranında kontrol eder.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Dersteki adımları kendi deponda tamamla.</p><p class="meta">Başarı: K1–K7 karşılandı</p></div>
+<div class="card hl"><h3>İleri</h3><p>Kaydırıcının yanına geçerli tarihi Türkiye saatiyle gösteren bir etiket ve "saatler TSİ" notu: önce kullanıcı hikâyesini ve kabul kriterlerini yaz, sonra promptu ondan üret.</p><p class="meta">Başarı: hikâye + kriterler prompts.md'de, etiketteki tarih bilinen bir depremle tutuyor</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
+<p class="pg">13</p>
+<aside>Temel görevi bitirenler ileri göreve geçer. İleri görev sahadan vakanın dersini uyguluyor: zaman dilimini gereksinime yazmak.</aside>
 </section>
 
 <section id="hatalar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık hatalar</h2></div>
-<table>
-<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th></tr>
-<tr><td class="b">Filtre hiçbir şey göstermiyor</td><td>Tarih MVT'de metin</td><td>t alanını milisaniye sayısı ver</td></tr>
-<tr><td class="b">Animasyon takılıyor</td><td>Her karede state güncelleniyor</td><td>useRef + seyrek kaydırıcı</td></tr>
-<tr><td class="b">Pause sonrası sürüyor</td><td>cancelAnimationFrame yok</td><td>Kimliği sakla ve iptal et</td></tr>
-<tr><td class="b">Depremler bir gün kaymış</td><td>Zaman dilimi dönüşümü yanlış</td><td>Veri UTC, gösterim yerel</td></tr>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">Filtre hiçbir şey göstermiyor</td><td>Tarih MVT'de metin</td><td>t alanını milisaniye sayısı ver</td><td>🛠️</td></tr>
+<tr><td class="b">Animasyon takılıyor</td><td>Her karede state güncelleniyor</td><td>useRef + seyrek kaydırıcı</td><td>🛠️</td></tr>
+<tr><td class="b">Pause sonrası sürüyor</td><td>cancelAnimationFrame yok</td><td>Kimliği sakla ve iptal et</td><td>🛠️</td></tr>
+<tr><td class="b">Depremler bir gün kaymış</td><td>Zaman dilimi dönüşümü yanlış</td><td>Veri UTC, gösterim yerel</td><td>🎤 → 🛠️</td></tr>
+<tr><td class="b">AI migration'ı göstermeden veritabanını değiştirdi</td><td>"Önce göster" satırı atlanmış ya da göz ardı edildi</td><td>"Dur, önce migration'ı göster"</td><td>🎤</td></tr>
+<tr><td class="b">Heatmap her yerde aynı sıcaklıkta</td><td>Ağırlık büyüklüğe bağlanmamış</td><td>"Ağırlığı büyüklüğe bağla"</td><td>🎤</td></tr>
 </table>
-<p class="note">B planı: <b>lesson-5-done</b> branch'i. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<p class="note">B planı: 3 dakikayı geçerse <b>lesson-5-step-K</b>, dersin sonu <b>lesson-5-done</b>. Çözülmeyen hata Pazar kliniğine kalır.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
-<p class="pg">08</p>
-<aside>Bu tabloyu ders sırasında hata çıktığında açın; baştan anlatmaya gerek yok.</aside>
+<p class="pg">14</p>
+<aside>Bu tabloyu ders sırasında hata çıktığında açın. 🛠️ satırları teknik asistan, 🎤 satırları siz çözersiniz; 🎤 → 🛠️ satırlarında belirtiyi siz fark eder, çözümü asistana bırakırsınız.</aside>
 </section>
 
 <section id="kapanis" class="cream" data-transition="fade">
@@ -213,8 +349,8 @@ td.b{font-weight:600;color:#2B2522}
 <p class="meta">Perşembe 20:30 · Ders 6: 3D ve Story Map</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 5</p>
-<p class="pg">09</p>
-<aside>Kapanış: soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
+<p class="pg">15</p>
+<aside>Kapanış: soruları alın, Perşembe'nin hikâye ödevini ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
 </section>
 
 </div>

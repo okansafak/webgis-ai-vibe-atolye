@@ -70,6 +70,28 @@ td.b{font-weight:600;color:#2B2522}
 .hwi p{font-size:34px;color:#2B2522}
 .meta{font-size:26px;font-weight:600;color:#157A07}
 
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
 #hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
 @media print{
@@ -86,30 +108,48 @@ td.b{font-weight:600;color:#2B2522}
 <section id="cover" class="cover" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
 <img class="logo-big" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
-<p class="eyebrow">Hafta 4 · Salı · 20:30–22:00</p>
+<p class="eyebrow">Hafta 4 · Salı · 20:30–22:00 · Sprint 4</p>
 <h1>Ders 7</h1>
 <p class="subtitle">Auth, RLS ve yetkisiz erişim avı</p>
 <p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
-<aside>Uygulamayı güvenli hale getiriyoruz. Bu akşam açık bulmak başarı sayılır.</aside>
+<aside>Uygulamayı güvenli hâle getiriyoruz. Son sprintin ilk günü, projenin güvenlik toplantısı. Bu akşam açık bulmak başarı sayılır.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 4, ilk gün</p><h2>Güvenlik toplantısı</h2></div>
+<p class="note">Harita, veri, analiz ve hikâye sayfası hazır. Belediye soruyor: "Bu sisteme kim veri girebilecek, kim neyi değiştirebilecek?" Kodlamadan önce proje yöneticisi bir yetki matrisi yazar; AI bunu veritabanı kurallarına (RLS) çevirir, biz iki farklı kullanıcıyla deneyerek denetleriz.</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: yetki matrisini yazar, planı onaylar, sonucu denetler</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: planı ve kodu üretir</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Teknik asistan</h3><p>Teknik lider: migration'ı okur, "tamam" demeden onay yok</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri ve avcılar: takım arkadaşınızın uygulamasında açık ararsınız</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: giriş ve çıkış, sahibine ait kayıtlar, boş bir güvenlik uyarı listesi.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
+<p class="pg">02</p>
+<aside>Bugün rolünüz her zamankinden önemli: yetki matrisi kod değil, gereksinimdir ve onu siz yazarsınız. "Kimin neyi yapabileceğine kod değil, biz karar veriyoruz" diyerek açın.</aside>
 </section>
 
 <section id="akis" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Bu akşam</p><h2>Dersin akışı</h2></div>
 <div class="row">
-<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Bugünün çıkışı</h3></div>
-<div class="tcard"><p class="num">02</p><p class="min">05–15 dk</p><h3>Paket 7 özeti</h3></div>
-<div class="tcard live"><p class="num">03</p><p class="min">15–30 dk</p><h3>Giriş ve çıkış</h3></div>
-<div class="tcard live"><p class="num">04</p><p class="min">30–50 dk</p><h3>profiles ve RLS (MCP)</h3></div>
-<div class="tcard live"><p class="num">05</p><p class="min">50–55 dk</p><h3>Güvenlik uyarıları</h3></div>
-<div class="tcard live"><p class="num">06</p><p class="min">55–80 dk</p><h3>Yetkisiz erişim avı</h3></div>
-<div class="tcard"><p class="num">07</p><p class="min">80–90 dk</p><h3>Bulunan açıklar</h3></div>
+<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Bugünün çıkışı</h3><p class="who">🎤 Bağlam ve yetki matrisi</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">05–10 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard"><p class="num">03</p><p class="min">10–15 dk</p><h3>Paket 7 özeti</h3><p class="who">🎤 Dört fikir</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">15–30 dk</p><h3>Giriş ve çıkış</h3><p class="who">🎤 Gizli pencereyle K2 · 🛠️ Auth ayarları</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">30–50 dk</p><h3>profiles ve RLS (MCP)</h3><p class="who">🎤 Matrisle karşılaştırır · 🛠️ SQL'i okur</p></div>
+<div class="tcard live"><p class="num">06</p><p class="min">50–55 dk</p><h3>Güvenlik uyarıları</h3><p class="who">🎤 Okur · 🛠️ Açıklar</p></div>
+<div class="tcard live"><p class="num">07</p><p class="min">55–80 dk</p><h3>Yetkisiz erişim avı</h3><p class="who">🎤 Takımları eşler, ✅/❌ · 🛠️ Konsol</p></div>
+<div class="tcard"><p class="num">08</p><p class="min">80–90 dk</p><h3>Bulunan açıklar</h3><p class="who">🎤 Matrisle karşılaştırır, ödev</p></div>
 </div>
-<p class="note">Turuncu: slayt · Yeşil: canlı uygulama. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<p class="note">Turuncu: slayt · Yeşil: canlı uygulama · Mor: sahadan vaka. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
-<p class="pg">02</p>
-<aside>Akışı kısaca okuyun. Slayt bölümleri kısa, asıl zaman canlı uygulamada.</aside>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. 🎤 eğitmenin, 🛠️ teknik asistanın görevi. En uzun canlı bölüm av: 25 dakika boyunca takımlar birbirinin uygulamasında açık arar.</aside>
 </section>
 
 <section id="cikis" class="orange" data-transition="fade">
@@ -120,87 +160,201 @@ td.b{font-weight:600;color:#2B2522}
 <aside>Dersin sonunda herkesin ekranında ne olacağını net söyleyin. Çıkış kriteri karşılanmadıysa Pazar kliniğine not düşülür.</aside>
 </section>
 
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir belediye CBS birimi yöneticisi olarak</b>, herkesin haritayı görebilmesini ama yalnızca giriş yapmış çalışanların kendi kayıtlarını ekleyip değiştirebilmesini istiyorum, <b>böylece</b> bir kullanıcının hatası başka birinin verisini bozmasın.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1</td><td>Kayıt, giriş ve çıkış çalışıyor</td><td>Yeni e-postayla kayıt ol, çık, tekrar gir</td></tr>
+<tr><td class="b">K2</td><td>Girişsiz kullanıcı haritayı görüyor, düğmeleri görmüyor</td><td>Gizli pencere: harita var, düğme yok</td></tr>
+<tr><td class="b">K3</td><td>Giriş yapan kullanıcı kayıt ekleyebiliyor</td><td>Kayıt ekle, haritada görünüyor</td></tr>
+<tr><td class="b">K4</td><td>Başkasının kaydını düzenleyemiyor, silemiyor</td><td>A ve B hesabıyla iki pencere; yenileyince kayıt yerinde</td></tr>
+<tr><td class="b">K5</td><td>Kullanıcı kendini admin yapamıyor</td><td>Avda "etkilenen satır 0"</td></tr>
+<tr><td class="b">K6–K7</td><td>Güvenlik uyarı listesi boş; arkadaşın avı başarısız</td><td>Adım 3'te "uyarı yok"; sonuç sohbette</td></tr>
+</table>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. Slaytta K6 ve K7 tek satırda; tam liste ders dokümanında. K4'ün nasıl kontrol edileceğini şimdiden anlatın: iki pencere, iki hesap.</aside>
+</section>
+
+<section id="matris" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · yetki matrisi</p><h2>Kim neyi yapabilir? · locations</h2></div>
+<table class="k">
+<tr><th>Rol</th><th>Görüntüle</th><th>Ekle</th><th>Düzenle</th><th>Sil</th><th>Rol değiştir</th></tr>
+<tr><td class="b">Anonim (giriş yok)</td><td>✅</td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+<tr><td class="b">Kullanıcı</td><td>✅</td><td>✅ kendi adına</td><td>✅ yalnızca kendi kaydı</td><td>✅ yalnızca kendi kaydı</td><td>❌ kendi rolünü de değiştiremez</td></tr>
+<tr><td class="b">Admin</td><td>✅</td><td>✅ kendi adına</td><td>✅ her kayıt</td><td>✅ yalnızca kendi kaydı</td><td>Tarayıcıdan ❌, roller Supabase panelinden</td></tr>
+</table>
+<p class="note">Deprem olayları (events) herkes tarafından okunur; tarayıcıdan kimse yazamaz. Admin'in başkasının kaydını silmesi bu sprintte kapsam dışı (İleri görev).</p>
+<div class="callout"><p>Bu tablo RLS'ten önce proje yöneticisinin yazdığı gereksinim belgesi. Prompt 8'deki RLS satırı bunun kısaltılmış hâli.</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
+<p class="pg">06</p>
+<aside>Matrisi satır satır okuyun ve katılımcılara sorun: "Anonim kullanıcı kayıt ekleyebilmeli mi?" Bu tablo bugünün asıl gereksinimi; migration geldiğinde her politikayı bir hücreyle eşleştireceğiz.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Herkes her şeyi düzenleyebiliyordu"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir yerel yönetim için saha veri toplama uygulaması (2010'ların sonu).</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>Saha ekiplerinin tabletten veri girmesi. Şartnamede yetkiden söz yoktu; yalnızca "kullanıcı girişi olsun" yazıyordu.</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>Giriş vardı, yetki yoktu. Test yaptığını sanan bir stajyer bir mahallenin bütün verisini sildi. Yedekten dönmek iki gün sürdü.</p></div>
+<div class="card hl"><h3>Ders</h3><p>Kimlik ile yetki ayrı gereksinimlerdir. Yetki matrisini kodlamadan önce yazın, en az iki kullanıcıyla test edin. K4 ve av bu yüzden var.</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
+<p class="pg">07</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Örnek vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Şablon: Kod bilmeyen eğitmen rehberi.</aside>
+</section>
+
 <section id="ozet" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Paket 7 · videolardan</p><h2>Dört fikir</h2></div>
 <div class="grid2">
-<div class="card"><h3>Kimlik ≠ yetki</h3><p>"Kimsin?" ile "Ne yapabilirsin?" ayrı sorular.</p></div>
-<div class="card"><h3>Düğmeyi gizlemek güvenlik değil</h3><p>Karar veritabanında verilir.</p></div>
-<div class="card"><h3>Rol profiles tablosunda</h3><p>Kullanıcı meta verisinde değil.</p></div>
-<div class="card"><h3>Politika başkasını durdurur</h3><p>Sadece senin için çalışması yetmez.</p></div>
+<div class="card"><h3>Kimlik ≠ yetki</h3><p>"Kimsin?" ile "Ne yapabilirsin?" ayrı sorular. Giriş ekranı birincisini, yetki matrisi ikincisini cevaplar.</p></div>
+<div class="card"><h3>Düğmeyi gizlemek güvenlik değil</h3><p>Karar veritabanında verilir. Kural veritabanında yoksa kapı açıktır.</p></div>
+<div class="card"><h3>Rol profiles tablosunda <span class="tn">teknik not</span></h3><p>Kullanıcı meta verisinde değil; meta veriyi kullanıcı kendisi değiştirebilir.</p></div>
+<div class="card"><h3>Politika başkasını durdurur</h3><p>Sadece senin için çalışması yetmez. Test, başka bir kullanıcı olarak yapılır.</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
-<p class="pg">04</p>
-<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. Konu anlatımı videoda; burada tekrar etmeyin.</aside>
+<p class="pg">08</p>
+<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. "Teknik not" kartını teknik asistan bir cümleyle açıklayabilir.</aside>
 </section>
 
 <section id="adimlar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Canlı uygulama</p><h2>Bugün birlikte</h2></div>
 <div class="steps">
-<div class="step"><p class="n">1</p><div class="st"><p class="t">Giriş ve çıkış</p><p class="d">Supabase Auth, onAuthStateChange</p></div><p class="tag">15–30 dk</p></div>
-<div class="step"><p class="n">2</p><div class="st"><p class="t">profiles ve RLS</p><p class="d">MCP ile migration; iki tuzağı ara</p></div><p class="tag">30–50 dk</p></div>
-<div class="step"><p class="n">3</p><div class="st"><p class="t">Güvenlik uyarıları</p><p class="d">MCP ile Supabase'in denetimi</p></div><p class="tag">50–55 dk</p></div>
-<div class="step"><p class="n">4</p><div class="st"><p class="t">Av</p><p class="d">Girişsiz güncelle · arkadaşının kaydını sil · kendini admin yap</p></div><p class="tag">55–80 dk</p></div>
+<div class="step"><p class="n">1</p><div class="st"><p class="t">Giriş ve çıkış</p><p class="d">Supabase Auth, onAuthStateChange · K1–K3</p></div><p class="tag">15–30 dk</p></div>
+<div class="step"><p class="n">2</p><div class="st"><p class="t">profiles ve RLS</p><p class="d">MCP ile migration; iki tuzağı ara · K4–K5</p></div><p class="tag">30–50 dk</p></div>
+<div class="step"><p class="n">3</p><div class="st"><p class="t">Güvenlik uyarıları</p><p class="d">MCP ile Supabase'in denetimi · K6</p></div><p class="tag">50–55 dk</p></div>
+<div class="step"><p class="n">4</p><div class="st"><p class="t">Av</p><p class="d">Girişsiz güncelle · arkadaşının kaydını sil · kendini admin yap · K7</p></div><p class="tag">55–80 dk</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
-<p class="pg">05</p>
-<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız lesson-7-step-K branch'ine geçin.</aside>
+<p class="pg">09</p>
+<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız teknik asistan lesson-7-step-K dalına geçer.</aside>
 </section>
 
 <section id="prompt" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Ana prompt · Prompt 8 · MCP</p><h2>Güvenlik mimarisi</h2></div>
 <div class="prompt">
-<p>Supabase MCP araçlarını kullan. Önce mimariyi 5 maddede açıkla, sonra migration hazırla ve GÖSTER:</p>
-<p>1. profiles: id (auth.users), email, role ('admin' | 'user')</p>
-<p>2. Yeni kullanıcıda profiles satırı açan trigger</p>
-<p>3. locations.owner_id (varsayılan auth.uid())</p>
-<p>4. RLS: herkes okur · kullanıcı kendi kaydını yazar · admin her kaydı günceller</p>
-<p>5. Rolü meta veriden OKUMA; kullanıcı kendi rolünü değiştiremesin</p>
-<p>6. MVT fonksiyonları SECURITY INVOKER kalsın</p>
-<p>Service role key frontend'de kesinlikle kullanılmasın.</p>
+<p>Supabase MCP araçlarını kullan. Önce mimariyi 5 maddede açıkla,</p>
+<p>sonra migration hazırla ve GÖSTER:</p>
+<p>1. profiles: id (auth.users), email, role ('admin' | 'user') <span class="kk">← K5</span></p>
+<p>2. Yeni kullanıcıda profiles satırı açan trigger <span class="kk">← K1</span></p>
+<p>3. locations.owner_id (varsayılan auth.uid()) <span class="kk">← K3</span></p>
+<p>4. RLS: herkes okur · kullanıcı kendi kaydını yazar · admin her kaydı günceller <span class="kk">← K4, matris</span></p>
+<p>5. Rolü meta veriden OKUMA; kullanıcı kendi rolünü değiştiremesin <span class="kk">← K5</span></p>
+<p>6. MVT fonksiyonları SECURITY INVOKER kalsın <span class="kk">← K6</span></p>
+<p>Service role key frontend'de kesinlikle kullanılmasın. <span class="kk">← K6</span></p>
 </div>
 <p class="note">İki tuzak: rolü raw_user_meta_data'dan okuyan politika ve kullanıcının kendi role sütununu güncelleyebilmesi.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
-<p class="pg">06</p>
-<aside>Promptun tam metni canlı ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
+<p class="pg">10</p>
+<aside>Her satırın hangi kabul kriterine karşılık geldiğini sesli eşleştirin; RLS satırını (4) yetki matrisiyle yan yana gösterin. Promptun tam metni ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
 </section>
 
-<section id="inceleme" class="cream" data-transition="fade">
+<section id="prompt2" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Kod inceleme</p><h2>AI çıktısında neye bakıyoruz?</h2></div>
+<div class="head"><p class="eyebrow">Adım promptları · Adım 1 ve 3</p><h2>Giriş ve güvenlik uyarıları</h2></div>
+<div class="prompt">
+<p class="c">Adım 1 · Giriş</p>
+<p>Supabase Auth ile e-posta ve şifreyle kayıt, giriş ve çıkış ekle.</p>
+<p>Oturumu onAuthStateChange ile takip et. <span class="kk">← K1</span></p>
+<p>Giriş yapmamış kullanıcı haritayı görebilsin ama düzenleme düğmelerini görmesin. <span class="kk">← K2</span></p>
+<p class="c">Adım 3 · Güvenlik uyarıları (MCP)</p>
+<p>Supabase'in güvenlik ve performans uyarılarını getir</p>
+<p>ve her biri için ne yapılması gerektiğini açıkla. <span class="kk">← K6</span></p>
+</div>
+<p class="note">Google ile girişi eğitmen kendi demo projesinde yalnızca gösterir; katılımcılar isteğe bağlı olarak ödevde yapar.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
+<p class="pg">11</p>
+<aside>Adım 1'den sonra gizli pencere açıp K2'yi gösterin: harita var, düğme yok. Adım 3'te gelen uyarıları sesli okuyun; her birinin ne anlama geldiğini teknik asistan açıklar.</aside>
+</section>
+
+<section id="onay" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Migration'ı onaylamadan önce · MCP</p><h2>Proje yöneticisi soruları</h2></div>
 <div class="checklist">
-<div class="ck"><p>Okuma politikası var mı (harita boş kalmasın)?</p></div>
-<div class="ck"><p>owner_id'nin varsayılanı auth.uid() mi?</p></div>
-<div class="ck"><p>Kullanıcı kendi role sütununu değiştirebiliyor mu?</p></div>
-<div class="ck"><p>Supabase güvenlik uyarı listesi boş mu?</p></div>
+<div class="ck"><p><b>Proje ve tablolar:</b> geliştirme projesi mi? Yalnızca profiles ve locations mı değişiyor?</p></div>
+<div class="ck"><p><b>Silme:</b> DROP ya da DELETE var mı? Tablo ya da veri silen satır normal değil.</p></div>
+<div class="ck"><p><b>SECURITY DEFINER:</b> varsa gerekçesini sorun; MVT fonksiyonlarında olmamalı.</p></div>
+<div class="ck"><p><b>Service role key</b> istiyor ya da kullanıyor mu? Evet ise durun, reddedin.</p></div>
+<div class="ck"><p><b>Matrisle uyum:</b> her politika bir hücreye denk mi? Anonime yazma, kendi rolünü güncelleme var mı?</p></div>
+<div class="ck"><p><b>Rol nereden okunuyor?</b> raw_user_meta_data geçiyorsa birinci tuzak.</p></div>
+</div>
+<div class="callout"><p>Teknik asistan "tamam" demeden migration onaylanmaz.</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
+<p class="pg">12</p>
+<aside>Bu soruları AI'ın gösterdiği migration üzerinde sesli okuyun. SQL'i anlamanız gerekmez: kelimeleri (DROP, SECURITY DEFINER, raw_user_meta_data) aramanız yeter. Ayrıntı: MCP güvenliği sayfası.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim · iki tarayıcı penceresi</p><h2>Teslim edileni kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1</b> Kayıt, giriş ve çıkış çalışıyor</p></div>
+<div class="ck"><p><b>K2</b> Gizli pencerede harita var, düğmeler yok</p></div>
+<div class="ck"><p><b>K3</b> Giriş yapan kayıt ekliyor, kayıt haritada</p></div>
+<div class="ck"><p><b>K4</b> B hesabı A'nın kaydını değiştiremiyor, silemiyor</p></div>
+<div class="ck"><p><b>K5</b> Kendini admin yapma: "etkilenen satır 0"</p></div>
+<div class="ck"><p><b>K6–K7</b> Uyarı listesi boş; arkadaşın avı başarısız</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
+<div class="ck g"><p>Okuma politikası var mı (harita boş kalmasın)?</p></div>
+<div class="ck g"><p>owner_id'nin varsayılanı auth.uid() mi?</p></div>
+<div class="ck g"><p>Kullanıcı kendi role sütununu değiştirebiliyor mu?</p></div>
+<div class="ck g"><p>Supabase güvenlik uyarı listesi boş mu?</p></div>
+</div>
 </div>
 <div class="callout"><p>Bu derste açık bulmak başarıdır. Bulduğunu sohbete yaz.</p></div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
-<p class="pg">07</p>
-<aside>Bir gönüllünün ekranında bu listeyi birlikte yürütün.</aside>
+<p class="pg">13</p>
+<aside>Sol sütunu kod okumadan yürütün: normal pencerede A hesabı, gizli pencerede B hesabı. Sağ sütunu teknik asistan kontrol eder ve sonucu bir cümleyle söyler. Bulunan açıkları yetki matrisiyle karşılaştırın.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Dersteki adımları kendi deponda tamamla, bir takım arkadaşına avı uygulat.</p><p class="meta">Başarı: K1–K7 karşılandı</p></div>
+<div class="card hl"><h3>İleri</h3><p>"Admin her kaydı silebilsin" için önce kullanıcı hikâyesini ve kabul kriterlerini yaz, yetki matrisini güncelle; sonra promptu ondan üret ve admin ile normal kullanıcıyla iki pencerede test et.</p><p class="meta">Başarı: hikâye, kriterler ve güncel matris prompts.md'de; normal kullanıcı hâlâ başkasının kaydını silemiyor</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
+<p class="pg">14</p>
+<aside>Temel görevi bitirenler ileri göreve geçer. İleri görevde asıl beceri matrisi güncellemek: kod ondan sonra gelir.</aside>
 </section>
 
 <section id="hatalar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık hatalar</h2></div>
-<table>
-<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th></tr>
-<tr><td class="b">RLS sonrası harita boş</td><td>Okuma politikası yok</td><td>select için okuma politikası</td></tr>
-<tr><td class="b">Yeni kayıt eklenemiyor</td><td>owner_id gönderilmiyor</td><td>default auth.uid()</td></tr>
-<tr><td class="b">Kullanıcı kendini admin yapıyor</td><td>Güncelleme politikası role'ü kapsıyor</td><td>role güncellemesini admine aç</td></tr>
-<tr><td class="b">Profil satırı oluşmuyor</td><td>Trigger hatalı</td><td>MCP ile loglara bak</td></tr>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">RLS sonrası harita boş</td><td>Okuma politikası yok</td><td>select için okuma politikası</td><td>🛠️</td></tr>
+<tr><td class="b">Yeni kayıt eklenemiyor</td><td>owner_id gönderilmiyor</td><td>default auth.uid()</td><td>🛠️</td></tr>
+<tr><td class="b">Kullanıcı kendini admin yapıyor</td><td>Güncelleme politikası role'ü kapsıyor</td><td>role güncellemesini admine aç</td><td>🛠️</td></tr>
+<tr><td class="b">AI bir fonksiyona SECURITY DEFINER önerdi</td><td>Kolay yol: RLS'i atlamak</td><td>Onaylamayın, gerekçe sorun; MVT fonksiyonları INVOKER kalır</td><td>🎤</td></tr>
+<tr><td class="b">AI service role key istedi</td><td>Yetki sorununu tam yetkili anahtarla geçiştirme</td><td>Reddedin; tarayıcıda yalnızca anon key</td><td>🎤</td></tr>
+<tr><td class="b">Düğme gizli ama B yine de sildi</td><td>Kural sadece arayüzde</td><td>K4'ü ❌ işaretleyin, RLS'i yeniden isteyin</td><td>🎤 / 🛠️</td></tr>
 </table>
-<p class="note">B planı: <b>lesson-7-done</b> branch'i. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<p class="note">B planı: 3 dakikayı geçerse <b>lesson-7-step-K</b>, dersin sonu <b>lesson-7-done</b>. Çözülmeyen hata Pazar kliniğine kalır.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
-<p class="pg">08</p>
-<aside>Bu tabloyu ders sırasında hata çıktığında açın; baştan anlatmaya gerek yok.</aside>
+<p class="pg">15</p>
+<aside>Bu tabloyu ders sırasında hata çıktığında açın. 🛠️ satırları teknik asistan, 🎤 satırları eğitmen çözer. "Profil satırı oluşmuyor" hatası slayta sığmadı: teknik asistan MCP ile loglara bakar.</aside>
 </section>
 
 <section id="kapanis" class="cream" data-transition="fade">
@@ -214,8 +368,8 @@ td.b{font-weight:600;color:#2B2522}
 <p class="meta">Perşembe 20:30 · Ders 8: Deploy ve final hazırlığı</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 7</p>
-<p class="pg">09</p>
-<aside>Kapanış: soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
+<p class="pg">16</p>
+<aside>Kapanış: bulunan açıkları kısaca toparlayın, soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Kapatılamayan açıkların listesini teknik asistan mentörlere iletir. Teşekkürler.</aside>
 </section>
 
 </div>

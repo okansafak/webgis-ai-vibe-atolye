@@ -70,6 +70,28 @@ td.b{font-weight:600;color:#2B2522}
 .hwi p{font-size:34px;color:#2B2522}
 .meta{font-size:26px;font-weight:600;color:#157A07}
 
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
 #hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
 @media print{
@@ -86,30 +108,48 @@ td.b{font-weight:600;color:#2B2522}
 <section id="cover" class="cover" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
 <img class="logo-big" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
-<p class="eyebrow">Hafta 3 · Perşembe · 20:30–22:00</p>
+<p class="eyebrow">Hafta 3 · Perşembe · 20:30–22:00 · Sprint 3</p>
 <h1>Ders 6</h1>
 <p class="subtitle">3D ve Story Map</p>
 <p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
-<aside>Haritayı üç boyuta taşıyoruz ve onunla bir hikâye anlatıyoruz.</aside>
+<aside>Haritayı üç boyuta taşıyoruz ve onunla bir hikâye anlatıyoruz. Sprint 3'ün ikinci günü: bugünün müşterisi belediyenin iletişim birimi.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 3, ikinci gün</p><h2>Haritadan hikâyeye</h2></div>
+<p class="note">Salı günü Kent Platformu depremleri zaman içinde oynatabilir hâle geldi. Ama vatandaş harita ekranında ne arayacağını bilmez; ona bir hikâye anlatmak gerekir. Hikâyenin metni ve kamera konumları koddan ayrı durmalı ki iletişim ekibi yazılımcı beklemeden düzenleyebilsin.</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: gereksinimi yazar, planı onaylar, sonucu denetler</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: planı ve kodu üretir</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Teknik asistan</h3><p>Teknik lider: hataları okur, gerekirse ekranı devralır</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri: kendi deponuzda hikâyeyi kurar, story.json'u düzenlersiniz</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: 3D arazi ve Moda'nın binalarıyla, kaydırdıkça ilerleyen bir Story Map.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
+<p class="pg">02</p>
+<aside>Bağlamı bir cümleyle bağlayın: "Salı veriyi zamanda oynattık, bugün onu vatandaşa anlatılacak bir hikâyeye çeviriyoruz." Müşterinin iletişim birimi olduğunu, yani kod bilmeyen birinin metni düzenleyeceğini vurgulayın.</aside>
 </section>
 
 <section id="akis" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Bu akşam</p><h2>Dersin akışı</h2></div>
 <div class="row">
-<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Bitmiş bir Story Map</h3></div>
-<div class="tcard"><p class="num">02</p><p class="min">05–15 dk</p><h3>Paket 6 özeti</h3></div>
-<div class="tcard live"><p class="num">03</p><p class="min">15–30 dk</p><h3>3D arazi</h3></div>
-<div class="tcard live"><p class="num">04</p><p class="min">30–45 dk</p><h3>Binalar</h3></div>
-<div class="tcard live"><p class="num">05</p><p class="min">45–75 dk</p><h3>Story Map</h3></div>
-<div class="tcard live"><p class="num">06</p><p class="min">75–85 dk</p><h3>Zaman + hikâye</h3></div>
-<div class="tcard"><p class="num">07</p><p class="min">85–90 dk</p><h3>Hafta 3 ödevi</h3></div>
+<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Bitmiş bir Story Map</h3><p class="who">🎤 "Bugünün hedefi bu"</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">05–10 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard"><p class="num">03</p><p class="min">10–15 dk</p><h3>Paket 6 özeti</h3><p class="who">🎤 Dört fikir</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">15–30 dk</p><h3>3D arazi</h3><p class="who">🎤 K1–K2 · 🛠️ Karolar, konsol</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">30–45 dk</p><h3>Binalar</h3><p class="who">🎤 "Yükseklikler mantıklı mı?" · 🛠️ Zoom sınırı</p></div>
+<div class="tcard live"><p class="num">06</p><p class="min">45–75 dk</p><h3>Story Map</h3><p class="who">🎤 Planı okur, story.json'u değiştirir · 🛠️ Hatalar</p></div>
+<div class="tcard live"><p class="num">07</p><p class="min">75–85 dk</p><h3>Zaman + hikâye</h3><p class="who">🎤 K8 · 🛠️ Animasyon durumu</p></div>
+<div class="tcard"><p class="num">08</p><p class="min">85–90 dk</p><h3>Hafta 3 ödevi</h3><p class="who">🎤 Ödev ve PR incelemesi</p></div>
 </div>
-<p class="note">Turuncu: slayt · Yeşil: canlı uygulama. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<p class="note">Turuncu: slayt · Yeşil: canlı uygulama · Mor: sahadan vaka. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
-<p class="pg">02</p>
-<aside>Akışı kısaca okuyun. Slayt bölümleri kısa, asıl zaman canlı uygulamada.</aside>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. 🎤 eğitmenin, 🛠️ teknik asistanın görevi. İlk beş dakikada bitmiş bir Story Map'i kaydırarak gösterin; hedef gözle görülünce gerisi kolaylaşır.</aside>
 </section>
 
 <section id="cikis" class="orange" data-transition="fade">
@@ -120,87 +160,186 @@ td.b{font-weight:600;color:#2B2522}
 <aside>Dersin sonunda herkesin ekranında ne olacağını net söyleyin. Çıkış kriteri karşılanmadıysa Pazar kliniğine not düşülür.</aside>
 </section>
 
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir belediye iletişim uzmanı olarak</b>, Kadıköy'ün arazisini, binalarını ve deprem verisini kaydırdıkça ilerleyen bir hikâyede göstermek istiyorum, <b>böylece</b> vatandaşa bölgenin deprem riskini harita bilgisi gerektirmeden anlatabilirim.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1–K2</td><td>3D arazi düğmeyle açılıp kapanıyor, yükselti atfı görünüyor</td><td>Haritayı eğ: tepeler kabarık, diken yok; atıf alanında kaynak</td></tr>
+<tr><td class="b">K3–K4</td><td>Moda'nın binaları 3D, yakın zoomda; hiç düz bina yok</td><td>Moda'ya yaklaş: binalar yükseliyor, boyları makul</td></tr>
+<tr><td class="b">K5</td><td>/story adresinde kaydırdıkça kamera ve katmanlar değişiyor</td><td>Üç bölüm arasında kaydır: harita başka yere uçuyor</td></tr>
+<tr><td class="b">K6</td><td>Hikâye story.json'da, kod değişmeden düzenleniyor</td><td>Bir zoom değerini değiştir, kaydet: hikâye değişiyor</td></tr>
+<tr><td class="b">K7</td><td>Mobilde harita üstte, metin altta</td><td>Tarayıcıyı daralt: düzen alt alta geçiyor</td></tr>
+<tr><td class="b">K8</td><td>Zamanlı adımda deprem animasyonu oynuyor</td><td>timeRange olan bölümde Salı günkü animasyon başlıyor</td></tr>
+</table>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. Slaytta K1–K2 ve K3–K4 birleştirildi; tam liste ders dokümanında. "Dersin sonunda neyi kontrol edeceğiz?" sorusunun cevabı bu tablo.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Bu bina neden bu kadar yüksek?"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir belediye için 3D şehir modeli ve kentsel dönüşüm sunumu.</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>"Bütün binalar 3D gösterilsin." Yükseklik verisi binaların yalnızca bir kısmında vardı.</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>Ekip "kat × 3 m" varsayımını hiçbir yere yazmamıştı. Mecliste bir üye bildiği binanın neden alçak göründüğünü sordu; kimse açıklayamadı, modele güven sarsıldı.</p></div>
+<div class="card hl"><h3>Ders</h3><p>Varsayımları ve veri kaynağını uygulamada ve README'de görünür yazın. Bugünkü yükseklik ifadesi aynı varsayımı kullanıyor; farkı, biz onu açıkça yazıyoruz.</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
+<p class="pg">06</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Örnek vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Şablon: Kod bilmeyen eğitmen rehberi.</aside>
+</section>
+
 <section id="ozet" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Paket 6 · videolardan</p><h2>Dört fikir</h2></div>
 <div class="grid2">
-<div class="card"><h3>Kamera</h3><p>Pitch eğim, bearing yön; flyTo uçar, easeTo kayar.</p></div>
-<div class="card"><h3>Terrarium kodlaması</h3><p>encoding: 'terrarium' unutulursa dağlar bozulur.</p></div>
-<div class="card"><h3>Boş yükseklik</h3><p>coalesce: height, kat × 3 m, sonra varsayılan.</p></div>
-<div class="card"><h3>Hikâye veride</h3><p>story.json değişir, kod değişmez.</p></div>
+<div class="card"><h3>Kamera</h3><p>Pitch eğim, bearing yön; flyTo uçar, easeTo kayar. Hikâyenin her adımı bir kamera konumudur.</p></div>
+<div class="card"><h3>Terrarium kodlaması <span class="tn">teknik not</span></h3><p>encoding: 'terrarium' unutulursa dağlar bozulur.</p></div>
+<div class="card"><h3>Boş yükseklik</h3><p>Önce ölçülen yükseklik, yoksa kat × 3 m, o da yoksa varsayılan (coalesce). Bu bir varsayımdır, belgelenmelidir.</p></div>
+<div class="card"><h3>Hikâye veride</h3><p>story.json değişir, kod değişmez. Metni iletişim ekibi düzenler, yazılımcı beklenmez.</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
-<p class="pg">04</p>
-<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. Konu anlatımı videoda; burada tekrar etmeyin.</aside>
+<p class="pg">07</p>
+<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. "Teknik not" kartını teknik asistan bir cümleyle açıklayabilir.</aside>
 </section>
 
 <section id="adimlar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Canlı uygulama</p><h2>Bugün birlikte</h2></div>
 <div class="steps">
-<div class="step"><p class="n">1</p><div class="st"><p class="t">3D arazi</p><p class="d">AWS Terrarium karoları, setTerrain, hillshade</p></div><p class="tag">15–30 dk</p></div>
-<div class="step"><p class="n">2</p><div class="st"><p class="t">Binalar</p><p class="d">fill-extrusion, coalesce, zoom 15+</p></div><p class="tag">30–45 dk</p></div>
-<div class="step"><p class="n">3</p><div class="st"><p class="t">Story Map</p><p class="d">story.json + IntersectionObserver + flyTo</p></div><p class="tag">45–75 dk</p></div>
-<div class="step"><p class="n">4</p><div class="st"><p class="t">Zaman + hikâye</p><p class="d">timeRange olan adımda animasyon oynar</p></div><p class="tag">75–85 dk</p></div>
+<div class="step"><p class="n">1</p><div class="st"><p class="t">3D arazi</p><p class="d">AWS Terrarium karoları, setTerrain, hillshade · K1–K2</p></div><p class="tag">15–30 dk</p></div>
+<div class="step"><p class="n">2</p><div class="st"><p class="t">Binalar</p><p class="d">fill-extrusion, coalesce, zoom 15+ · K3–K4</p></div><p class="tag">30–45 dk</p></div>
+<div class="step"><p class="n">3</p><div class="st"><p class="t">Story Map</p><p class="d">story.json + IntersectionObserver + flyTo · K5–K7</p></div><p class="tag">45–75 dk</p></div>
+<div class="step"><p class="n">4</p><div class="st"><p class="t">Zaman + hikâye</p><p class="d">timeRange olan adımda animasyon oynar · K8</p></div><p class="tag">75–85 dk</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
-<p class="pg">05</p>
-<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız lesson-6-step-K branch'ine geçin.</aside>
+<p class="pg">08</p>
+<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız teknik asistan lesson-6-step-K dalına geçer.</aside>
 </section>
 
 <section id="prompt" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Ana prompt · Prompt 7</p><h2>Story Map</h2></div>
 <div class="prompt">
-<p>/story adresinde scroll tabanlı bir Story Map oluştur:</p>
+<p>/story adresinde scroll tabanlı bir Story Map oluştur: <span class="kk">← K5</span></p>
 <p>- Solda hikâye bölümleri, sağda yapışık (sticky) harita.</p>
-<p>- Bölümleri public/story.json'dan oku:</p>
-<p>  title, text, image, camera {center, zoom, pitch, bearing}, layers</p>
-<p>- Bölüm ekranın ortasına gelince IntersectionObserver ile algıla,</p>
-<p>  o kameraya flyTo yap ve katmanları ayarla.</p>
-<p>- Mobilde harita üstte, metin altta.</p>
+<p>- Bölümleri public/story.json'dan oku: <span class="kk">← K6</span></p>
+<p>&nbsp;&nbsp;title, text, image, camera {center, zoom, pitch, bearing}, layers</p>
+<p>- Bölüm ekranın ortasına gelince IntersectionObserver ile algıla, <span class="kk">← K5</span></p>
+<p>&nbsp;&nbsp;o kameraya flyTo yap ve katmanları ayarla.</p>
+<p>- Mobilde harita üstte, metin altta. <span class="kk">← K7</span></p>
 <p>- Mevcut harita bileşenini yeniden kullan.</p>
 </div>
 <p class="note">Canlı gösterim: story.json'da bir zoom değerini değiştirip kaydedin; kod değişmeden hikâye değişir.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
-<p class="pg">06</p>
-<aside>Promptun tam metni canlı ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
+<p class="pg">09</p>
+<aside>Her satırın hangi kabul kriterine karşılık geldiğini sesli eşleştirin. "←" ile başlayan açıklamalar yapıştırırken silinebilir. Promptun tam metni ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
 </section>
 
-<section id="inceleme" class="cream" data-transition="fade">
+<section id="prompt2" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Kod inceleme</p><h2>AI çıktısında neye bakıyoruz?</h2></div>
-<div class="checklist">
-<div class="ck"><p>raster-dem kaynağında encoding: 'terrarium' var mı?</p></div>
-<div class="ck"><p>Yükseklik için coalesce ile varsayılan verilmiş mi?</p></div>
-<div class="ck"><p>Hikâye adımları koddan ayrı bir JSON'da mı?</p></div>
-<div class="ck"><p>Yeni bir harita mantığı mı yazılmış, yoksa mevcut bileşen mi kullanılmış?</p></div>
+<div class="head"><p class="eyebrow">Adım promptları · Adım 1 ve 2</p><h2>Arazi ve binalar</h2></div>
+<div class="prompt">
+<p class="c">Adım 1 · 3D arazi</p>
+<p>Haritaya raster-dem kaynağı ekle: <span class="kk">← K1</span></p>
+<p>tiles https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png,</p>
+<p>encoding 'terrarium', tileSize 256, maxzoom 15.</p>
+<p>setTerrain ile exaggeration 1.5 uygula.</p>
+<p>Hillshade katmanı ve 3D'yi açıp kapatan bir düğme ekle. <span class="kk">← K1</span></p>
+<p>Atfı haritada göster. <span class="kk">← K2</span></p>
+<p class="c">Adım 2 · Binalar</p>
+<p>public/data/moda_buildings.geojson'u fill-extrusion katmanı olarak ekle. <span class="kk">← K3</span></p>
+<p>Yükseklik için ['coalesce', ['get','height'], ['*', ['get','num_floors'], 3], 6] kullan. <span class="kk">← K4</span></p>
+<p>Renk yükseklikle koyulaşsın. Sadece zoom 15 ve üzerinde görünsün. <span class="kk">← K3</span></p>
 </div>
-<div class="callout"><p>Üç bölüm arasında kaydırdıkça kamera ve katmanlar değişiyor mu?</p></div>
+<p class="note">Sondaki 6, hiç bilgi olmayan binalar için varsayılan 6 metredir. Vakadaki gibi bu varsayım README'ye yazılır.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
-<p class="pg">07</p>
-<aside>Bir gönüllünün ekranında bu listeyi birlikte yürütün.</aside>
+<p class="pg">10</p>
+<aside>Bu iki prompt canlı adımların ilk ikisi. Koddaki ifadeyi açıklamanız gerekmez; "yükseklik yoksa kat × 3 m, o da yoksa 6 m" demeniz yeterli. Adresi ve ifadeyi teknik asistan sohbete yapıştırır.</aside>
+</section>
+
+<section id="onay" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Planı onaylamadan önce</p><h2>Proje yöneticisi soruları</h2></div>
+<div class="checklist">
+<div class="ck"><p>Hikâye metni ve kamera konumları story.json'da mı, yoksa koda mı gömülüyor?</p></div>
+<div class="ck"><p>AI yeni bir harita mı kuruyor, yoksa mevcut harita bileşenini mi kullanıyor?</p></div>
+<div class="ck"><p>Mobil düzen (harita üstte, metin altta) planda var mı?</p></div>
+<div class="ck"><p>Kapsam dışı bir şey var mı: sayfa düzeni kütüphanesi, ek paket, yönetim paneli?</p></div>
+<div class="ck"><p>Varsa AI'a söyleyin: "Bunu plandan çıkar, kapsam dışı."</p></div>
+</div>
+<div class="callout"><p>Bugünün asıl sorusu: iletişim ekibi hikâyeyi yazılımcı beklemeden değiştirebilecek mi?</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
+<p class="pg">11</p>
+<aside>AI'ın planını ekranda sesli okuyun ve bu soruları sırayla sorun. Teknik asistan planda teknik bir eksik görürse sohbete not geçer.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim</p><h2>Teslim edileni kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1–K2</b> Tepeler kabarık, düğme çalışıyor, atıf var</p></div>
+<div class="ck"><p><b>K3–K4</b> Moda'da binalar yükseliyor, boylar makul</p></div>
+<div class="ck"><p><b>K5–K6</b> Kaydırınca kamera değişiyor, JSON'dan düzenleniyor</p></div>
+<div class="ck"><p><b>K7</b> Dar ekranda harita üstte, metin altta</p></div>
+<div class="ck"><p><b>K8</b> Zamanlı bölümde deprem animasyonu oynuyor</p></div>
+<div class="ck"><p>Konumlar doğru, kapsam dışı bir şey yok</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
+<div class="ck g"><p>raster-dem kaynağında encoding: 'terrarium' var mı?</p></div>
+<div class="ck g"><p>Yükseklikte coalesce ile varsayılan var mı?</p></div>
+<div class="ck g"><p>Hikâye adımları koddan ayrı bir JSON'da mı?</p></div>
+<div class="ck g"><p>Mevcut harita bileşeni mi kullanılmış?</p></div>
+</div>
+</div>
+<div class="callout"><p>Üç bölümde kaydırınca kamera ve katmanlar değişiyorsa sohbete ✅ yazın.</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
+<p class="pg">12</p>
+<aside>Sol sütunu bir gönüllünün ekranında kod okumadan birlikte yürütün; K6 için story.json'da bir değeri canlı değiştirin. Sağ sütunu teknik asistan kendi ekranında kontrol eder ve sonucu bir cümleyle söyler.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Dersteki adımları kendi deponda tamamla.</p><p class="meta">Başarı: K1–K8 karşılandı</p></div>
+<div class="card hl"><h3>İleri</h3><p>Hikâyenin sonuna "Veri ve varsayımlar" bölümü için önce kullanıcı hikâyesini ve kabul kriterlerini yaz: kaynaklar, atıflar, yükseklik varsayımı (kat × 3 m, yoksa 6 m). Sonra promptu ondan üret, aynı bilgiyi README'ye yazdır.</p><p class="meta">Başarı: hikâye + kriterler prompts.md'de, bölüm story.json'dan geliyor, README'de varsayım yazıyor</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
+<p class="pg">13</p>
+<aside>Temel görevi bitirenler ileri göreve geçer. İleri görev sahadan vakanın dersini uygulatıyor: varsayımı görünür yazmak.</aside>
 </section>
 
 <section id="hatalar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık hatalar</h2></div>
-<table>
-<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th></tr>
-<tr><td class="b">Dağlar çukur ya da diken</td><td>encoding eksik</td><td>encoding: 'terrarium'</td></tr>
-<tr><td class="b">Arazi çok yavaş</td><td>AWS karoları tarayıcıdan yavaş</td><td>Exaggeration ve maxzoom'u düşür</td></tr>
-<tr><td class="b">Binalar düz</td><td>height boş, varsayılan yok</td><td>coalesce ifadesi</td></tr>
-<tr><td class="b">Kamera zıplıyor</td><td>Birden fazla bölüm tetikleniyor</td><td>Eşik ve rootMargin ayarı</td></tr>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">Dağlar çukur ya da diken</td><td>encoding eksik</td><td>encoding: 'terrarium'</td><td>🛠️</td></tr>
+<tr><td class="b">Arazi çok yavaş</td><td>AWS karoları tarayıcıdan yavaş</td><td>Exaggeration ve maxzoom'u düşür</td><td>🛠️</td></tr>
+<tr><td class="b">Binalar düz</td><td>height boş, varsayılan yok</td><td>coalesce ifadesi</td><td>🛠️</td></tr>
+<tr><td class="b">Kamera zıplıyor</td><td>Birden fazla bölüm tetikleniyor</td><td>Eşik ve rootMargin ayarı</td><td>🛠️</td></tr>
+<tr><td class="b">Binalar aynı boyda ya da gerçek dışı yüksek</td><td>Yükseklik çoğu binada boş ya da kat sayısı hatalı</td><td>Bildiğin bir binayla karşılaştır, varsayımı README'ye yaz</td><td>🎤 / 🧑‍🏫</td></tr>
+<tr><td class="b">Atıf görünmüyor</td><td>"Atfı haritada göster" satırı göz ardı edildi</td><td>AI'a "atfı haritada göster" deyin</td><td>🎤</td></tr>
 </table>
-<p class="note">B planı: <b>lesson-6-done</b> branch'i. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<p class="note">B planı: 3 dakikayı geçerse <b>lesson-6-step-K</b>, dersin sonu <b>lesson-6-done</b>. Çözülmeyen hata Pazar kliniğine kalır.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
-<p class="pg">08</p>
-<aside>Bu tabloyu ders sırasında hata çıktığında açın; baştan anlatmaya gerek yok.</aside>
+<p class="pg">14</p>
+<aside>Bu tabloyu ders sırasında hata çıktığında açın. 🛠️ satırları teknik asistan, 🎤 satırları eğitmen çözer; 🧑‍🏫 satırında gerekirse mentörden destek alın.</aside>
 </section>
 
 <section id="kapanis" class="cream" data-transition="fade">
@@ -214,8 +353,8 @@ td.b{font-weight:600;color:#2B2522}
 <p class="meta">Teslim: Cumartesi 24:00 PR · Pazar 20:30 takım demosu</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 6</p>
-<p class="pg">09</p>
-<aside>Kapanış: soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
+<p class="pg">15</p>
+<aside>Kapanış: soruları alın, ödevi ve PR incelemesini anlatın, bir sonraki buluşmayı hatırlatın. Takılanların listesini teknik asistan mentörlere iletir. Teşekkürler.</aside>
 </section>
 
 </div>

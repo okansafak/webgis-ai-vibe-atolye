@@ -70,6 +70,28 @@ td.b{font-weight:600;color:#2B2522}
 .hwi p{font-size:34px;color:#2B2522}
 .meta{font-size:26px;font-weight:600;color:#157A07}
 
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
 #hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
 @media print{
@@ -86,30 +108,48 @@ td.b{font-weight:600;color:#2B2522}
 <section id="cover" class="cover" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
 <img class="logo-big" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
-<p class="eyebrow">Hafta 1 · Perşembe · 20:30–22:00</p>
+<p class="eyebrow">Hafta 1 · Perşembe · 20:30–22:00 · Sprint 1</p>
 <h1>Ders 2</h1>
 <p class="subtitle">Supabase, MCP ve MVT katmanı</p>
 <p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
-<aside>Bu akşam haritayı veritabanına bağlıyoruz. Programın en teknik akşamı; adımları küçük tutacağız.</aside>
+<aside>Bu akşam haritayı veritabanına bağlıyoruz. Programın en teknik akşamı; adımları küçük tutacağız. Sprint 1'in ikinci günü: projenin veri altyapısı kuruluyor.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 1, ikinci gün</p><h2>Veri altyapısı</h2></div>
+<p class="note">İskelet Salı günü teslim edildi: harita açılıyor, paneller yerinde, ama belediyenin verisi henüz yok. Bugün bir veritabanı kuruyor, AI'a veritabanı üzerinde çalışacağı araçları (MCP) veriyor ve haritaya ilk veri katmanını getiriyoruz. Gerçek projede bu, "veri envanteri ve veritabanı tasarımı" toplantısıdır.</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: gereksinimi yazar, planı onaylar, sonucu denetler</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: planı ve kodu üretir</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Teknik asistan</h3><p>Teknik lider: hataları okur, gerekirse ekranı devralır</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri: kendi Supabase projenizde aynı adımları yürütürsünüz</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: veritabanından gelen ilk katman haritada ve panelden yönetiliyor.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
+<p class="pg">02</p>
+<aside>Salı'nın teslimatını bir cümleyle hatırlatın, sonra bugünün işini söyleyin: "Bugün AI veritabanında çalışacak. Ben önerdiği SQL'i çalıştırmadan önce sizinle birlikte okuyup onaylayacağım."</aside>
 </section>
 
 <section id="akis" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Bu akşam</p><h2>Dersin akışı</h2></div>
 <div class="row">
-<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Bugünün mimarisi</h3></div>
-<div class="tcard"><p class="num">02</p><p class="min">05–15 dk</p><h3>Paket 2 özeti</h3></div>
-<div class="tcard live"><p class="num">03</p><p class="min">15–35 dk</p><h3>MCP ile tablolar ve veri</h3></div>
-<div class="tcard live"><p class="num">04</p><p class="min">35–60 dk</p><h3>MVT fonksiyonu ve harita</h3></div>
-<div class="tcard live"><p class="num">05</p><p class="min">60–75 dk</p><h3>Katman paneli</h3></div>
-<div class="tcard live"><p class="num">06</p><p class="min">75–85 dk</p><h3>Güvenlik incelemesi</h3></div>
-<div class="tcard"><p class="num">07</p><p class="min">85–90 dk</p><h3>Hafta 1 ödevi</h3></div>
+<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Bugünün mimarisi</h3><p class="who">🎤 Veri altyapısı · 🛠️ MCP sorunlarını alt odaya alır</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">05–10 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard"><p class="num">03</p><p class="min">10–15 dk</p><h3>Paket 2 özeti</h3><p class="who">🎤 Dört fikir</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">15–35 dk</p><h3>MCP ile tablolar ve veri</h3><p class="who">🎤 SQL onay soruları · 🛠️ Teknik not</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">35–60 dk</p><h3>MVT fonksiyonu ve harita</h3><p class="who">🎤 ✅/❌ sayar · 🛠️ Konsol ve ağ istekleri</p></div>
+<div class="tcard live"><p class="num">06</p><p class="min">60–75 dk</p><h3>Katman paneli</h3><p class="who">🎤 "AI neyi değiştirdi?" · 🛠️ Commit</p></div>
+<div class="tcard live"><p class="num">07</p><p class="min">75–85 dk</p><h3>Sonuç denetimi ve güvenlik</h3><p class="who">🎤 K1–K8 · 🛠️ Teknik kontrol</p></div>
+<div class="tcard"><p class="num">08</p><p class="min">85–90 dk</p><h3>Hafta 1 ödevi</h3><p class="who">🎤 Ödev · 🛠️ Takılanlar mentörlere</p></div>
 </div>
-<p class="note">Turuncu: slayt · Yeşil: canlı uygulama. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<p class="note">Turuncu: slayt · Yeşil: canlı uygulama · Mor: sahadan vaka. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
-<p class="pg">02</p>
-<aside>Akışı kısaca okuyun. Slayt bölümleri kısa, asıl zaman canlı uygulamada.</aside>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. 🎤 sizin, 🛠️ teknik asistanın görevi. MCP bağlantısı çalışmayanları teknik asistan baştan alt odaya alır; siz akışa devam edin.</aside>
 </section>
 
 <section id="cikis" class="orange" data-transition="fade">
@@ -120,35 +160,69 @@ td.b{font-weight:600;color:#2B2522}
 <aside>Dersin sonunda herkesin ekranında ne olacağını net söyleyin. Çıkış kriteri karşılanmadıysa Pazar kliniğine not düşülür.</aside>
 </section>
 
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir belediye çalışanı olarak</b>, Kadıköy'deki noktaların veritabanından gelip haritada ayrı bir katman olarak görünmesini ve bu katmanı panelden açıp kapatabilmeyi istiyorum, <b>böylece</b> veri güncellendiğinde haritayı yeniden yaptırmak zorunda kalmam.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1–K2</td><td>locations ve events tabloları var ve dolu</td><td>Table Editor'da iki tablo; kayıt sayısı &gt; 0</td></tr>
+<tr><td class="b">K3</td><td>Koordinat sistemi doğru: SRID 4326</td><td>AI'ın cevabında 4326; bildiğiniz yer doğru konumda</td></tr>
+<tr><td class="b">K4</td><td>MVT fonksiyonu çalışıyor</td><td>Test karesinin uzunluğu sıfırdan büyük</td></tr>
+<tr><td class="b">K5–K6</td><td>Katman haritada, panelden yönetiliyor</td><td>Renkli noktalar; kutucuk ve kaydırıcı çalışıyor</td></tr>
+<tr><td class="b">K7</td><td>Her şema değişikliği depoda</td><td>GitHub'da supabase/migrations dosyaları</td></tr>
+<tr><td class="b">K8</td><td>Gizli anahtar sızmadı</td><td>Service role key istenmedi; .env GitHub'da yok</td></tr>
+</table>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. Slaytta K1–K2 ve K5–K6 birleştirildi; sekiz kriterin tamamı ders dokümanında. "Dersin sonunda neyi kontrol edeceğiz?" sorusunun cevabı bu tablo.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Koordinatlar zaten dosyada var"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir ilçe belediyesi için altyapı ve imar görüntüleyicisi (2010'ların sonu).</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>Hat ve parsel verisinin yeni web haritasına aktarılması. Şartname koordinat sisteminden hiç söz etmiyordu.</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>Eski yerel projeksiyondaki veri WGS84 sanılarak yüklendi; katmanlar 100–200 metre kaydı. Önce saha ekibi fark etti, iki hafta kaybedildi.</p></div>
+<div class="card hl"><h3>Ders</h3><p>Koordinat sistemi (SRID) bir gereksinimdir. Promptta geometry(Point, 4326) ve "SRID'i kontrol et" bu yüzden var. SQL'i onaylamadan önce SRID'e bakın.</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
+<p class="pg">06</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Sonunda bağlayın: "Bugün SQL'i onaylarken ilk baktığımız şey 4326 olacak." Şablon: Kod bilmeyen eğitmen rehberi.</aside>
+</section>
+
 <section id="ozet" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Paket 2 · videolardan</p><h2>Dört fikir</h2></div>
 <div class="grid2">
-<div class="card"><h3>4326 sakla, 3857'de göster</h3><p>Veritabanında derece, haritada Web Mercator.</p></div>
-<div class="card"><h3>Anon key ve service role key</h3><p>Anon key tarayıcıya gider. Service role key asla.</p></div>
-<div class="card"><h3>z/x/y</h3><p>Harita sadece ekranda gördüğü kareleri ister.</p></div>
-<div class="card"><h3>SECURITY INVOKER</h3><p>Tablo kuralları fonksiyonun içinde de geçerli kalır.</p></div>
+<div class="card"><h3>4326 sakla, 3857'de göster</h3><p>Veritabanında derece, haritada Web Mercator. Veri tek bir koordinat sisteminde saklanır, gösterim için dönüştürülür.</p></div>
+<div class="card"><h3>Anon key ve service role key</h3><p>Anon key tarayıcıya gider, service role key asla. Biri misafir kartı, diğeri bütün kapıları açan ana anahtar.</p></div>
+<div class="card"><h3>z/x/y</h3><p>Harita sadece ekranda gördüğü kareleri ister. Veri büyüse de harita hızlı kalır.</p></div>
+<div class="card"><h3>SECURITY INVOKER <span class="tn">teknik not</span></h3><p>Fonksiyon onu çağıranın yetkisiyle çalışır; tablo kuralları fonksiyonun içinde de geçerli kalır.</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
-<p class="pg">04</p>
-<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. Konu anlatımı videoda; burada tekrar etmeyin.</aside>
+<p class="pg">07</p>
+<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. Anahtar benzetmesi (misafir kartı / ana anahtar) sizin için en önemli kart: K8'i bununla denetleyeceğiz. "Teknik not" kartını teknik asistan bir cümleyle açıklayabilir.</aside>
 </section>
 
 <section id="adimlar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Canlı uygulama</p><h2>Bugün birlikte</h2></div>
 <div class="steps">
-<div class="step"><p class="n">1</p><div class="st"><p class="t">MCP ile tablolar</p><p class="d">PostGIS + iki tablo + GIST indeksi; SQL'i oku, onayla</p></div><p class="tag">15–25 dk</p></div>
-<div class="step"><p class="n">2</p><div class="st"><p class="t">Veri</p><p class="d">seed.sql'i çalıştır, kayıtları say</p></div><p class="tag">25–35 dk</p></div>
-<div class="step"><p class="n">3</p><div class="st"><p class="t">MVT fonksiyonu</p><p class="d">Migration + z=13, x=4756, y=3072 testi</p></div><p class="tag">35–45 dk</p></div>
+<div class="step"><p class="n">1</p><div class="st"><p class="t">MCP ile tablolar</p><p class="d">PostGIS + iki tablo + GIST indeksi; SQL'i oku, onay sorularıyla denetle, onayla</p></div><p class="tag">15–25 dk</p></div>
+<div class="step"><p class="n">2</p><div class="st"><p class="t">Veri</p><p class="d">seed.sql'i çalıştır, kayıtları say, SRID'i kontrol et</p></div><p class="tag">25–35 dk</p></div>
+<div class="step"><p class="n">3</p><div class="st"><p class="t">MVT fonksiyonu</p><p class="d">Prompt 2: migration + z=13, x=4756, y=3072 testi</p></div><p class="tag">35–45 dk</p></div>
 <div class="step"><p class="n">4</p><div class="st"><p class="t">Haritaya bağla</p><p class="d">addProtocol + Accept: application/octet-stream</p></div><p class="tag">45–60 dk</p></div>
-<div class="step"><p class="n">5</p><div class="st"><p class="t">Katman paneli</p><p class="d">Görünürlük ve opaklık</p></div><p class="tag">60–75 dk</p></div>
+<div class="step"><p class="n">5</p><div class="st"><p class="t">Katman paneli</p><p class="d">Prompt 3: görünürlük ve opaklık, sonra commit</p></div><p class="tag">60–75 dk</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
-<p class="pg">05</p>
-<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız lesson-2-step-K branch'ine geçin.</aside>
+<p class="pg">08</p>
+<aside>Her adımdan sonra ✅/❌ kontrolü. 1 ve 3. adımda AI SQL'i gösterince durun ve onay sorularını sesli okuyun. 3 dakikadan uzun takılırsanız teknik asistan lesson-2-step-K dalına geçer.</aside>
 </section>
 
 <section id="prompt" data-transition="fade">
@@ -157,54 +231,119 @@ td.b{font-weight:600;color:#2B2522}
 <div class="prompt">
 <p class="c">Rol</p>
 <p>PostgreSQL ve PostGIS uzmanı backend geliştiricisisin. Supabase MCP araçlarını kullan.</p>
+<p class="c">Bağlam</p>
+<p>Kadıköy Belediyesi için halka açık bir kent platformu. Supabase geliştirme projesi.</p>
 <p class="c">İstek</p>
-<p>locations için MVT üreten bir fonksiyon yaz:</p>
+<p>locations için MVT üreten bir fonksiyon yaz: <span class="kk">← K4</span></p>
 <p>- z, x, y integer · dönüş tipi bytea</p>
 <p>- ST_TileEnvelope, ST_AsMVTGeom (3857), ST_AsMVT · katman adı 'locations'</p>
 <p>- id, name, category taşı; id'yi feature id olarak ver</p>
-<p>- SECURITY INVOKER ve STABLE</p>
+<p>- SECURITY INVOKER ve STABLE <span class="kk">← K8</span></p>
 <p class="c">Sıra</p>
-<p>Migration olarak hazırla, UYGULAMADAN ÖNCE GÖSTER.</p>
-<p>Sonra z=13, x=4756, y=3072 için tile uzunluğunu test et.</p>
+<p>Migration olarak hazırla, UYGULAMADAN ÖNCE GÖSTER. <span class="kk">← K7</span></p>
+<p>Sonra z=13, x=4756, y=3072 için tile uzunluğunu test et. <span class="kk">← K4</span></p>
 </div>
 <p class="note">MCP sadece geliştirme projesine bağlı ve tek projeye kısıtlı. Otomatik onay kapalı.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
-<p class="pg">06</p>
-<aside>Promptun tam metni canlı ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
+<p class="pg">09</p>
+<aside>Bu prompt Adım 3'te çalıştırılır. Her satırın hangi kabul kriterine karşılık geldiğini sesli eşleştirin. "←" açıklamaları yapıştırırken silinebilir. Tam metin ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
 </section>
 
-<section id="inceleme" class="cream" data-transition="fade">
+<section id="prompt2" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Kod inceleme</p><h2>AI çıktısında neye bakıyoruz?</h2></div>
+<div class="head"><p class="eyebrow">Adım 1 · MCP · Prompt 2'den önce</p><h2>Tablolar</h2></div>
+<div class="prompt">
+<p>Supabase MCP araçlarını kullan.</p>
+<p>Kadıköy Belediyesi kent platformunun geliştirme veritabanı üzerinde çalışıyoruz.</p>
+<p>1. PostGIS eklentisini aç. <span class="kk">← K1</span></p>
+<p>2. locations tablosu: id uuid, name text, category text, description text,</p>
+<p>   created_at timestamptz, geom geometry(Point, 4326). <span class="kk">← K1, K3</span></p>
+<p>3. events tablosu: id uuid, title text, category text, magnitude numeric,</p>
+<p>   event_date timestamptz, description text, geom geometry(Point, 4326). <span class="kk">← K1, K3</span></p>
+<p>4. İki tablonun geom sütununa GIST indeksi ekle.</p>
+<p>Bunları tek bir migration olarak hazırla. UYGULAMADAN ÖNCE SQL'i bana göster. <span class="kk">← K7</span></p>
+</div>
+<p class="note">Adım 2 (seed.sql + kayıt sayısı ve SRID kontrolü), Adım 4 (haritaya bağla) ve Prompt 3 (katman paneli): tam metin ders dokümanında.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
+<p class="pg">10</p>
+<aside>Dersin ilk canlı promptu. Geometri satırlarında "Point" ve "4326" kelimelerini gösterin: sahadan vakadaki hatanın önlemi bu iki kelime. Adım 2'de AI'ın cevabında iki sayıya bakın: kayıt sayısı sıfırdan büyük mü, SRID 4326 mı?</aside>
+</section>
+
+<section id="onay" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">SQL'i onaylamadan önce</p><h2>Proje yöneticisi soruları</h2></div>
 <div class="checklist">
-<div class="ck"><p>Fonksiyonda SECURITY INVOKER ve integer parametreler var mı?</p></div>
-<div class="ck"><p>.env dosyası .gitignore'da mı?</p></div>
-<div class="ck"><p>Kodda service role key geçiyor mu?</p></div>
-<div class="ck"><p>supabase/migrations klasöründe MCP'nin uyguladığı dosyalar var mı?</p></div>
+<div class="ck"><p>Adım 1: Sadece locations ve events mi oluşuyor? Geometri geometry(Point, 4326) mı? Başka sayı görürseniz onaylamayın.</p></div>
+<div class="ck"><p>DROP, DELETE ya da "tabloyu yeniden oluştur" var mı? Varsa durun, teknik asistana sorun.</p></div>
+<div class="ck"><p>SECURITY DEFINER yazıyor mu? Yazmamalı; istediğimiz SECURITY INVOKER.</p></div>
+<div class="ck"><p>Prompt 2: Fonksiyon sadece locations tablosunu mu okuyor?</p></div>
+<div class="ck"><p>Migration olarak mı hazırlanmış, yoksa doğrudan mı uygulanmak isteniyor?</p></div>
+</div>
+<div class="callout"><p>Otomatik onay kapalı: SQL'i siz onaylamadan veritabanında hiçbir şey değişmez.</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
+<p class="pg">11</p>
+<aside>AI SQL'i gösterdiğinde bu slayda dönün ve soruları sesli okuyun; cevapları ekrandaki SQL'de kelime arayarak bulursunuz. Adım 2'de yalnızca okuma yapılır: AI veri silmek ya da tablo değiştirmek isterse durun. Teknik asistan SQL'de teknik sorun görürse sohbete not geçer.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim</p><h2>Teslim edileni kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1–K2</b> İki tablo Table Editor'da, kayıt sayıları mantıklı</p></div>
+<div class="ck"><p><b>K3</b> SRID 4326; Moda, Kadıköy iskelesi doğru konumda</p></div>
+<div class="ck"><p><b>K4</b> MVT testi sıfırdan büyük uzunluk döndürdü</p></div>
+<div class="ck"><p><b>K5–K6</b> Renkli noktalar Kadıköy'de; açılıp kapanıyor, saydamlaşıyor</p></div>
+<div class="ck"><p><b>K7</b> GitHub'da supabase/migrations dosyaları</p></div>
+<div class="ck"><p><b>K8</b> Service role key istenmedi; .env GitHub'da yok</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
+<div class="ck g"><p>Fonksiyonda SECURITY INVOKER ve integer parametreler var mı?</p></div>
+<div class="ck g"><p>.env dosyası .gitignore'da mı?</p></div>
+<div class="ck g"><p>Kodda service role key geçiyor mu?</p></div>
+<div class="ck g"><p>supabase/migrations'ta MCP'nin uyguladığı dosyalar var mı?</p></div>
+</div>
 </div>
 <div class="callout"><p>Kadıköy'deki yeşil alanları renkli noktalar olarak görenler ✅ yazsın.</p></div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
-<p class="pg">07</p>
-<aside>Bir gönüllünün ekranında bu listeyi birlikte yürütün.</aside>
+<p class="pg">12</p>
+<aside>Sol sütunu bir gönüllünün ekranında ve Supabase panelinde, kod okumadan birlikte yürütün. Sağ sütunu teknik asistan kendi ekranında kontrol eder ve sonucu bir cümleyle söyler. Güvenlik incelemesi K8 ile yapılır.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Dersteki adımları kendi deponda tamamla.</p><p class="meta">Başarı: K1–K8 karşılandı</p></div>
+<div class="card hl"><h3>İleri</h3><p>events tablosunu ikinci katman olarak getirmeden önce kullanıcı hikâyesini ve kabul kriterlerini (SRID ve geometri tipi dahil) yaz; sonra Prompt 2 ve Adım 4'ü events için uyarla.</p><p class="meta">Başarı: hikâye + kriterler prompts.md'de, events katmanı haritada ve panelden açılıp kapanıyor, yeni migration depoda</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
+<p class="pg">13</p>
+<aside>Temel görevi bitirenler ileri göreve geçer. İleri görevde asıl beceri kodu değil, gereksinimi yazmak: SRID ve geometri tipini kriterlere yazmayı unutmasınlar.</aside>
 </section>
 
 <section id="hatalar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık hatalar</h2></div>
-<table>
-<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th></tr>
-<tr><td class="b">Katman boş, istekler 200</td><td>Tile metin (hex) olarak geliyor</td><td>Accept: application/octet-stream; rpc yerine fetch</td></tr>
-<tr><td class="b">401 / 403</td><td>apikey başlığı eksik</td><td>Başlıkları kontrol et</td></tr>
-<tr><td class="b">Noktalar Afrika açıklarında</td><td>Enlem/boylam ters</td><td>Seed'de boylam, enlem sırası</td></tr>
-<tr><td class="b">MCP araçları görünmüyor</td><td>Bağlantı onaylanmamış</td><td>MCP'yi yeniden yetkilendir</td></tr>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">Katman boş, istekler 200</td><td>Tile metin (hex) olarak geliyor</td><td>Accept: application/octet-stream; rpc yerine fetch</td><td>🛠️</td></tr>
+<tr><td class="b">401 / 403</td><td>apikey başlığı eksik</td><td>Başlıkları kontrol et</td><td>🛠️</td></tr>
+<tr><td class="b">Noktalar Afrika açıklarında</td><td>Enlem/boylam ters</td><td>Seed'de boylam, enlem sırası</td><td>🎤 fark eder · 🛠️</td></tr>
+<tr><td class="b">MCP araçları görünmüyor</td><td>Bağlantı onaylanmamış</td><td>MCP'yi yeniden yetkilendir</td><td>🛠️ / 🧑‍🏫</td></tr>
+<tr><td class="b">AI service role key istiyor</td><td>İzin hatasını kestirmeden çözmeye çalışıyor</td><td>Reddedin; anon key ve tablo kuralları yeterli</td><td>🎤</td></tr>
+<tr><td class="b">AI SQL'i göstermeden uyguladı</td><td>"UYGULAMADAN ÖNCE GÖSTER" silinmiş ya da göz ardı edilmiş</td><td>"Dur, önce SQL'i göster"; supabase/migrations'ı kontrol ettir</td><td>🎤</td></tr>
 </table>
-<p class="note">B planı: <b>lesson-2-done</b> branch'i. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<p class="note">B planı: 3 dakikayı geçerse <b>lesson-2-step-K</b>, dersin sonu <b>lesson-2-done</b>. Çözülmeyen hata Pazar kliniğine kalır.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
-<p class="pg">08</p>
-<aside>Bu tabloyu ders sırasında hata çıktığında açın; baştan anlatmaya gerek yok.</aside>
+<p class="pg">14</p>
+<aside>Bu tabloyu ders sırasında hata çıktığında açın. 🛠️ satırları teknik asistan, 🎤 satırları siz çözersiniz; 🧑‍🏫 mentör desteği. Noktalar Afrika açıklarında görünürse bunu fark etmek sizin işiniz: bildiğiniz yer yanlış konumdaysa söyleyin.</aside>
 </section>
 
 <section id="kapanis" class="cream" data-transition="fade">
@@ -215,11 +354,12 @@ td.b{font-weight:600;color:#2B2522}
 <div class="hwi"><p class="n">2</p><p>En az iki katman ve bir kategorik filtre</p></div>
 <div class="hwi"><p class="n">3</p><p>Takım arkadaşının PR'ını incele</p></div>
 </div>
+<p class="note">İpucu: Verini yüklemeden önce koordinat sistemini (SRID) öğren ve kullanıcı hikâyene yaz.</p>
 <p class="meta">Teslim: Cumartesi 24:00 PR · Pazar 20:30 takım demosu</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 2</p>
-<p class="pg">09</p>
-<aside>Kapanış: soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
+<p class="pg">15</p>
+<aside>Kapanış: soruları alın, ödevi ve teslim zamanını hatırlatın. Bugünkü sahadan vakayı bir kez daha anın: kendi verilerinin SRID'ini bilmeden yüklemesinler. Teşekkürler.</aside>
 </section>
 
 </div>

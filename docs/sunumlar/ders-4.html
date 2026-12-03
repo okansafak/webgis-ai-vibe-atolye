@@ -70,6 +70,28 @@ td.b{font-weight:600;color:#2B2522}
 .hwi p{font-size:34px;color:#2B2522}
 .meta{font-size:26px;font-weight:600;color:#157A07}
 
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
 #hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
 @media print{
@@ -86,30 +108,48 @@ td.b{font-weight:600;color:#2B2522}
 <section id="cover" class="cover" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
 <img class="logo-big" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
-<p class="eyebrow">Hafta 2 · Perşembe · 20:30–22:00</p>
+<p class="eyebrow">Hafta 2 · Perşembe · 20:30–22:00 · Sprint 2</p>
 <h1>Ders 4</h1>
 <p class="subtitle">Dashboard ve buffer analizi</p>
 <p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
-<aside>Haritayı bir analiz aracına çeviriyoruz: sayılar, grafik ve mesafe analizi.</aside>
+<aside>Haritayı bir analiz aracına çeviriyoruz: sayılar, grafik ve mesafe analizi. Bugün Sprint 2'nin ikinci günü; talep belediye yönetiminden geliyor.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 2, ikinci gün</p><h2>Yönetici için dashboard ve analiz</h2></div>
+<p class="note">Salı günü platform kullanıcıyla konuşmaya başladı: tıklanıyor, aranıyor, tablo Excel'e iniyor. Bu kez talep yönetimden: "Her noktaya tek tek tıklayacak vaktim yok. Durumu birkaç sayı ve bir grafikle özetleyin; seçtiğim bir yerin çevresini de ölçebileyim."</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: gereksinimi yazar, planı ve SQL'i onaylar, sonucu denetler</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: planı, SQL'i ve kodu üretir</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Teknik asistan</h3><p>Teknik lider: hataları okur, gerekirse ekranı devralır</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri: kendi deponuzda aynı adımları yürütürsünüz</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: KPI kartları, aylık grafik ve metre cinsinden buffer. Sprint Pazar demosuyla kapanıyor.</p>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
+<p class="pg">02</p>
+<aside>Yöneticinin talebini sesli okuyun. Bugün "gösterge" kavramını konuşacağız: bir sayıyı ekrana koymadan önce neyi saydığını ve birimini yazmak gerekir.</aside>
 </section>
 
 <section id="akis" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Bu akşam</p><h2>Dersin akışı</h2></div>
 <div class="row">
-<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Bugünün çıkışı</h3></div>
-<div class="tcard"><p class="num">02</p><p class="min">05–15 dk</p><h3>Paket 4 özeti</h3></div>
-<div class="tcard live"><p class="num">03</p><p class="min">15–30 dk</p><h3>İstatistikler ve KPI</h3></div>
-<div class="tcard live"><p class="num">04</p><p class="min">30–45 dk</p><h3>Grafik</h3></div>
-<div class="tcard live"><p class="num">05</p><p class="min">45–70 dk</p><h3>Turf.js buffer</h3></div>
-<div class="tcard live"><p class="num">06</p><p class="min">70–80 dk</p><h3>PostGIS ile karşılaştır</h3></div>
-<div class="tcard"><p class="num">07</p><p class="min">80–90 dk</p><h3>Hafta 2 ödevi</h3></div>
+<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Bugünün çıkışı</h3><p class="who">🎤 Talep ve gösterge tanımları · 🛠️ Salı'dan kalanlar</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">05–10 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard"><p class="num">03</p><p class="min">10–15 dk</p><h3>Paket 4 özeti</h3><p class="who">🎤 Dört fikir</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">15–30 dk</p><h3>İstatistikler ve KPI</h3><p class="who">🎤 SQL'i sesli okur · 🛠️ SQL ve migration</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">30–45 dk</p><h3>Grafik</h3><p class="who">🎤 "Toplam tutuyor mu?" · 🛠️ Grafik hataları</p></div>
+<div class="tcard live"><p class="num">06</p><p class="min">45–70 dk</p><h3>Turf.js buffer</h3><p class="who">🎤 Planı okur, K4–K7 · 🛠️ Birim hatası</p></div>
+<div class="tcard live"><p class="num">07</p><p class="min">70–80 dk</p><h3>PostGIS ile karşılaştır</h3><p class="who">🎤 İki sayı yan yana · 🛠️ Farkı açıklar</p></div>
+<div class="tcard"><p class="num">08</p><p class="min">80–90 dk</p><h3>Hafta 2 ödevi</h3><p class="who">🎤 K1–K8 sayımı · 🛠️ Liste mentörlere</p></div>
 </div>
-<p class="note">Turuncu: slayt · Yeşil: canlı uygulama. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<p class="note">Turuncu: slayt · Yeşil: canlı uygulama · Mor: sahadan vaka. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
-<p class="pg">02</p>
-<aside>Akışı kısaca okuyun. Slayt bölümleri kısa, asıl zaman canlı uygulamada.</aside>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. 🎤 sizin, 🛠️ teknik asistanın görevi. Bugün iki kez SQL onayı var: AI'ın gösterdiği SQL'i onaylamadan önce sesli okuyacaksınız.</aside>
 </section>
 
 <section id="cikis" class="orange" data-transition="fade">
@@ -120,34 +160,68 @@ td.b{font-weight:600;color:#2B2522}
 <aside>Dersin sonunda herkesin ekranında ne olacağını net söyleyin. Çıkış kriteri karşılanmadıysa Pazar kliniğine not düşülür.</aside>
 </section>
 
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir belediye afet koordinasyon yöneticisi olarak</b>, depremlerin genel durumunu birkaç sayı ve bir grafikte görmek ve seçtiğim bir noktanın belirli bir mesafe çevresinde kaç deprem olduğunu ölçmek istiyorum, <b>böylece</b> öncelik ve kaynak kararlarını veriye dayanarak verebilirim.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1</td><td>Üç KPI kartı: toplam, en büyük büyüklük, son 30 gün</td><td>Sayılar mantıklı; son 30 gün toplamdan büyük olamaz</td></tr>
+<tr><td class="b">K2</td><td>Büyüklük filtresi KPI'ları ve grafiği birlikte değiştiriyor</td><td>En küçük büyüklüğü artır: sayılar azalıyor</td></tr>
+<tr><td class="b">K3</td><td>Aylara göre dağılım çubuk grafikte</td><td>Aylar sırayla; çubukların toplamı kartla tutarlı</td></tr>
+<tr><td class="b">K4–K5</td><td>"Analiz" ile nokta seçiliyor, mesafe metre; buffer yarı saydam ve ölçekle tutarlı</td><td>Kutuda 500 yazıyor; 500 m birkaç sokak kadar, ilçeyi kaplamıyor</td></tr>
+<tr><td class="b">K6–K7</td><td>Buffer içindeki depremler sayılıp vurgulanıyor; "Temizle" sadece analizi kaldırıyor</td><td>Sayı zoom'la değişmiyor; Temizle sonrası depremler duruyor</td></tr>
+<tr><td class="b">K8</td><td>Turf ve PostGIS sonucu yan yana</td><td>İki sayı aynı ya da fark açıklanabiliyor</td></tr>
+</table>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. Yer kazanmak için K4–K5 ve K6–K7 aynı satırda; ders dokümanında sekiz kriter ayrı ayrı yazıyor. Gösterge tanımları tablosu Adım 1 slaytında.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Aynı gösterge, iki sonuç"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir il belediyesi için kent göstergeleri raporu (2010'ların sonu).</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>Tutanakta tek satır: "Mahalle bazında kişi başına yeşil alan hesaplanacak."</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>İki birim ayrı hesapladı: biri yalnız parkları m² verdi, diğeri refüjleri de sayıp hektar yazdı ve birimi belirsiz 500'lük tampon ekledi. Rapor meclise çelişen iki tabloyla gitti, karar ertelendi.</p></div>
+<div class="card hl"><h3>Ders</h3><p>Gösterge tanımı, kapsamı ve birimiyle yazılır. Mesafenin birimi (metre / km) açıkça söylenir. Gösterge tablosu ve units: 'meters' satırı bu yüzden var.</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
+<p class="pg">06</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Örnek vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Şablon: Kod bilmeyen eğitmen rehberi.</aside>
+</section>
+
 <section id="ozet" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Paket 4 · videolardan</p><h2>Dört fikir</h2></div>
 <div class="grid2">
-<div class="card"><h3>Saymayı veritabanına yaptır</h3><p>Satırları indirme, sonucu iste.</p></div>
-<div class="card"><h3>Grafiği güncelle</h3><p>Her seferinde yeniden yaratma, kapanınca destroy et.</p></div>
-<div class="card"><h3>units: 'meters'</h3><p>Birim verilmezse Turf kilometre varsayar.</p></div>
-<div class="card"><h3>Analiz ayrı katmanda</h3><p>Kullanıcının analizi gerçek veriye karışmaz.</p></div>
+<div class="card"><h3>Saymayı veritabanına yaptır</h3><p>Bütün satırları indirip tarayıcıda sayma; veritabanından sadece sonucu iste. Hızlıdır ve sonuç tüm veriye dayanır.</p></div>
+<div class="card"><h3>Birimi yaz</h3><p>Birim verilmezse Turf kilometre varsayar; 500 metre 500 kilometreye dönüşür (units: 'meters').</p></div>
+<div class="card"><h3>Analiz ayrı katmanda</h3><p>Kullanıcının çizdiği analiz gerçek veriye karışmaz; "Temizle" deyince sadece analiz gider.</p></div>
+<div class="card"><h3>Grafiği güncelle <span class="tn">teknik not</span></h3><p>Her seferinde yeniden yaratma, kapanınca destroy et.</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
-<p class="pg">04</p>
-<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. Konu anlatımı videoda; burada tekrar etmeyin.</aside>
+<p class="pg">07</p>
+<aside>Her kartı bir cümleyle anlatın ve bir soruyla sınayın. "Teknik not" kartını teknik asistan bir cümleyle açıklayabilir.</aside>
 </section>
 
 <section id="adimlar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Canlı uygulama</p><h2>Bugün birlikte</h2></div>
 <div class="steps">
-<div class="step"><p class="n">1</p><div class="st"><p class="t">İstatistik fonksiyonları</p><p class="d">MCP ile event_stats ve events_by_month, sonra KPI kartları</p></div><p class="tag">15–30 dk</p></div>
+<div class="step"><p class="n">1</p><div class="st"><p class="t">İstatistik fonksiyonları</p><p class="d">MCP ile event_stats ve events_by_month, sonra KPI kartları. SQL onaydan önce sesli okunur.</p></div><p class="tag">15–30 dk</p></div>
 <div class="step"><p class="n">2</p><div class="st"><p class="t">Grafik</p><p class="d">Chart.js çubuk grafiği, filtreyle güncelleniyor</p></div><p class="tag">30–45 dk</p></div>
-<div class="step"><p class="n">3</p><div class="st"><p class="t">Buffer</p><p class="d">Turf.js, metre, içindeki depremler</p></div><p class="tag">45–70 dk</p></div>
-<div class="step"><p class="n">4</p><div class="st"><p class="t">PostGIS ile karşılaştır</p><p class="d">ST_DWithin sonucu Turf ile yan yana</p></div><p class="tag">70–80 dk</p></div>
+<div class="step"><p class="n">3</p><div class="st"><p class="t">Buffer</p><p class="d">Prompt 5: Turf.js, metre, içindeki depremler. Önce plan.</p></div><p class="tag">45–70 dk</p></div>
+<div class="step"><p class="n">4</p><div class="st"><p class="t">PostGIS ile karşılaştır</p><p class="d">MCP ile events_within: ST_DWithin + geography, sonucu Turf ile yan yana</p></div><p class="tag">70–80 dk</p></div>
 </div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
-<p class="pg">05</p>
-<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız lesson-4-step-K branch'ine geçin.</aside>
+<p class="pg">08</p>
+<aside>Her adımdan sonra ✅/❌ kontrolü. 3 dakikadan uzun takılırsanız teknik asistan lesson-4-step-K dalına geçer.</aside>
 </section>
 
 <section id="prompt" data-transition="fade">
@@ -155,52 +229,126 @@ td.b{font-weight:600;color:#2B2522}
 <div class="head"><p class="eyebrow">Ana prompt · Prompt 5</p><h2>Buffer analizi</h2></div>
 <div class="prompt">
 <p>Turf.js ile buffer analizi ekle:</p>
-<p>1. 'Analiz' düğmesiyle kullanıcı haritada bir nokta seçsin.</p>
-<p>2. Mesafe metre cinsinden girilsin (varsayılan 500).</p>
-<p>3. turf.buffer'da units: 'meters' kullan.</p>
-<p>4. Buffer'ı ayrı bir GeoJSON kaynağında yarı saydam göster.</p>
-<p>5. İçindeki depremleri bul, say ve vurgula.</p>
-<p>6. 'Temizle' düğmesi analiz katmanını boşaltsın.</p>
+<p>1. 'Analiz' düğmesiyle kullanıcı haritada bir nokta seçsin. <span class="kk">← K4</span></p>
+<p>2. Mesafe metre cinsinden girilsin (varsayılan 500). <span class="kk">← K4</span></p>
+<p>3. turf.buffer'da units: 'meters' kullan. <span class="kk">← K5</span></p>
+<p>4. Buffer'ı ayrı bir GeoJSON kaynağında yarı saydam göster. <span class="kk">← K5, K7</span></p>
+<p>5. İçindeki depremleri bul, say ve vurgula. <span class="kk">← K6</span></p>
+<p>6. 'Temizle' düğmesi analiz katmanını boşaltsın. <span class="kk">← K7</span></p>
 <p>Fonksiyonları src/analysis/ altında ayrı dosyalara böl.</p>
+<p class="c">Şimdilik KOD YAZMA, önce planı açıkla.</p>
 </div>
 <p class="note">Soru: buffer içindeki depremleri nereden aldık? Sadece yüklü tile'lar sayılıyorsa sonuç zoom'a göre değişir.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
-<p class="pg">06</p>
-<aside>Promptun tam metni canlı ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
+<p class="pg">09</p>
+<aside>Her satırın hangi kabul kriterine karşılık geldiğini sesli eşleştirin. Altın kural: son satırla önce planı isteyin. Promptun tam metni ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
 </section>
 
-<section id="inceleme" class="cream" data-transition="fade">
+<section id="prompt2" class="cream" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
-<div class="head"><p class="eyebrow">Kod inceleme</p><h2>AI çıktısında neye bakıyoruz?</h2></div>
-<div class="checklist">
-<div class="ck"><p>turf.buffer'da units: 'meters' var mı?</p></div>
-<div class="ck"><p>Grafik yeniden yaratılmadan mı güncelleniyor?</p></div>
-<div class="ck"><p>KPI fonksiyonlarına filtre parametresi gidiyor mu?</p></div>
-<div class="ck"><p>Analiz sonucu ayrı bir kaynakta mı?</p></div>
+<div class="head"><p class="eyebrow">Adım 1 · Prompt 4 · Supabase MCP</p><h2>İstatistikler ve gösterge tanımları</h2></div>
+<div class="prompt">
+<p>Supabase MCP araçlarını kullan. events tablosu için iki fonksiyon yaz (migration olarak, önce göster):</p>
+<p>1. event_stats(min_mag numeric): toplam sayı, en büyük büyüklük, son 30 gündeki sayı. <span class="kk">← K1, K2</span></p>
+<p>2. events_by_month(min_mag numeric): ay ve sayı (date_trunc ile). <span class="kk">← K3, K2</span></p>
+<p>SECURITY INVOKER ve STABLE olsun. Sonra ikisini de örnek bir değerle test et.</p>
+</div>
+<table class="k">
+<tr><th>Gösterge</th><th>Tanım</th><th>Birim</th></tr>
+<tr><td class="b">Toplam deprem</td><td>Seçili en küçük büyüklüğün üstündeki deprem sayısı</td><td>adet</td></tr>
+<tr><td class="b">En büyük büyüklük</td><td>Bu depremler içindeki en büyük büyüklük</td><td>büyüklük (magnitude)</td></tr>
+<tr><td class="b">Son 30 gün</td><td>Son 30 günde olan deprem sayısı</td><td>adet</td></tr>
+<tr><td class="b">Buffer mesafesi</td><td>Seçilen noktadan yarıçap</td><td><b>metre</b> (varsayılan 500)</td></tr>
+</table>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
+<p class="pg">10</p>
+<aside>Bu adım canlıda Prompt 5'ten önce gelir (15–30 dk). Gösterge tablosunu sesli okuyun: sahadan vakadaki ders burada uygulanıyor. AI SQL'i gösterince bir sonraki slayttaki sağ sütunu kullanın.</aside>
+</section>
+
+<section id="onay" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Onaylamadan önce</p><h2>Proje yöneticisi soruları</h2></div>
+<div class="cols">
+<div class="col"><h3>📋 Plan · Prompt 5</h3>
+<div class="ck"><p>Plan K4–K7'yi karşılıyor mu?</p></div>
+<div class="ck"><p>Mesafenin birimi planda açıkça "metre" mi?</p></div>
+<div class="ck"><p>Analiz gerçek veri tablosuna bir şey yazıyor mu? (Yazmamalı.)</p></div>
+<div class="ck"><p>Yeni paket ekleniyorsa hangisi ve neden?</p></div>
+<div class="ck"><p>Kod sonrası: "Hangi dosyaları değiştirdin? İstemediğim bir şey ekledin mi?"</p></div>
+</div>
+<div class="col"><h3>🗄️ SQL · Adım 1 ve 4 (MCP)</h3>
+<div class="ck g"><p>DROP, DELETE ya da "tabloyu yeniden oluştur" var mı? Olmamalı.</p></div>
+<div class="ck g"><p>SECURITY DEFINER var mı? Olmamalı; INVOKER istedik.</p></div>
+<div class="ck g"><p>Sadece events tablosunu okuyor mu, hiçbir tabloyu değiştirmiyor mu?</p></div>
+<div class="ck g"><p>Değişiklik supabase/migrations/ klasörüne kaydediliyor mu?</p></div>
+<div class="ck g"><p>Adım 4: mesafe parametresi metre mi? (geography geçiyorsa metredir)</p></div>
+</div>
+</div>
+<div class="callout"><p>Biri bile şüpheliyse onaylamayın: "Dur, bu satırı neden ekledin?"</p></div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
+<p class="pg">11</p>
+<aside>Planı ve SQL'i ekranda sesli okuyun; teknik asistan teyit eder. AI "izin hatasını çözmek için" SECURITY DEFINER önerirse reddedin. Ayrıntı: MCP güvenliği sayfası.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim</p><h2>Teslim edileni kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1</b> Üç KPI kartı; son 30 gün ≤ toplam</p></div>
+<div class="ck"><p><b>K2</b> Büyüklüğü artır: kartlar ve grafik birlikte azalıyor</p></div>
+<div class="ck"><p><b>K3</b> Aylar sırayla; çubukların toplamı kartla tutuyor</p></div>
+<div class="ck"><p><b>K4–K5</b> Kutuda 500; daire birkaç sokak kadar, ilçeyi kaplamıyor</p></div>
+<div class="ck"><p><b>K6–K7</b> Sayı zoom'la değişmiyor; Temizle sonrası depremler yerinde</p></div>
+<div class="ck"><p><b>K8</b> Turf ve PostGIS yan yana; fark açıklanabiliyor</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
+<div class="ck g"><p>turf.buffer'da units: 'meters' var mı?</p></div>
+<div class="ck g"><p>Grafik yeniden yaratılmadan mı güncelleniyor?</p></div>
+<div class="ck g"><p>KPI fonksiyonlarına filtre parametresi gidiyor mu?</p></div>
+<div class="ck g"><p>Analiz sonucu ayrı bir kaynakta mı?</p></div>
+</div>
 </div>
 <div class="callout"><p>Turf ve PostGIS aynı sayıyı mı verdi? Fark varsa neden?</p></div>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
-<p class="pg">07</p>
-<aside>Bir gönüllünün ekranında bu listeyi birlikte yürütün.</aside>
+<p class="pg">12</p>
+<aside>Sol sütunu bir gönüllünün ekranında kod okumadan birlikte yürütün; AI'ın "neyi değiştirdin" cevabında kapsam dışı bir şey olmadığına da bakın. Sağ sütunu teknik asistan kendi ekranında kontrol eder ve sonucu bir cümleyle söyler.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Dersteki dört adımı kendi deponda tamamla.</p><p class="meta">Başarı: K1–K8 karşılandı, Turf ve PostGIS sonucu yan yana</p></div>
+<div class="card hl"><h3>İleri</h3><p>Kendi temana bir gösterge ekle (ör. buffer içindeki yeşil alan sayısı). Önce kullanıcı hikâyesini, kabul kriterlerini ve gösterge tanımını (neyi sayıyor, birimi ne) yaz.</p><p class="meta">Başarı: hikâye, kriterler ve tanım prompts.md'de; gösterge filtreyle değişiyor, birimi ekranda</p></div>
+</div>
+<img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
+<p class="pg">13</p>
+<aside>Temel görevi bitirenler ileri göreve geçer. İleri görevde asıl beceri gösterge tanımını ve birimini yazmak.</aside>
 </section>
 
 <section id="hatalar" data-transition="fade">
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık hatalar</h2></div>
-<table>
-<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th></tr>
-<tr><td class="b">Buffer tüm İstanbul'u kaplıyor</td><td>units verilmemiş</td><td>{ units: 'meters' }</td></tr>
-<tr><td class="b">Canvas is already in use</td><td>Grafik yok edilmeden yaratılıyor</td><td>chart.destroy() ya da güncelleme</td></tr>
-<tr><td class="b">KPI'lar filtreyle değişmiyor</td><td>Filtre parametresi gönderilmiyor</td><td>RPC'ye min_mag ekle</td></tr>
-<tr><td class="b">Sayım zoom'a göre değişiyor</td><td>Sadece yüklü tile'lar sayılıyor</td><td>PostGIS fonksiyonunu kullan</td></tr>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">Buffer tüm İstanbul'u kaplıyor</td><td>units verilmemiş</td><td>{ units: 'meters' }</td><td>🎤 → 🛠️</td></tr>
+<tr><td class="b">Canvas is already in use</td><td>Grafik yok edilmeden yaratılıyor</td><td>chart.destroy() ya da güncelleme</td><td>🛠️</td></tr>
+<tr><td class="b">KPI'lar filtreyle değişmiyor</td><td>Filtre parametresi gönderilmiyor</td><td>RPC'ye min_mag ekle</td><td>🎤 → 🛠️</td></tr>
+<tr><td class="b">Sayım zoom'a göre değişiyor</td><td>Sadece yüklü tile'lar sayılıyor</td><td>PostGIS fonksiyonunu kullan</td><td>🎤 → 🛠️</td></tr>
+<tr><td class="b">Çubukların toplamı kartla tutmuyor</td><td>Grafik ve kart farklı filtreyle çağrılıyor</td><td>AI'a iki sayıyı verip "aynı filtreyi kullansın" deyin</td><td>🎤</td></tr>
+<tr><td class="b">AI izin hatası için SECURITY DEFINER öneriyor</td><td>RLS'i aşmak en kısa yol gibi görünüyor</td><td>Reddedin, hatayı teknik asistana gösterin</td><td>🎤 / 🛠️</td></tr>
 </table>
-<p class="note">B planı: <b>lesson-4-done</b> branch'i. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<p class="note">B planı: 3 dakikayı geçerse <b>lesson-4-step-K</b>, dersin sonu <b>lesson-4-done</b>. Çözülmeyen hata Pazar kliniğine kalır.</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
-<p class="pg">08</p>
-<aside>Bu tabloyu ders sırasında hata çıktığında açın; baştan anlatmaya gerek yok.</aside>
+<p class="pg">14</p>
+<aside>Bu tabloyu ders sırasında hata çıktığında açın. 🛠️ satırları teknik asistan, 🎤 satırları siz çözersiniz; 🎤 → 🛠️ satırlarında belirtiyi siz yakalar, çözümü asistana bırakırsınız.</aside>
 </section>
 
 <section id="kapanis" class="cream" data-transition="fade">
@@ -214,8 +362,8 @@ td.b{font-weight:600;color:#2B2522}
 <p class="meta">Teslim: Cumartesi 24:00 PR · Pazar 20:30 takım demosu</p>
 <img class="logo" src="../assets/logo.png" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
-<p class="pg">09</p>
-<aside>Kapanış: soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
+<p class="pg">15</p>
+<aside>Kapanış: K1–K8 için ✅/❌ sayımını yapın, soruları alın, ödevi ve Pazar demosunu hatırlatın. Teşekkürler.</aside>
 </section>
 
 </div>
