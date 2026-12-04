@@ -6,8 +6,8 @@ strict: true
 theme:
   name: material
   language: tr
-  logo: assets/logo.svg
-  favicon: assets/logo.svg
+  logo: assets/logo.jpg
+  favicon: assets/logo.jpg
   palette:
     primary: orange
     accent: green

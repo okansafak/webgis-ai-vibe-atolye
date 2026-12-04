@@ -1,5 +1,5 @@
 # Görseller
 
-`logo.svg` **geçici bir yer tutucu logodur** (kurumsal logo değildir); web sitesi ve sunumlar bu dosyayı kullanır.
+`logo.jpg`: OpenGIS Türkiye logosu (400×400, kaynak: [github.com/opengisturkiye](https://github.com/opengisturkiye) profil görseli). Web sitesi (`mkdocs.yml`) ve sunumlar bu dosyayı kullanır.
 
-Kurumsal logo gelince aynı adla (`logo.svg`) değiştirin. PNG kullanacaksanız `logo.png` koyup `mkdocs.yml` ile sunumlardaki `src` yolunu güncelleyin.
+Logoyu değiştirirken aynı adı kullanın ya da `mkdocs.yml` ile `docs/sunumlar/*.html` içindeki yolu güncelleyin.

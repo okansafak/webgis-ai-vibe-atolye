@@ -89,7 +89,7 @@ opengis-webgis-atolye/
 - **← →** slaytlar arasında gezinir, **N** konuşma notlarını, **F** tam ekranı açar
 - **P** ile sunumu PDF olarak kaydedebilirsiniz
 
-> `docs/assets/logo.svg` geçici bir yer tutucu logodur; kurumsal logo gelince aynı adla değiştirin.
+> Logo: `docs/assets/logo.jpg`, OpenGIS Türkiye logosu (kaynak: [github.com/opengisturkiye](https://github.com/opengisturkiye) profil görseli).
 
 ---
 

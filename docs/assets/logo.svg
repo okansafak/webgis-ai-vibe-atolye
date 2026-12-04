@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Web GIS atölyesi">
-  <!-- Geçici yer tutucu logo: kurumsal logo değildir. Kurumsal logo gelince aynı adla değiştirin. -->
-  <title>Web GIS atölyesi</title>
-  <rect width="128" height="128" rx="28" fill="#FFF7EF"/>
-  <path d="M64 12c-18.5 0-33.5 15-33.5 33.5C30.5 71 64 116 64 116s33.5-45 33.5-70.5C97.5 27 82.5 12 64 12Z" fill="#F29100"/>
-  <circle cx="64" cy="45.5" r="15" fill="#FFF7EF"/>
-  <path d="M49 45.5h30M64 30.5c6.5 6.5 6.5 23.5 0 30M64 30.5c-6.5 6.5-6.5 23.5 0 30" fill="none" stroke="#1EBE0A" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M38 104c8 4.5 17 7 26 7s18-2.5 26-7" fill="none" stroke="#1EBE0A" stroke-width="6" stroke-linecap="round"/>
-</svg>
