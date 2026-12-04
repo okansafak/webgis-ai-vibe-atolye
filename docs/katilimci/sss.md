@@ -26,7 +26,7 @@ Kalıp: `K1 · <ne olmalı> · Nasıl kontrol edilir: <ne yapınca ne görürüm
 ## Genel
 
 **Hangi AI asistanını kullanmalıyım?**
-Atölyede ortak bir asistan önerilir, böylece ekranlar benzer görünür. MCP bağlantısını destekleyen bir asistan seçilmelidir.
+Atölyede ortak bir asistan önerilir, böylece ekranlar benzer görünür. MCP bağlantısını destekleyen bir asistan seçilmelidir. Ücretsiz ve terminalden çalışan bir seçenek: [OpenCode kurulumu](../araclar/opencode.md).
 
 **AI benim ekranımda farklı kod üretti, sorun mu?**
 Hayır. Hedef aynı sonuca varmak. Kabul kriterlerin ekranda karşılanıyorsa yolun doğru.

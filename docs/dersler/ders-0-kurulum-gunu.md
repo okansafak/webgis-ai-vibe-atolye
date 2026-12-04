@@ -90,7 +90,7 @@ Kod okumadan, ekrana bakarak:
 Katılımcı listesi [Başlarken](../katilimci/baslarken.md) sayfasıdır. Mentörler her katılımcı için şunları işaretler:
 
 - [ ] `node -v`, `npm -v`, `git --version` sürüm döndürüyor
-- [ ] AI asistanı basit bir soruya cevap veriyor
+- [ ] AI asistanı basit bir soruya cevap veriyor (OpenCode kullananlar: [kurulum](../araclar/opencode.md), `/models` ile ücretsiz model seçili)
 - [ ] GitHub'da kendi commit'i görünüyor
 - [ ] Supabase geliştirme projesi açık (gerçek veri içermeyen)
 - [ ] MCP test sorusu cevaplanıyor: *"Veritabanımda hangi tablolar var? MCP araçlarını kullan."*

@@ -31,7 +31,7 @@ Grup karışık: kimimiz kod yazıyor, kimimiz hiç yazmadı. Bu yüzden her der
 - [ ] [GitHub](https://github.com) hesabı
 - [ ] [Supabase](https://supabase.com) hesabı (ücretsiz plan yeterli)
 - [ ] [Cloudflare](https://dash.cloudflare.com/sign-up) hesabı
-- [ ] Atölyede kullanılacak AI kod asistanına erişim
+- [ ] Atölyede kullanılacak AI kod asistanına erişim (ücretsiz seçenek: [OpenCode](../araclar/opencode.md) + OpenCode hesabı)
 
 ## 2. Kurulumlar
 
@@ -41,6 +41,7 @@ Grup karışık: kimimiz kod yazıyor, kimimiz hiç yazmadı. Bu yüzden her der
 | npm | `npm -v` | sürüm numarası |
 | [Git](https://git-scm.com) | `git --version` | sürüm numarası |
 | [VS Code](https://code.visualstudio.com) | — | ESLint, Prettier, GitLens eklentileri |
+| [OpenCode](../araclar/opencode.md) *(terminal AI asistanı)* | `opencode` | Tam ekran arayüz açılıyor |
 | Docker Desktop *(isteğe bağlı)* | `docker run hello-world` | "Hello from Docker!" |
 
 Docker yalnızca Supabase'i yerelde çalıştırmak isteyen ileri katılımcılar için gerekir.

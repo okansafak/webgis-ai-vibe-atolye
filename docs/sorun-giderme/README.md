@@ -28,7 +28,7 @@ Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi
 |---|---|---|---|
 | `node` / `git` tanınmıyor | Terminal yeniden açılmamış ya da PATH eksik | Terminali kapatıp aç; kurulumu "PATH'e ekle" seçeneğiyle tekrarla | 🧑‍🏫 mentör |
 | `git push` şifre kabul etmiyor | GitHub şifreyle push'a izin vermiyor | `gh auth login` ya da kişisel erişim tokenı | 🧑‍🏫 mentör |
-| MCP araçları görünmüyor | OAuth onayı yok, istemci yeniden başlatılmamış | Yeniden yetkilendir, istemciyi yeniden başlat, `project_ref`'i kontrol et | 🧑‍🏫 mentör · 🛠️ asistan |
+| MCP araçları görünmüyor | OAuth onayı yok, istemci yeniden başlatılmamış | Yeniden yetkilendir (OpenCode: `opencode mcp auth supabase`), istemciyi yeniden başlat, `project_ref`'i kontrol et | 🧑‍🏫 mentör · 🛠️ asistan |
 
 ## Harita
 
@@ -38,7 +38,7 @@ Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi
 | Kontroller dağınık | `maplibre-gl.css` import edilmemiş | CSS importunu ekle | 🛠️ asistan |
 | Geliştirmede iki harita | Temizlik fonksiyonu yok | `return () => map.remove()` | 🛠️ asistan |
 | Noktalar Afrika açıklarında | Enlem/boylam ters | Sıra her zaman boylam, enlem | 🎤 eğitmen fark eder · 🛠️ asistan |
-| Hover çalışmıyor | Feature id yok | MVT'de id'yi feature id yap ya da `promoteId` | 🛠️ asistan |
+| Hover çalışmıyor | Feature id yok | Kaynakta `promoteId: 'id'` (uuid MVT feature id'si olamaz) | 🛠️ asistan |
 
 ## Supabase ve MVT
 

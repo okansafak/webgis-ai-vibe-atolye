@@ -43,6 +43,7 @@ MCP (Model Context Protocol), AI asistanının Supabase ve Cloudflare'de araç �
 
 - `project_ref` parametresi MCP'yi **tek bir projeye** kısıtlar. Bu parametre olmadan MCP hesaptaki bütün projelere erişir.
 - Uzak MCP'yi doğrudan destekleyen istemcilerde Cloudflare adresleri `mcp-remote` olmadan eklenebilir.
+- **OpenCode** farklı bir biçim kullanır (`opencode.json` içinde `mcp.servers`, `"type": "remote"`): hazır örnek ve yetkilendirme komutları [OpenCode kurulumu](../araclar/opencode.md#proje-ayari) sayfasında.
 - Araç gruplarını daraltmak (`features`) ve salt okunur mod (`read_only=true`) için Supabase belgelerindeki URL oluşturucuyu kullanın.
 
 ## Test
