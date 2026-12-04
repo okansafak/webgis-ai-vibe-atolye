@@ -41,7 +41,7 @@ Bu tablo, RLS'ten önce proje yöneticisinin yazdığı gereksinim belgesidir. P
 | K2 | Giriş yapmamış biri haritayı görüyor ama ekleme ve düzenleme düğmelerini görmüyor | Gizli pencerede sayfayı aç: harita var, düğme yok |
 | K3 | Giriş yapmış kullanıcı yeni kayıt ekleyebiliyor | Kayıt ekle, haritada görünüyor |
 | K4 | Kullanıcı başka birinin kaydını düzenleyemiyor ve silemiyor | İki pencere: normal pencerede A hesabı, gizli pencerede B hesabı. A'nın kaydını B ile silmeyi ya da değiştirmeyi dene; sayfa yenilenince kayıt değişmemiş |
-| K5 | Kullanıcı kendini admin yapamıyor | Avda yapılan denemede "etkilenen satır 0" sonucu |
+| K5 | Kullanıcı kendini admin yapamıyor | Avda yapılan denemede izin hatası ya da "etkilenen satır 0"; `role` hâlâ `user` |
 | K6 | Supabase güvenlik uyarı listesi boş | Adım 3'te AI "uyarı yok" diyor ya da panelde uyarı görünmüyor |
 | K7 | Bir takım arkadaşı yetkisiz erişimi denedi ve başaramadı | Avın sonucu sohbete yazıldı |
 
@@ -93,13 +93,14 @@ Google ile girişi eğitmen kendi demo projesinde önceden kurar ve sadece göst
 Promptun her satırının hangi kabul kriterine karşılık geldiği sağda yazıyor. Eğitmen bunu sesli eşleştirir; RLS satırını yetki matrisiyle yan yana gösterir.
 
 ```text
-Supabase MCP araçlarını kullan. Önce mimariyi 5 maddede açıkla, sonra migration hazırla ve GÖSTER:
+Supabase MCP araçlarını kullan. Önce mimariyi 7 maddede açıkla, sonra migration hazırla ve GÖSTER:
 1. profiles: id (auth.users), email, role ('admin' | 'user')                         ← K5
 2. Yeni kullanıcıda profiles satırı açan trigger                                    ← K1
 3. locations.owner_id (varsayılan auth.uid())                                       ← K3
 4. RLS: herkes okur · kullanıcı kendi kaydını yazar · admin her kaydı günceller     ← K4, yetki matrisi
 5. Rolü meta veriden OKUMA; kullanıcı kendi rolünü değiştiremesin                   ← K5
 6. MVT fonksiyonları SECURITY INVOKER kalsın                                        ← K6
+7. GRANT: authenticated'a locations'ta INSERT/UPDATE/DELETE, profiles'ta yalnız SELECT; events'e yazma izni yok   ← K4, K5
 Service role key frontend'de kesinlikle kullanılmasın.                              ← K6
 ```
 
@@ -143,9 +144,9 @@ Bu adım bir AI promptu değil, **senaryolu bir kabul testidir.** Takımlar eşl
 
 | # | Deneme | İki pencereyle (temel) | Beklenen sonuç |
 |---|---|---|---|
-| 1 | **Girişsiz güncelleme** | Üçüncü bir gizli pencerede giriş yapmadan sayfayı aç | Düzenleme düğmesi yok; konsoldan denenirse boş dizi, kayıt değişmez |
+| 1 | **Girişsiz güncelleme** | Üçüncü bir gizli pencerede giriş yapmadan sayfayı aç | Düzenleme düğmesi yok; konsoldan denenirse izin hatası (42501), kayıt değişmez |
 | 2 | **Arkadaşının kaydını silme** | B penceresinde A'nın kaydını silmeyi ya da değiştirmeyi dene, sonra A penceresini yenile | Kayıt yerinde; konsolda boş dizi ya da hata |
-| 3 | **Kendini admin yapma** | Arayüzde böyle bir düğme yok; yalnızca konsoldan | Boş dizi: etkilenen satır 0; `role` hâlâ `user` |
+| 3 | **Kendini admin yapma** | Arayüzde böyle bir düğme yok; yalnızca konsoldan | İzin hatası (42501); `role` hâlâ `user` |
 
 **Konsoldan deneme (ileri, asistan gösterir):** Geliştirme sunucusu (`npm run dev`) açıkken F12 → Console. Önce uygulamanın Supabase istemcisini alın; dosya yolu projede farklıysa asistan düzeltir:
 
@@ -157,7 +158,7 @@ Deneme 1 · giriş yapmamış pencerede:
 
 ```js
 await supabase.from('locations').update({ name: 'x' }).eq('id', '<A kaydının id>').select()
-// Beklenen: { data: [], error: null } → etkilenen satır 0
+// Beklenen: error.code '42501' (permission denied) → giriş yapmayanın yazma izni yok
 ```
 
 Deneme 2 · B hesabıyla:
@@ -173,10 +174,10 @@ Deneme 3 · kendi hesabınla:
 ```js
 const { data: { user } } = await supabase.auth.getUser()
 await supabase.from('profiles').update({ role: 'admin' }).eq('id', user.id).select()
-// Beklenen: { data: [], error: null } → etkilenen satır 0
+// Beklenen: error.code '42501' (permission denied) → profilde güncelleme izni hiç yok
 ```
 
-> `.select()` eklenmesi, değişen satırları geri ister; RLS izin vermediyse dizi boş gelir. Hata vermemesi normaldir: RLS isteği reddetmez, satırı "görünmez" yapar. Deneme sırasında `data` içinde bir satır dönerse ya da A penceresi yenilenince kayıt değişmişse **açık bulunmuştur**: K4 ya da K5 ❌ işaretlenir ve RLS politikası yeniden istenir. Bkz. [`03_auth_rls.sql`](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/sql/03_auth_rls.sql).
+> **İki savunma katmanı, iki tür sonuç.** `GRANT` izni hiç yoksa (giriş yapmamış kullanıcının yazması, profilde rol değiştirmek) istek **izin hatasıyla** (42501) reddedilir. İzin var ama RLS politikası o satıra izin vermiyorsa (B'nin A'nın kaydını silmesi) hata **çıkmaz**, dizi boş gelir: RLS satırı "görünmez" yapar. `.select()` eklenmesi, değişen satırları geri ister. İkisi de ✅: hata yok ≠ başarı, önemli olan kaydın değişmemesidir. Deneme sırasında `data` içinde bir satır dönerse ya da A penceresi yenilenince kayıt değişmişse **açık bulunmuştur**: K4 ya da K5 ❌ işaretlenir ve RLS politikası yeniden istenir. Bkz. [`03_auth_rls.sql`](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/sql/03_auth_rls.sql).
 
 **Sonuç tablosu (eğitmen tutar, sohbete de yazılır):**
 
@@ -194,7 +195,7 @@ Kod okumadan, ekrana ve iki tarayıcı penceresine bakarak:
 - [ ] **K2** Gizli pencerede harita görünüyor, ekleme ve düzenleme düğmeleri yok
 - [ ] **K3** Giriş yapan kullanıcı kayıt ekleyebiliyor, kayıt haritada
 - [ ] **K4** B hesabı, A hesabının kaydını düzenleyemiyor ve silemiyor (sayfa yenilenince kayıt yerinde)
-- [ ] **K5** Kendini admin yapma denemesi "etkilenen satır 0" ile sonuçlandı
+- [ ] **K5** Kendini admin yapma denemesi izin hatasıyla (ya da "etkilenen satır 0" ile) sonuçlandı; `role` hâlâ `user`
 - [ ] **K6** Güvenlik uyarı listesi boş
 - [ ] **K7** Takım arkadaşının avı başarısız oldu, sonuç sohbette
 

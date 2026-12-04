@@ -36,6 +36,7 @@ Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi
 |---|---|---|---|
 | Sayfa boş, harita yok | Harita kabının yüksekliği 0 | Kaba `100vh` ya da `h-screen` | 🛠️ asistan |
 | Kontroller dağınık | `maplibre-gl.css` import edilmemiş | CSS importunu ekle | 🛠️ asistan |
+| Build hatası: `"default" is not exported by maplibre-gl` | MapLibre 6'da varsayılan dışa aktarım yok; AI eski `import maplibregl from 'maplibre-gl'` kalıbını yazmış | `import * as maplibregl from 'maplibre-gl'` | 🛠️ asistan |
 | Geliştirmede iki harita | Temizlik fonksiyonu yok | `return () => map.remove()` | 🛠️ asistan |
 | Noktalar Afrika açıklarında | Enlem/boylam ters | Sıra her zaman boylam, enlem | 🎤 eğitmen fark eder · 🛠️ asistan |
 | Hover çalışmıyor | Feature id yok | Kaynakta `promoteId: 'id'` (uuid MVT feature id'si olamaz) | 🛠️ asistan |
@@ -44,6 +45,7 @@ Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi
 
 | Belirti | Neden | Çözüm | Kim çözer? |
 |---|---|---|---|
+| İstek 401/403, `42501 permission denied` | Supabase'in yeni projelerinde tablo ve fonksiyonlar API'ye kendiliğinden açılmaz; GRANT verilmemiş | Okuma için `grant select on ... to anon, authenticated`, fonksiyon için `grant execute`; yazma izni yalnız Ders 7'de RLS ile | 🛠️ asistan |
 | Katman boş, istek 406 (PGRST107) | PostgREST, `bytea` döndüren RPC'de `application/octet-stream` kabul etmiyor | `Accept: application/json`; dönen hex metnini (`\x...`) `ArrayBuffer`'a çevir | 🛠️ asistan |
 | Katman boş, istekler 200 | Karo ikili değil metin (hex) olarak geliyor | JSON yanıtındaki `\x` önekini atıp hex'i çöz (`supabaseMvt.ts`); alternatif: media-type domain | 🛠️ asistan |
 | 401 / 403 | `apikey` başlığı eksik ya da RLS açık ama politika yok | Başlıkları ve okuma politikasını kontrol et | 🛠️ asistan |

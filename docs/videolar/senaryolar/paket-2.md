@@ -121,7 +121,7 @@ Supabase PostGIS rehberi: https://supabase.com/docs/guides/database/extensions/p
 
 | | |
 |---|---|
-| **Bu videonun sonunda** | İzleyici AI'ın MCP üzerinden önerdiği SQL'i onaylamadan önce beş soruyla denetleyebilir ve anon key ile service role key farkını bilir. |
+| **Bu videonun sonunda** | İzleyici AI'ın MCP üzerinden önerdiği SQL'i onaylamadan önce altı soruyla denetleyebilir ve anon key ile service role key farkını bilir. |
 | **Neden önemli (proje dili)** | AI veritabanına doğrudan dokunabiliyor; onay anı, projedeki kabul imzasının karşılığıdır. |
 | **Canlı derste karşılığı** | Ders 2 · Adım 1 (tablolar) ve Adım 2 (veri) · K1, K2, K3, K7, K8 |
 | **Kaydeden** | Anlatım: ana eğitmen · Demo ekranı: teknik asistan |
@@ -171,11 +171,11 @@ Dördüncüsü, şemanın altındaki ok: **iz bırak.** Her şema değişikliği
 Bir de şunu bilin: veritabanındaki ya da bir web sayfasındaki metin AI'a talimat gibi görünebilir. Veriden gelen 'şunu yap' cümlesine göre işlem yapılmaz. Buna prompt injection denir; ilerleyen haftalarda tekrar karşımıza çıkacak."
 
 **Sahne 4 · [Asistan ekranı: AI sohbeti, Ders 2 · Adım 1 promptu · Eğitmen anlatır]**
-"Şimdi asistanın ekranındayız. Bu sohbet provada çalıştırıldı; AI tabloları kurmak için SQL'i hazırladı ve onay bekliyor. Promptu birlikte okuyalım: PostGIS'i aç, `locations` ve `events` tablolarını oluştur, geometri sütunu `geometry(Point, 4326)`, GIST indeksi ekle, tek migration olarak hazırla, uygulamadan önce göster. Her satır bir kabul kriterine bağlı.
+"Şimdi asistanın ekranındayız. Bu sohbet provada çalıştırıldı; AI tabloları kurmak için SQL'i hazırladı ve onay bekliyor. Promptu birlikte okuyalım: PostGIS'i aç, `locations` ve `events` tablolarını oluştur, geometri sütunu `geometry(Point, 4326)`, GIST indeksi ekle, herkese yalnızca okuma izni ver, tek migration olarak hazırla, uygulamadan önce göster. Her satır bir kabul kriterine bağlı.
 
-**[Asistan ekranı: AI'ın önerdiği SQL]** Asıl iş şimdi başlıyor: onaylamadan önce okumak. Kod bilmeniz gerekmiyor; beş soruyu sesli soruyoruz.
+**[Asistan ekranı: AI'ın önerdiği SQL]** Asıl iş şimdi başlıyor: onaylamadan önce okumak. Kod bilmeniz gerekmiyor; altı soruyu sesli soruyoruz.
 
-Bir: hangi proje, hangi tablo? Geliştirme projesindeyiz; yalnızca `locations` ve `events` oluşturuluyor. İki: silme var mı? `DROP`, `DELETE` ya da 'tabloyu yeniden oluştur' görmüyoruz. Görseydik onaylamazdık. Üç: `SECURITY DEFINER` geçiyor mu? Hayır. Dört: geometri tipi doğru mu? `geometry(Point, 4326)`: tip Point, SRID 4326. Başka bir sayı olsaydı işi orada durdururduk. Beş: geri alınabilir mi? Migration olarak hazırlanıyor ve commit edeceğiz; evet.
+Bir: hangi proje, hangi tablo? Geliştirme projesindeyiz; yalnızca `locations` ve `events` oluşturuluyor. İki: silme var mı? `DROP`, `DELETE` ya da 'tabloyu yeniden oluştur' görmüyoruz. Görseydik onaylamazdık. Üç: `SECURITY DEFINER` geçiyor mu? Hayır. Dört: geometri tipi doğru mu? `geometry(Point, 4326)`: tip Point, SRID 4326. Başka bir sayı olsaydı işi orada durdururduk. Beş: kime ne izin veriliyor? `grant select` satırı var: herkes okuyabilir, kimse yazamaz. Bu satır olmasa Supabase'in yeni projelerinde harita boş kalırdı; `insert` ya da `all` görseydik onaylamazdık. Altı: geri alınabilir mi? Migration olarak hazırlanıyor ve commit edeceğiz; evet.
 
 **[Asistan ekranı: sohbete 'Bu SQL'i sade Türkçeyle açıkla' yazılır]** Emin olmadığımız bir satır varsa AI'a açıklatıyoruz. Bu, kodu okumanın meşru bir yolu.
 
@@ -201,7 +201,7 @@ AI bir izin hatasıyla karşılaşınca bazen 'service role key kullanalım' der
 
 ### 📝 Video açıklaması (YouTube)
 
-Supabase MCP ile tablo ve veri kurmak: AI'ın önerdiği SQL'i onaylamadan önce beş soru, migration izi ve iki anahtarın farkı.
+Supabase MCP ile tablo ve veri kurmak: AI'ın önerdiği SQL'i onaylamadan önce altı soru, migration izi ve iki anahtarın farkı.
 Dal: `lesson-2-step-2` · İlgili promptlar: Ders 2 · Adım 1 · Tablolar (MCP), Adım 2 · Veri (MCP)
 Supabase dokümantasyonu: https://supabase.com/docs
 Supabase MCP: https://supabase.com/docs/guides/getting-started/mcp
@@ -332,7 +332,7 @@ OpenFreeMap: https://openfreemap.org
 **Sahne 2 · [Eğitmen · Ekran: Prompt 2 slaytı]**
 "Kullanıcı hikâyemizi hatırlayalım: noktalar veritabanından gelsin, haritada ayrı bir katman olarak görünsün. Bunun için iki kabul kriterimiz var. K4: MVT fonksiyonu çalışıyor, test karesi için sıfırdan büyük bir uzunluk dönüyor. K5: Kadıköy'de kategoriye göre renklendirilmiş noktalar görünüyor.
 
-Prompt 2'ye bakın. 'z, x, y integer, dönüş tipi bytea' satırı fonksiyonun girişini ve çıkışını tarif ediyor. 'SECURITY INVOKER ve STABLE' satırı güvenlik kriterine bağlı. 'Migration olarak hazırla, uygulamadan önce göster' satırı iz bırakma kuralımız. En sonda da test: 13, 4756, 3071. Her satırın bir gerekçesi var; bu bir şartname."
+Prompt 2'ye bakın. 'z, x, y integer, dönüş tipi bytea' satırı fonksiyonun girişini ve çıkışını tarif ediyor. 'SECURITY INVOKER ve STABLE' satırı güvenlik kriterine bağlı. 'EXECUTE izni ver' satırı olmazsa harita fonksiyonu çağıramaz. 'Migration olarak hazırla, uygulamadan önce göster' satırı iz bırakma kuralımız. En sonda da test: 13, 4756, 3071. Her satırın bir gerekçesi var; bu bir şartname."
 
 **Sahne 3 · [Eğitmen · Ekran: şema `paket-2-mvt-fonksiyonu`]**
 "Fonksiyon üç adımda çalışır. Girişte üç tam sayı alır: z, x ve y.

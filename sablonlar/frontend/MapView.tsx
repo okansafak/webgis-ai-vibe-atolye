@@ -1,7 +1,8 @@
 // Ders 1–2 · Harita bileşeni iskeleti (referans)
 // Kontrol: useRef, tek seferlik useEffect, temizlikte map.remove(), CSS importu, kabın yüksekliği
 import { useEffect, useRef } from 'react';
-import maplibregl from 'maplibre-gl';
+// MapLibre 6'da varsayılan (default) dışa aktarım yok; ad alanı importu 5 ve 6'da çalışır.
+import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { registerSupabaseMvt, locationsSource, locationsLayer } from './supabaseMvt';
 

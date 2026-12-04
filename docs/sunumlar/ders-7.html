@@ -170,7 +170,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <tr><td class="b">K2</td><td>Girişsiz kullanıcı haritayı görüyor, düğmeleri görmüyor</td><td>Gizli pencere: harita var, düğme yok</td></tr>
 <tr><td class="b">K3</td><td>Giriş yapan kullanıcı kayıt ekleyebiliyor</td><td>Kayıt ekle, haritada görünüyor</td></tr>
 <tr><td class="b">K4</td><td>Başkasının kaydını düzenleyemiyor, silemiyor</td><td>A ve B hesabıyla iki pencere; yenileyince kayıt yerinde</td></tr>
-<tr><td class="b">K5</td><td>Kullanıcı kendini admin yapamıyor</td><td>Avda "etkilenen satır 0"</td></tr>
+<tr><td class="b">K5</td><td>Kullanıcı kendini admin yapamıyor</td><td>Avda izin hatası ya da "etkilenen satır 0"</td></tr>
 <tr><td class="b">K6–K7</td><td>Güvenlik uyarı listesi boş; arkadaşın avı başarısız</td><td>Adım 3'te "uyarı yok"; sonuç sohbette</td></tr>
 </table>
 <img class="logo" src="../assets/logo.svg" alt="OpenGIS Türkiye logosu">
@@ -245,7 +245,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Ana prompt · Prompt 8 · MCP</p><h2>Güvenlik mimarisi</h2></div>
 <div class="prompt">
-<p>Supabase MCP araçlarını kullan. Önce mimariyi 5 maddede açıkla,</p>
+<p>Supabase MCP araçlarını kullan. Önce mimariyi 7 maddede açıkla,</p>
 <p>sonra migration hazırla ve GÖSTER:</p>
 <p>1. profiles: id (auth.users), email, role ('admin' | 'user') <span class="kk">← K5</span></p>
 <p>2. Yeni kullanıcıda profiles satırı açan trigger <span class="kk">← K1</span></p>
@@ -253,6 +253,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <p>4. RLS: herkes okur · kullanıcı kendi kaydını yazar · admin her kaydı günceller <span class="kk">← K4, matris</span></p>
 <p>5. Rolü meta veriden OKUMA; kullanıcı kendi rolünü değiştiremesin <span class="kk">← K5</span></p>
 <p>6. MVT fonksiyonları SECURITY INVOKER kalsın <span class="kk">← K6</span></p>
+<p>7. GRANT: locations'ta yazma yalnız authenticated; profiles salt okunur <span class="kk">← K4, K5</span></p>
 <p>Service role key frontend'de kesinlikle kullanılmasın. <span class="kk">← K6</span></p>
 </div>
 <p class="note">İki tuzak: rolü raw_user_meta_data'dan okuyan politika ve kullanıcının kendi role sütununu güncelleyebilmesi.</p>
@@ -308,7 +309,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <div class="ck"><p><b>K2</b> Gizli pencerede harita var, düğmeler yok</p></div>
 <div class="ck"><p><b>K3</b> Giriş yapan kayıt ekliyor, kayıt haritada</p></div>
 <div class="ck"><p><b>K4</b> B hesabı A'nın kaydını değiştiremiyor, silemiyor</p></div>
-<div class="ck"><p><b>K5</b> Kendini admin yapma: "etkilenen satır 0"</p></div>
+<div class="ck"><p><b>K5</b> Kendini admin yapma: izin hatası, role hâlâ user</p></div>
 <div class="ck"><p><b>K6–K7</b> Uyarı listesi boş; arkadaşın avı başarısız</p></div>
 </div>
 <div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>

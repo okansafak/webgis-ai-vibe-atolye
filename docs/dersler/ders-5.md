@@ -97,7 +97,7 @@ Zaman animasyonu ekle:
 ```text
 events için locations_mvt'ye benzer bir events_mvt fonksiyonu yaz. id, magnitude (float8) ve event_date'i taşı.   ← K1, K6
 Tarihi extract(epoch from event_date) * 1000 ile milisaniye cinsinden 't' adlı bir sayı olarak ekle.    ← K1, K7
-Migration olarak önce göster, sonra test et.
+SECURITY INVOKER olsun; anon ve authenticated için EXECUTE izni ver. Migration olarak önce göster, sonra test et.
 ```
 
 > Son satır, projedeki **onay adımının** karşılığıdır: AI veritabanını değiştirmeden önce ne yapacağını gösterir. `DROP` ya da `DELETE` görürseniz durun ve teknik asistana sorun.

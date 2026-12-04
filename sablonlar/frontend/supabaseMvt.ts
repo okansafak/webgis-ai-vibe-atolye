@@ -1,7 +1,8 @@
 // Ders 2 · Supabase MVT fonksiyonlarını MapLibre'ye bağlayan özel protokol (referans)
 // Kullanım: tiles: ['supabase-mvt://locations_mvt/{z}/{x}/{y}']
 // Not: PostgREST bytea'yı JSON'da hex metni olarak döndürür; Accept: application/json + hex çözümü kullanılır.
-import maplibregl from 'maplibre-gl';
+// MapLibre 6'da varsayılan (default) dışa aktarım yok; ad alanı importu 5 ve 6'da çalışır.
+import * as maplibregl from 'maplibre-gl';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;

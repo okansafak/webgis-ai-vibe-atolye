@@ -79,6 +79,14 @@ as $$
   where ST_DWithin(geom::geography, ST_SetSRID(ST_MakePoint(lon, lat), 4326)::geography, meters);
 $$;
 
+-- API erişimi: yeni projelerde fonksiyonlar da kendiliğinden açılmaz; çağırma izni açıkça verilir.
+grant execute on function public.locations_mvt(integer, integer, integer),
+                          public.events_mvt(integer, integer, integer),
+                          public.event_stats(numeric),
+                          public.events_by_month(numeric),
+                          public.events_within(double precision, double precision, double precision)
+  to anon, authenticated;
+
 -- Testler
 -- select length(public.locations_mvt(13, 4756, 3071));
 -- select * from public.event_stats(2.5);

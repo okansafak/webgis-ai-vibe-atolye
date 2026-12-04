@@ -93,6 +93,7 @@ locations için MVT üreten bir fonksiyon yaz:                                  
 - ST_TileEnvelope, ST_AsMVTGeom (3857), ST_AsMVT · katman adı 'locations'
 - id, name, category taşı (id uuid olduğu için feature id parametresini kullanma; haritada promoteId: 'id' ile eşleşecek)
 - SECURITY INVOKER ve STABLE                                                  ← K8
+- anon ve authenticated rollerine EXECUTE izni ver (GRANT)                     ← K5
 SIRA:
 Migration olarak hazırla, UYGULAMADAN ÖNCE GÖSTER.                            ← K7
 Sonra z=13, x=4756, y=3071 için tile uzunluğunu test et.                      ← K4
@@ -118,6 +119,7 @@ Kadıköy Belediyesi kent platformunun geliştirme veritabanı üzerinde çalı�
 2. locations tablosu: id uuid, name text, category text, description text, created_at timestamptz, geom geometry(Point, 4326).   ← K1, K3
 3. events tablosu: id uuid, title text, category text, magnitude numeric, event_date timestamptz, description text, geom geometry(Point, 4326).   ← K1, K3
 4. İki tablonun geom sütununa GIST indeksi ekle.
+5. anon ve authenticated rollerine iki tabloda yalnızca SELECT izni ver (GRANT); yazma izni verme.     ← K5
 Bunları tek bir migration olarak hazırla. UYGULAMADAN ÖNCE SQL'i bana göster.                      ← K7
 ```
 
@@ -127,6 +129,9 @@ Bunları tek bir migration olarak hazırla. UYGULAMADAN ÖNCE SQL'i bana göster
 - `DROP`, `DELETE` ya da "tabloyu yeniden oluştur" var mı? Varsa durun.
 - `SECURITY DEFINER` geçiyor mu? Geçmemeli.
 - Geometri sütunu `geometry(Point, 4326)` mı? Tip **Point**, SRID **4326** olmalı. Başka bir sayı görürseniz onaylamayın.
+- `GRANT` satırı yalnızca `select` mi veriyor? `insert`, `update`, `delete` ya da `all` görürseniz onaylamayın.
+
+> **Neden GRANT?** Supabase'in yeni projelerinde tablolar ve fonksiyonlar API'ye **kendiliğinden açılmaz**; okuma izni açıkça verilir. İzin verilmezse harita boş kalır ve istekler `42501 permission denied` döner. Projede bu, "kim neyi görebilir" kararının yazılı hâlidir: Ders 2'de herkes okur, kimse yazamaz; yazma izinleri Ders 7'de giriş ve RLS ile birlikte gelir.
 
 ### Adım 2 · Veri (MCP)
 
@@ -201,6 +206,7 @@ Kod okumadan, ekrana ve Supabase paneline bakarak:
 
 | Belirti | Neden | Çözüm | Kim |
 |---|---|---|---|
+| Katman boş, istek 401/403, `42501 permission denied` | Tabloya ya da fonksiyona API izni (GRANT) verilmemiş | AI'a "anon ve authenticated için SELECT / EXECUTE iznini ver" dedirt; SQL'i göster, onayla | Asistan |
 | Katman boş, istek 406 (PGRST107) | PostgREST bytea RPC'de `application/octet-stream` kabul etmiyor | `Accept: application/json`; hex yanıtı ArrayBuffer'a çevir | Asistan |
 | Katman boş, istekler 200 | Hex yanıt çözülmeden MapLibre'ye verilmiş | `\x` önekini atıp hex'i ArrayBuffer'a çevir (`supabaseMvt.ts`) | Asistan |
 | 401 / 403 | apikey başlığı eksik | Başlıkları kontrol et | Asistan |

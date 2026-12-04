@@ -99,10 +99,10 @@ Tek dosyada toplama. Henüz veritabanı bağlama.                               
 ```text
 Planı onaylıyorum. Şimdi Vite projesini oluşturacak komutları ve başlangıç bileşenlerini yaz.
 Harita bileşeninde haritayı useRef ile tut, useEffect içinde bir kez oluştur ve temizlik fonksiyonunda map.remove() çağır.
-maplibre-gl.css dosyasını import etmeyi unutma.
+maplibre-gl.css dosyasını import etmeyi unutma. MapLibre'yi import * as maplibregl from 'maplibre-gl' ile içe aktar.
 ```
 
-> İkinci ve üçüncü satır, teknik asistanın deneyimiyle eklenmiş **önleyici gereksinimlerdir**: bilinen iki hatayı (iki harita, dağınık düğmeler) baştan engeller. Gerçek projelerde de şartnameye geçmiş projelerin dersleri böyle eklenir.
+> İkinci ve üçüncü satır, teknik asistanın deneyimiyle eklenmiş **önleyici gereksinimlerdir**: bilinen üç hatayı (iki harita, dağınık düğmeler, MapLibre 6'daki import hatası) baştan engeller. Gerçek projelerde de şartnameye geçmiş projelerin dersleri böyle eklenir.
 
 ### Adım 4 · Değişikliği denetle
 
@@ -145,6 +145,7 @@ Kod okumadan, ekrana bakarak:
 | Sayfa boş, harita yok | Harita kabının yüksekliği 0 | Kaba `h-screen` ya da `100vh` ver | Asistan |
 | Zoom düğmeleri dağınık | `maplibre-gl.css` import edilmemiş | CSS importunu ekle | Asistan |
 | Geliştirmede iki harita | Temizlik fonksiyonu yok | `return () => map.remove()` | Asistan |
+| `"default" is not exported by maplibre-gl` | MapLibre 6'da varsayılan dışa aktarım yok | `import * as maplibregl from 'maplibre-gl'` | Asistan |
 | `npm create` hata veriyor | Eski Node.js sürümü | Node LTS kur (Video 0.1) | Asistan / mentör |
 | AI planı atlayıp kod yazdı | Prompttaki "KOD YAZMA" satırı silinmiş | "Dur, önce planı göster" deyin | Eğitmen |
 | AI giriş ekranı, veritabanı ekledi | Kısıt satırı eksik ya da göz ardı edildi | "Bunu kaldır, kapsam dışı" deyin | Eğitmen |

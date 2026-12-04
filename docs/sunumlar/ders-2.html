@@ -238,7 +238,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <p>- z, x, y integer · dönüş tipi bytea</p>
 <p>- ST_TileEnvelope, ST_AsMVTGeom (3857), ST_AsMVT · katman adı 'locations'</p>
 <p>- id, name, category taşı (id uuid: feature id değil, haritada promoteId: 'id')</p>
-<p>- SECURITY INVOKER ve STABLE <span class="kk">← K8</span></p>
+<p>- SECURITY INVOKER ve STABLE · anon ve authenticated için EXECUTE izni ver <span class="kk">← K8, K5</span></p>
 <p class="c">Sıra</p>
 <p>Migration olarak hazırla, UYGULAMADAN ÖNCE GÖSTER. <span class="kk">← K7</span></p>
 <p>Sonra z=13, x=4756, y=3071 için tile uzunluğunu test et. <span class="kk">← K4</span></p>
@@ -262,6 +262,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <p>3. events tablosu: id uuid, title text, category text, magnitude numeric,</p>
 <p>   event_date timestamptz, description text, geom geometry(Point, 4326). <span class="kk">← K1, K3</span></p>
 <p>4. İki tablonun geom sütununa GIST indeksi ekle.</p>
+<p>5. anon ve authenticated'a yalnızca SELECT izni ver (GRANT). <span class="kk">← K5</span></p>
 <p>Bunları tek bir migration olarak hazırla. UYGULAMADAN ÖNCE SQL'i bana göster. <span class="kk">← K7</span></p>
 </div>
 <p class="note">Adım 2 (seed.sql + kayıt sayısı ve SRID kontrolü), Adım 4 (haritaya bağla) ve Prompt 3 (katman paneli): tam metin ders dokümanında.</p>

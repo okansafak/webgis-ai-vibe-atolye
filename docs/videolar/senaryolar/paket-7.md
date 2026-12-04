@@ -18,7 +18,7 @@
     - `docs/assets/semalar/paket-7-yetki-matrisi.excalidraw` — Ders 7'deki yetki matrisi (Anonim / Kullanıcı / Admin × Görüntüle / Ekle / Düzenle / Sil / Rol değiştir), her hücrenin yanında karşılık gelen politika adı
     - `docs/assets/semalar/paket-7-auth-akisi.excalidraw` — kayıt → doğrulama e-postası → izinli yönlendirme adresine dönüş → oturum → `auth.users` satırı → tetikleyici → `profiles` satırı (rol: user)
     - `docs/assets/semalar/paket-7-rls.excalidraw` — tablo satırları ve önlerinde kapı görevlisi; "RLS açık + politika yok = kimse geçemez"; USING (hangi mevcut satırlara dokunabilirsin) ve WITH CHECK (yeni ya da değişen satır hangi şartı sağlamalı) ayrımı; iki tuzak kırmızı ile
-- [ ] Eğitmen–asistan 20 dk ön prova: dört videonun demo sahneleri birlikte geçildi; 7.4'teki üç av denemesi provada bir kez çalıştırılıp "etkilenen satır 0" sonucu görüldü
+- [ ] Eğitmen–asistan 20 dk ön prova: dört videonun demo sahneleri birlikte geçildi; 7.4'teki üç av denemesi provada bir kez çalıştırılıp beklenen sonuçlar (izin hatası ya da "etkilenen satır 0") görüldü
 
 ---
 
@@ -325,7 +325,7 @@ Kaynaklar: Row Level Security https://supabase.com/docs/guides/database/postgres
 
 | | |
 |---|---|
-| **Bu videonun sonunda** | Bir politikanın çalıştığını başka bir kullanıcı olarak yasak işlemi deneyerek kanıtlayabilir, "etkilenen satır 0" sonucunu yorumlayabilir ve Supabase'in güvenlik uyarı listesini okuyabilirsiniz. |
+| **Bu videonun sonunda** | Bir politikanın çalıştığını başka bir kullanıcı olarak yasak işlemi deneyerek kanıtlayabilir, izin hatası ile "etkilenen satır 0" sonucunu yorumlayabilir ve Supabase'in güvenlik uyarı listesini okuyabilirsiniz. |
 | **Neden önemli (proje dili)** | Kural yazmak kabul testi değildir; kabul, kuralın başkasını gerçekten durdurduğunun gösterilmesidir. |
 | **Canlı derste karşılığı** | Ders 7 · Adım 3 (Güvenlik uyarıları, MCP) ve Adım 4 (Av) · K4, K5, K6, K7 |
 | **Kaydeden** | Anlatım: ana eğitmen · Demo ekranı: teknik asistan |
@@ -346,7 +346,7 @@ Kaynaklar: Row Level Security https://supabase.com/docs/guides/database/postgres
 | 1 | 0:30 | 🎤 Eğitmen | Kamera | Açılış |
 | 2 | 0:30 | 🎤 Eğitmen | Slayt: K4–K7 | Gereksinim |
 | 3 | 1:30 | 🎤 Eğitmen | Kamera | Neden: "bende çalışıyor" yetmez; sahadan örnek |
-| 4 | 3:00 | 🎤 Eğitmen | Slayt: üç av denemesi ve beklenen sonuç | Kavram: negatif test, "etkilenen satır 0", hata yok ≠ başarı, güvenlik uyarı listesi |
+| 4 | 3:00 | 🎤 Eğitmen | Slayt: üç av denemesi ve beklenen sonuç | Kavram: negatif test, izin hatası ve "etkilenen satır 0", hata yok ≠ başarı, güvenlik uyarı listesi |
 | 5 | 3:30 | 🛠️ Asistan ekranı, 🎤 eğitmen anlatır | İki tarayıcı penceresi + konsol + AI sohbeti | Demo: üç av denemesi, sayfayı yenileyip doğrulama, MCP ile güvenlik uyarıları |
 | 6 | 1:00 | 🎤 Eğitmen | Kamera | Kapanış |
 
@@ -356,7 +356,7 @@ Kaynaklar: Row Level Security https://supabase.com/docs/guides/database/postgres
 "Merhaba. Kapıyı kurduk, kilitleri taktık. Şimdi en keyifli kısım: kendi kilitlerimizi kırmayı deneyeceğiz. Bu videonun sonunda bir güvenlik kuralının gerçekten çalıştığını nasıl kanıtlayacağınızı ve Supabase'in güvenlik uyarı listesini nasıl okuyacağınızı bileceksiniz. Canlı derste buna 'yetkisiz erişim avı' diyoruz ve orada açık bulmak başarı sayılıyor."
 
 **Sahne 2 · [Eğitmen · Ekran: K4–K7 slaytı]**
-"Kriterlerimiz: K4, kullanıcı başka birinin kaydını düzenleyemiyor ve silemiyor. K5, kullanıcı kendini admin yapamıyor; avdaki denemede 'etkilenen satır 0'. K6, Supabase güvenlik uyarı listesi boş. K7, bir takım arkadaşı yetkisiz erişimi denedi ve başaramadı."
+"Kriterlerimiz: K4, kullanıcı başka birinin kaydını düzenleyemiyor ve silemiyor. K5, kullanıcı kendini admin yapamıyor; avdaki denemede istek reddediliyor. K6, Supabase güvenlik uyarı listesi boş. K7, bir takım arkadaşı yetkisiz erişimi denedi ve başaramadı."
 
 **Sahne 3 · [Eğitmen]**
 "Neden bu kadar uğraşıyoruz? Çünkü bir güvenlik kuralını yazan kişi onu genellikle kendi hesabıyla dener. Kendi kaydını düzenler, çalışır, 'tamam' der. Ama asıl soru kuralın sizin için çalışması değil, **başkasını durdurmasıdır.** Kendi kaydınızı düzenleyebilmeniz, başkasının kaydını düzenleyemediğinizi kanıtlamaz.
@@ -374,20 +374,20 @@ Birinci deneme: **giriş yapmadan** başkasının kaydını güncellemek. Matris
 
 Bu denemeleri arayüzden değil, tarayıcının konsolundan yapıyoruz. Neden? Çünkü düğmeler zaten gizli. Düğmeyi gizlemek güvenlik değil demiştik; şimdi bunu kanıtlıyoruz. Konsol, düğme olmadan doğrudan veritabanına istek göndermenin yoludur; kötü niyetli biri de tam böyle dener.
 
-Beklenen sonuç: üçünde de **etkilenen satır 0.** Burada önemli bir ayrıntı var: RLS bir güncellemeyi ya da silmeyi engellediğinde çoğu zaman kırmızı bir hata vermez. Sessizce 'senin dokunabileceğin böyle bir satır yok' der ve hiçbir satırı değiştirmez. Yani 'hata çıkmadı' sonucu, işlemin başarılı olduğu anlamına gelmez. Bu yüzden her denemeden sonra iki şeye bakarız: etkilenen satır sayısı ve sayfayı yenileyince kaydın yerinde, değişmemiş durması.
+Beklenen sonuç: üçünde de **kayıt değişmez**, ama iki farklı biçimde. İzin hiç verilmemişse, örneğin giriş yapmamış biri yazmaya ya da biri kendi rolünü değiştirmeye kalkarsa, istek açıkça reddedilir: izin hatası. İzin var ama kural o satıra dokundurmuyorsa önemli bir ayrıntı devreye girer: RLS bir güncellemeyi ya da silmeyi engellediğinde kırmızı bir hata vermez. Sessizce 'senin dokunabileceğin böyle bir satır yok' der ve hiçbir satırı değiştirmez. Yani 'hata çıkmadı' sonucu, işlemin başarılı olduğu anlamına gelmez. Bu yüzden her denemeden sonra iki şeye bakarız: etkilenen satır sayısı ve sayfayı yenileyince kaydın yerinde, değişmemiş durması.
 
 Bir de karşı kontrol: yasak olanın engellendiğini gördük; izinli olan hâlâ çalışıyor mu? A hesabı kendi kaydını hâlâ düzenleyebiliyor olmalı. Her şeyi engelleyen bir kural da yanlış kuraldır.
 
 Avın ikinci yarısı: **güvenlik uyarıları.** Supabase projenizi kendisi tarar ve bir uyarı listesi çıkarır: RLS'i kapalı bir tablo, hangi şemada çalışacağı sabitlenmemiş bir fonksiyon gibi. Bu listeyi AI'a MCP üzerinden getirtip her uyarının ne anlama geldiğini açıklatacağız. K6 için hedef: güvenlik listesi boş."
 
 **Sahne 5 · [Asistan ekranı: gizli pencere, giriş yok, konsol açık]**
-"Birinci deneme. Gizli pencerede giriş yapılmamış. Asistan hazır komutu yapıştırıyor: A hesabının kaydının adını 'x' yapmaya çalışan bir güncelleme. Sonuç geldi: hata yok ama değişen satır da yok, etkilenen satır 0. Sayfayı yeniliyoruz: kaydın adı hâlâ 'Test parkı A'. ✅
+"Birinci deneme. Gizli pencerede giriş yapılmamış. Asistan hazır komutu yapıştırıyor: A hesabının kaydının adını 'x' yapmaya çalışan bir güncelleme. Sonuç geldi: izin hatası, 'permission denied'. Giriş yapmamış kullanıcıya yazma izni hiç verilmemiş. Sayfayı yeniliyoruz: kaydın adı hâlâ 'Test parkı A'. ✅
 
 **[Asistan ekranı: gizli pencerede B hesabıyla giriş, konsol]**
 İkinci deneme. Şimdi gizli pencerede B hesabıyla giriş yaptık. Asistan A'nın kaydını silmeye çalışan komutu yapıştırıyor. Etkilenen satır 0. **[Asistan ekranı: normal pencere, A hesabı, sayfa yenileniyor]** Normal pencerede A hesabıyla sayfayı yeniliyoruz: kayıt yerinde. K4 ✅
 
 **[Asistan ekranı: gizli pencere, B hesabı, konsol]**
-Üçüncü deneme. B hesabı kendi profilindeki rolü 'admin' yapmaya çalışıyor. Etkilenen satır 0. Profillerde kullanıcıya güncelleme izni yoktu; görevli geçirmedi. K5 ✅
+Üçüncü deneme. B hesabı kendi profilindeki rolü 'admin' yapmaya çalışıyor. Yine izin hatası. Profillerde kullanıcıya güncelleme izni yoktu; görevli geçirmedi. K5 ✅
 
 **[Asistan ekranı: normal pencere, A hesabı kendi kaydını düzenliyor]**
 Karşı kontrol: A hesabı kendi kaydının açıklamasını değiştiriyor; değişiklik kaydedildi. İzinli işlem çalışıyor.
@@ -400,16 +400,16 @@ Karşı kontrol: A hesabı kendi kaydının açıklamasını değiştiriyor; de�
 Bir uyarı çıksaydı ne yapardık? AI'a 'bu uyarıyı sade Türkçeyle açıkla ve en küçük düzeltmeyi öner, uygulamadan önce SQL'i göster' derdik; düzeltmeyi de aynı onay sorularıyla okurduk."
 
 **Sahne 6 · [Eğitmen]**
-"Toparlayalım. Bir politikanın çalıştığını kendi hesabınızla değil, yasak olan işlemi başka bir kullanıcı olarak ya da giriş yapmadan deneyerek kanıtlarsınız. Sonuç 'etkilenen satır 0' ve sayfayı yenileyince değişmemiş kayıttır; hata çıkmaması tek başına kanıt değildir. İzinli işlemin hâlâ çalıştığını da kontrol edersiniz. Kontrol sorumuz: **Bir politikanın çalıştığını hangi denemeyle kanıtlarsın?** Salı akşamı takımlar halinde birbirinizin uygulamasında av yapacağız. Bulduğunuz her açığı sohbete yazın; o akşam açık bulmak başarıdır."
+"Toparlayalım. Bir politikanın çalıştığını kendi hesabınızla değil, yasak olan işlemi başka bir kullanıcı olarak ya da giriş yapmadan deneyerek kanıtlarsınız. Sonuç izin hatası ya da 'etkilenen satır 0' ve sayfayı yenileyince değişmemiş kayıttır; hata çıkmaması tek başına kanıt değildir. İzinli işlemin hâlâ çalıştığını da kontrol edersiniz. Kontrol sorumuz: **Bir politikanın çalıştığını hangi denemeyle kanıtlarsın?** Salı akşamı takımlar halinde birbirinizin uygulamasında av yapacağız. Bulduğunuz her açığı sohbete yazın; o akşam açık bulmak başarıdır."
 
 ### ✅ Kontrol sorusu
 
 **Bir politikanın çalıştığını hangi denemeyle kanıtlarsın?**
 
-**Beklenen cevap:** Matriste ❌ olan işlemi yetkisiz biri olarak denemekle: giriş yapmadan ya da başka bir kullanıcının hesabıyla (ör. B ile A'nın kaydını silmek, kendini admin yapmak). Sonuç "etkilenen satır 0" olmalı ve sayfa yenilenince kayıt değişmemiş olmalı; ayrıca sahibin kendi kaydını hâlâ düzenleyebildiği kontrol edilir.
+**Beklenen cevap:** Matriste ❌ olan işlemi yetkisiz biri olarak denemekle: giriş yapmadan ya da başka bir kullanıcının hesabıyla (ör. B ile A'nın kaydını silmek, kendini admin yapmak). Sonuç izin hatası ya da "etkilenen satır 0" olmalı ve sayfa yenilenince kayıt değişmemiş olmalı; ayrıca sahibin kendi kaydını hâlâ düzenleyebildiği kontrol edilir.
 
 ### 📝 Video açıklaması (YouTube)
 
-Yetkisiz erişim avı: giriş yapmadan güncelleme, başkasının kaydını silme ve kendini admin yapma denemeleriyle RLS politikalarını sınıyor, "etkilenen satır 0" sonucunu yorumluyor ve Supabase güvenlik uyarılarını MCP ile okuyoruz.
+Yetkisiz erişim avı: giriş yapmadan güncelleme, başkasının kaydını silme ve kendini admin yapma denemeleriyle RLS politikalarını sınıyor, izin hatası ile "etkilenen satır 0" sonucunu yorumluyor ve Supabase güvenlik uyarılarını MCP ile okuyoruz.
 Branch: `lesson-7-done` · İlgili prompt: Ders 7 · Adım 3 (Güvenlik uyarıları, MCP) ve Adım 4 (Av) · Av komutları: `sablonlar/sql/03_auth_rls.sql`
 Kaynaklar: Row Level Security https://supabase.com/docs/guides/database/postgres/row-level-security · Supabase belgeleri https://supabase.com/docs

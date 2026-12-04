@@ -109,7 +109,7 @@ Fonksiyonları src/analysis/ altında ayrı dosyalara böl.
 Supabase MCP araçlarını kullan. events tablosu için iki fonksiyon yaz (migration olarak, önce göster):
 1. event_stats(min_mag numeric): toplam sayı, en büyük büyüklük, son 30 gündeki sayı.   ← K1, K2
 2. events_by_month(min_mag numeric): ay ve sayı (date_trunc ile).                      ← K3, K2
-SECURITY INVOKER ve STABLE olsun. Sonra ikisini de örnek bir değerle test et.
+SECURITY INVOKER ve STABLE olsun; anon ve authenticated için EXECUTE izni ver. Sonra ikisini de örnek bir değerle test et.
 ```
 
 **SQL'i onaylamadan önce sor** *(eğitmen sesli okur, teknik asistan teyit eder; bkz. [MCP güvenliği](../mcp/guvenlik.md))*:
@@ -140,6 +140,7 @@ Chart.js ile depremlerin aylara göre dağılımını gösteren bir çubuk grafi
 
 ```text
 MCP ile events_within(lon, lat, meters) fonksiyonu yaz; ST_DWithin ve geography kullansın.   ← K8, K6
+SECURITY INVOKER olsun; anon ve authenticated için EXECUTE izni ver.
 Uygulamada Turf sonucu ile bu fonksiyonun sonucunu yan yana göster.                         ← K8
 ```
 

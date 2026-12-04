@@ -13,6 +13,7 @@ create policy "profiles: kendi satırını okur"
   on public.profiles for select to authenticated
   using (id = auth.uid());
 -- Kullanıcıya UPDATE politikası verilmez: rolünü değiştiremez. Rolleri yalnızca admin panelden atar.
+grant select on public.profiles to authenticated;
 
 -- 2) Yeni kullanıcıda profil satırı
 -- SECURITY DEFINER burada bilinçli: auth.users tetikleyicisi profiles'a yazabilmeli.
@@ -37,11 +38,16 @@ returns boolean language sql stable security definer set search_path = public
 as $$
   select exists (select 1 from public.profiles where id = auth.uid() and role = 'admin');
 $$;
+-- SECURITY DEFINER fonksiyonu anonim kullanıcı çağıramasın (Supabase güvenlik uyarısı 0028).
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
 
 -- 4) locations: sahiplik ve politikalar
 alter table public.locations
   add column if not exists owner_id uuid default auth.uid() references auth.users;
 alter table public.locations enable row level security;
+-- Yazma izni yalnızca giriş yapmış kullanıcıya; hangi satırı yazabileceğini aşağıdaki politikalar belirler.
+grant insert, update, delete on public.locations to authenticated;
 
 create policy "locations: herkes okur"
   on public.locations for select using (true);
@@ -70,4 +76,4 @@ create policy "events: herkes okur" on public.events for select using (true);
 -- 1. Giriş yapmadan:   await supabase.from('locations').update({ name: 'x' }).eq('id', '<başkasının id>')
 -- 2. Kendi hesabınla:  await supabase.from('locations').delete().eq('id', '<arkadaşının id>')
 -- 3. Kendini admin yap: await supabase.from('profiles').update({ role: 'admin' }).eq('id', '<kendi id>')
--- Üçünde de etkilenen satır 0 olmalı.
+-- Beklenen: 1 ve 3 izin hatası (42501, GRANT yok); 2 boş dizi (GRANT var, RLS satırı gizler). Kayıt değişmemeli.
