@@ -37,6 +37,7 @@ Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi
 | Sayfa boş, harita yok | Harita kabının yüksekliği 0 | Kaba `100vh` ya da `h-screen` | 🛠️ asistan |
 | Kontroller dağınık | `maplibre-gl.css` import edilmemiş | CSS importunu ekle | 🛠️ asistan |
 | Build hatası: `"default" is not exported by maplibre-gl` | MapLibre 6'da varsayılan dışa aktarım yok; AI eski `import maplibregl from 'maplibre-gl'` kalıbını yazmış | `import * as maplibregl from 'maplibre-gl'` | 🛠️ asistan |
+| Harita gri kalıyor, konsolda `Worker failed to load. Check that the worker URL is correct.` | MapLibre 6'nın worker dosyası Vite'ın bağımlılık önbelleğinden yüklenemiyor | Önerilen: `npm install maplibre-gl@5`, sonra geliştirme sunucusunu durdurup `node_modules/.vite` klasörünü silin ve yeniden başlatın. 6'da kalınacaksa haritadan önce: `import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'` ve `maplibregl.setWorkerUrl(workerUrl)`; `vite.config.ts`'e `worker: { format: 'es' }` | 🛠️ asistan |
 | Geliştirmede iki harita | Temizlik fonksiyonu yok | `return () => map.remove()` | 🛠️ asistan |
 | Noktalar Afrika açıklarında | Enlem/boylam ters | Sıra her zaman boylam, enlem | 🎤 eğitmen fark eder · 🛠️ asistan |
 | Hover çalışmıyor | Feature id yok | Kaynakta `promoteId: 'id'` (uuid MVT feature id'si olamaz) | 🛠️ asistan |

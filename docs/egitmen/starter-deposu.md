@@ -4,13 +4,14 @@ Katılımcıların fork'layacağı başlangıç deposu. Bu el kitabından ayrı 
 
 ## Yayın kontrolü (her dönem başı)
 
-> 4 Aralık 2026 itibarıyla depo henüz yayında değil. Aşağıdakiler tamamlanınca Ders 0'daki uyarıyı kaldırın.
+> **Durum (4 Aralık 2026):** depo [`okansafak/web-gis-vibe-starter`](https://github.com/okansafak/web-gis-vibe-starter) olarak oluşturuldu, **gizli**. Herkese açınca Ders 0'daki uyarıyı kaldırın.
 
-- [ ] Depo herkese açık ve `main` dalı klonlanabiliyor
-- [ ] `lesson-N-step-K` ve `lesson-N-done` dalları listeleniyor
-- [ ] `data/seed.sql` temiz bir Supabase projesinde hatasız çalışıyor
-- [ ] `data/locations.geojson`, `data/events.geojson`, `public/data/moda_buildings.geojson` yerinde
-- [ ] `npm install && npm run dev` her dalda açılıyor
+- [ ] Depo herkese açık ve `main` dalı klonlanabiliyor *(şu an gizli: Settings → General → Danger Zone → Change visibility → Public)*
+- [x] `lesson-N-step-K`, `lesson-N-done` ve `week-1` – `week-4` dalları listeleniyor (47 dal)
+- [x] `data/seed.sql` temiz bir yerel Supabase'de hatasız çalışıyor (79 yeşil alan, 679 deprem)
+- [x] `data/locations.geojson`, `data/events.geojson`, `public/data/moda_buildings.geojson` yerinde
+- [x] Her ders adımı yerel Supabase ile tarayıcıda denendi; `npm run build` hatasız *(bulut Supabase projesinde ve Cloudflare'de henüz denenmedi)*
+- [x] Sprint hikâyeleri issue olarak açıldı (#1–#9), `sprint-0` – `sprint-4` etiketli
 
 ## İçerik
 
@@ -32,7 +33,7 @@ web-gis-vibe-starter/
 ├── public/
 │   ├── story.json          # sablonlar/proje/story.json'dan
 │   └── data/moda_buildings.geojson
-└── supabase/migrations/    # boş; MCP ile doldurulur
+└── supabase/migrations/    # main'de boş; MCP ile doldurulur (ders dallarında dolu)
 ```
 
 ## Branch planı
@@ -40,10 +41,22 @@ web-gis-vibe-starter/
 | Branch | İçerik |
 |---|---|
 | `main` | Yukarıdaki iskelet, uygulama kodu yok |
-| `lesson-1-step-3`, `lesson-1-done` | Harita iskeleti |
-| `lesson-2-step-3`, `lesson-2-done` | Supabase, MVT katmanı, katman paneli |
-| `lesson-3-…` – `lesson-8-done` | Her dersin ara adımları ve son hali |
-| `week-1` – `week-4` | Haftanın sonundaki hal (ödev öncesi) |
+| `lesson-N-step-K` | Ders N'nin **K. canlı adımı bitmiş** hâli. Kod üretmeyen adımlar (plan, veri yükleme, MCP denetimi, av, deploy) bir önceki adımla aynı commit'e işaret eder |
+| `lesson-N-done` | Dersin son hâli (son adımla aynı) |
+| `week-1` – `week-4` | Haftanın sonu: `lesson-2-done`, `lesson-4-done`, `lesson-6-done`, `lesson-8-done` |
+
+Her adım tek bir commit'tir; `git log --oneline lesson-8-done` dersleri sırayla gösterir (ör. "Ders 3 · Adım 2: arama…"). Veritabanı değişiklikleri `supabase/migrations/` altında tarih sırasıyla durur: bir dala geçen katılımcı, o dala kadarki migration'ları kendi Supabase projesinde uygulamış olmalıdır (Ders 2 · Adım 2'de de `data/seed.sql`).
+
+| Ders | Adımlar → commit | Not |
+|---|---|---|
+| 1 | step-1 = `main` (yalnızca plan) · step-2…4 = iskelet | MapLibre **5** sabit (6'da Vite worker sorunu) |
+| 2 | step-1 tablolar · step-2 = step-1 (seed) · step-3 `locations_mvt` · step-4 protokol · step-5 katman paneli | |
+| 3 | popup/detay · arama+filtre · tablo · CSV | |
+| 4 | KPI · grafik · Turf buffer · `events_within` | |
+| 5 | `events_mvt` · tarih filtresi · kaydırıcı/Play · ısı haritası | |
+| 6 | arazi · binalar · `/story` · `timeRange` animasyonu | |
+| 7 | giriş · RLS + ekle/düzenle/sil · step-3, step-4 = step-2 (denetim, av) | |
+| 8 | step-1…4 = Ders 7 sonu (`wrangler.jsonc` baştan beri var) · step-5 doldurulmuş README ve sunum taslağı | Canlı adres her takımın kendisi |
 
 Branch'ler teknik prova ekibi tarafından ders planlarındaki promptlarla üretilir ve her dönem başında yeniden test edilir.
 
@@ -65,9 +78,9 @@ Takımlar kendi temaları için ek hikâyeleri aynı şablonla açar. Issue'lar�
 
 ## Hazırlık listesi
 
-- [ ] Veri setleri [veri sayfasına](../veri/veri-setleri.md) göre hazırlandı, her biri 5 MB altında
-- [ ] `seed.sql` temiz bir Supabase projesinde hatasız çalışıyor
-- [ ] Bütün branch'ler `npm install && npm run dev` ile açılıyor
+- [x] Veri setleri [veri sayfasına](../veri/veri-setleri.md) göre hazırlandı, her biri 5 MB altında (en büyüğü binalar, 782 KB)
+- [x] `seed.sql` temiz bir Supabase projesinde hatasız çalışıyor *(yerel Supabase CLI ile; bulut projede dönem başı provada tekrar)*
+- [x] Bütün branch'ler `npm install && npm run dev` ile açılıyor *(her adım üretilirken tarayıcıda denendi, 4 Aralık 2026)*
 - [ ] `lesson-8-done` Cloudflare'e deploy edildi ve canlı adresi README'de
-- [ ] Issue ve PR şablonları `.github/` klasöründe; sprint hikâyeleri issue olarak açıldı ve `sprint-N` etiketleriyle işaretlendi
+- [x] Issue ve PR şablonları `.github/` klasöründe; sprint hikâyeleri issue olarak açıldı ve `sprint-N` etiketleriyle işaretlendi
 - [ ] Her dersin teknik asistanı o dersin dal adlarını ve son test tarihini biliyor

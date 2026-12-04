@@ -48,7 +48,7 @@ Docker yalnızca Supabase'i yerelde çalıştırmak isteyen ileri katılımcıla
 
 ## 3. İlk depo
 
-> **Not:** Starter deposunun adresi dönem başında eğitmen tarafından duyurulur. Bağlantı açılmıyorsa fork adımını atlamayın; önce mentörden güncel adresi isteyin.
+> **Starter deposu:** [github.com/okansafak/web-gis-vibe-starter](https://github.com/okansafak/web-gis-vibe-starter). Sağ üstteki **Fork** düğmesiyle kendi hesabına kopyala. Sayfa "404" veriyorsa depo henüz herkese açılmamıştır; mentörden haber bekle, fork adımını atlama.
 
 ```bash
 git config --global user.name "Adın Soyadın"

@@ -36,7 +36,7 @@ Hikâye story.json dosyasında durur; kod değişmeden düzenlenebilir.
 
 ## 🧰 Hazırlık
 
-Starter deposunda `public/data/moda_buildings.geojson` (Overture'dan küçük bir kutu) ve örnek `story.json` hazırdır ([şablon](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/proje/story.json)).
+Starter deposunda `public/data/moda_buildings.geojson` (Overture'dan küçük bir kutu, 3.108 bina) ve örnek `story.json` hazırdır. Dosyada `height` her binada doludur: ölçüm yoksa kat × 3 m, o da yoksa 12 m tahmin (`height_source` alanı söyler); bu yüzden prompttaki `coalesce` varsayılanı (6 m) bu dosyada hiç devreye girmez, kendi verinizde girer ([şablon](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/proje/story.json)).
 
 > **Tarih aralığı:** `story.json` içindeki `timeRange` sabittir. Şablon her dönem başında güncellenir; ders öncesi provada "son bir yıl" penceresinin bugünü kapsadığını kontrol edin (ör. 2025-12-04 → 2026-12-04).
 

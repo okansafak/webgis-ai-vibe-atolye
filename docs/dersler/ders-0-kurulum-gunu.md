@@ -44,8 +44,8 @@ Bugün **Sprint 0**: proje ortamının kurulması. Henüz harita yok, kod yok. B
 
 > Sahadan vaka için hoş geldiniz bölümü 5 dakikaya indirildi; takımların ayrıntılı tanışması 110–120 bölümündeki takım çalışmasına kayabilir.
 
-!!! warning "Starter deposu henüz yayında değil"
-    Bu el kitabı hazırlanırken `web-gis-vibe-starter` deposu herkese açık değildi (4 Aralık 2026 kontrolü). Fork adımından önce eğitmenin duyurduğu güncel depo adresini kullanın. Depo yoksa Ders 1'e boş bir Vite projesiyle başlayın ve `sablonlar/` altındaki dosyaları kopyalayın. *(Depo yayınlanınca bu uyarıyı kaldırın.)*
+!!! warning "Starter deposu hazır ama henüz gizli"
+    Depo hazır: [`okansafak/web-gis-vibe-starter`](https://github.com/okansafak/web-gis-vibe-starter) (`main` + bütün `lesson-N-step-K`, `lesson-N-done`, `week-N` dalları). 4 Aralık 2026 itibarıyla depo **gizli**; katılımcılar fork'layamaz. Eğitmen dönem başında depoyu herkese açar (GitHub → Settings → General → Danger Zone → Change visibility → Public), sonra bu uyarıyı kaldırır. Bkz. [Starter deposu](../egitmen/starter-deposu.md).
 
 ## 🏗️ Sahadan vaka (5 dk)
 

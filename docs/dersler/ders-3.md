@@ -165,6 +165,7 @@ Kod okumadan, ekrana bakarak:
 | Her tuşta yeni sorgu | Debounce yok | 300 ms debounce | Asistan |
 | Kategori kapatılınca haritada nokta azalıyor ama tablodaki satır sayısı değişmiyor | Filtre tabloya uygulanmamış | AI'a "Haritadaki filtre tabloya da uygulansın" satırını hatayla birlikte tekrar verin | Eğitmen fark eder, asistan çözer |
 | CSV Excel'de açılınca ş, ğ, İ yerine garip işaretler | Dosyanın başında UTF-8 BOM yok | AI'a Adım 4'ün ikinci satırını tekrar verin | Eğitmen fark eder, asistan çözer |
+| CSV Excel'de tek sütunda açılıyor | Türkçe Windows'ta Excel sütun ayracı olarak `;` bekler (virgül ondalık işaretidir) | AI'a "Ayraç olarak noktalı virgül kullan; dosyaya `sep=;` satırı ekleme (BOM'u bozar)" deyin | Asistan |
 
 **B planı:** 3 dakikadan uzun takılırsanız `git checkout lesson-3-step-K`; dersin sonu `lesson-3-done`. Çözülmeyen hata Pazar kliniğine kalır.
 

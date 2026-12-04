@@ -99,7 +99,8 @@ Tek dosyada toplama. Henüz veritabanı bağlama.                               
 ```text
 Planı onaylıyorum. Şimdi Vite projesini oluşturacak komutları ve başlangıç bileşenlerini yaz.
 Harita bileşeninde haritayı useRef ile tut, useEffect içinde bir kez oluştur ve temizlik fonksiyonunda map.remove() çağır.
-maplibre-gl.css dosyasını import etmeyi unutma. MapLibre'yi import * as maplibregl from 'maplibre-gl' ile içe aktar.
+maplibre-gl.css dosyasını import etmeyi unutma. MapLibre'nin 5. sürümünü kur (npm install maplibre-gl@5)
+ve import * as maplibregl from 'maplibre-gl' ile içe aktar.
 ```
 
 > İkinci ve üçüncü satır, teknik asistanın deneyimiyle eklenmiş **önleyici gereksinimlerdir**: bilinen üç hatayı (iki harita, dağınık düğmeler, MapLibre 6'daki import hatası) baştan engeller. Gerçek projelerde de şartnameye geçmiş projelerin dersleri böyle eklenir.
@@ -146,6 +147,7 @@ Kod okumadan, ekrana bakarak:
 | Zoom düğmeleri dağınık | `maplibre-gl.css` import edilmemiş | CSS importunu ekle | Asistan |
 | Geliştirmede iki harita | Temizlik fonksiyonu yok | `return () => map.remove()` | Asistan |
 | `"default" is not exported by maplibre-gl` | MapLibre 6'da varsayılan dışa aktarım yok | `import * as maplibregl from 'maplibre-gl'` | Asistan |
+| Harita gri, konsolda `Worker failed to load` | MapLibre 6 kurulmuş; Vite'ta worker dosyası yüklenemiyor | `npm install maplibre-gl@5` (atölye 5. sürümle test edildi). 6'da kalınacaksa [Sorun giderme](../sorun-giderme/README.md) | Asistan |
 | `npm create` hata veriyor | Eski Node.js sürümü | Node LTS kur (Video 0.1) | Asistan / mentör |
 | AI planı atlayıp kod yazdı | Prompttaki "KOD YAZMA" satırı silinmiş | "Dur, önce planı göster" deyin | Eğitmen |
 | AI giriş ekranı, veritabanı ekledi | Kısıt satırı eksik ya da göz ardı edildi | "Bunu kaldır, kapsam dışı" deyin | Eğitmen |
