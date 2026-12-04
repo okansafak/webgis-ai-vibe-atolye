@@ -36,7 +36,9 @@ Hikâye story.json dosyasında durur; kod değişmeden düzenlenebilir.
 
 ## 🧰 Hazırlık
 
-Starter deposunda `public/data/moda_buildings.geojson` (Overture'dan küçük bir kutu) ve örnek `story.json` hazırdır ([şablon](../../sablonlar/proje/story.json)).
+Starter deposunda `public/data/moda_buildings.geojson` (Overture'dan küçük bir kutu) ve örnek `story.json` hazırdır ([şablon](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/proje/story.json)).
+
+> **Tarih aralığı:** `story.json` içindeki `timeRange` sabittir. Şablon her dönem başında güncellenir; ders öncesi provada "son bir yıl" penceresinin bugünü kapsadığını kontrol edin (ör. 2025-12-04 → 2026-12-04).
 
 ## ⏱️ Ders akışı
 

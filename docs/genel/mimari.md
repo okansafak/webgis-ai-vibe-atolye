@@ -40,7 +40,7 @@ events    (id uuid, title text, category text, magnitude numeric,
 profiles  (id uuid → auth.users, email text, role text 'admin' | 'user')
 ```
 
-Referans SQL dosyaları: [`sablonlar/sql/`](../../sablonlar/sql/)
+Referans SQL dosyaları: [`sablonlar/sql/`](https://github.com/okansafak/webgis-ai-vibe-atolye/tree/main/sablonlar/sql)
 
 ## Güvenlik ilkeleri
 

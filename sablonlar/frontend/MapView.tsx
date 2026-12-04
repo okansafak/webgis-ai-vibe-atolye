@@ -12,6 +12,9 @@ type Props = { onSelect?: (props: Record<string, unknown>) => void };
 export default function MapView({ onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
+  // onSelect her render'da değişebilir; effect'i yeniden kurmadan güncel tutmak için ref.
+  const onSelectRef = useRef(onSelect);
+  onSelectRef.current = onSelect;
 
   useEffect(() => {
     if (!container.current) return;
@@ -55,7 +58,7 @@ export default function MapView({ onSelect }: Props) {
         .setLngLat(e.lngLat)
         .setText(`${f.properties?.name ?? ''} · ${f.properties?.category ?? ''}`) // setHTML değil
         .addTo(map);
-      onSelect?.(f.properties ?? {});
+      onSelectRef.current?.(f.properties ?? {});
     });
 
     return () => {

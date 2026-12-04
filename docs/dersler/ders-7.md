@@ -176,7 +176,7 @@ await supabase.from('profiles').update({ role: 'admin' }).eq('id', user.id).sele
 // Beklenen: { data: [], error: null } → etkilenen satır 0
 ```
 
-> `.select()` eklenmesi, değişen satırları geri ister; RLS izin vermediyse dizi boş gelir. Hata vermemesi normaldir: RLS isteği reddetmez, satırı "görünmez" yapar. Deneme sırasında `data` içinde bir satır dönerse ya da A penceresi yenilenince kayıt değişmişse **açık bulunmuştur**: K4 ya da K5 ❌ işaretlenir ve RLS politikası yeniden istenir. Bkz. [`03_auth_rls.sql`](../../sablonlar/sql/03_auth_rls.sql).
+> `.select()` eklenmesi, değişen satırları geri ister; RLS izin vermediyse dizi boş gelir. Hata vermemesi normaldir: RLS isteği reddetmez, satırı "görünmez" yapar. Deneme sırasında `data` içinde bir satır dönerse ya da A penceresi yenilenince kayıt değişmişse **açık bulunmuştur**: K4 ya da K5 ❌ işaretlenir ve RLS politikası yeniden istenir. Bkz. [`03_auth_rls.sql`](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/sql/03_auth_rls.sql).
 
 **Sonuç tablosu (eğitmen tutar, sohbete de yazılır):**
 

@@ -95,12 +95,14 @@ Zaman animasyonu ekle:
 ### Adım 1 · Zaman alanı (MCP)
 
 ```text
-events için locations_mvt'ye benzer bir events_mvt fonksiyonu yaz. id, magnitude ve event_date'i taşı.   ← K1, K6
+events için locations_mvt'ye benzer bir events_mvt fonksiyonu yaz. id, magnitude (float8) ve event_date'i taşı.   ← K1, K6
 Tarihi extract(epoch from event_date) * 1000 ile milisaniye cinsinden 't' adlı bir sayı olarak ekle.    ← K1, K7
 Migration olarak önce göster, sonra test et.
 ```
 
 > Son satır, projedeki **onay adımının** karşılığıdır: AI veritabanını değiştirmeden önce ne yapacağını gösterir. `DROP` ya da `DELETE` görürseniz durun ve teknik asistana sorun.
+
+> **MVT'de sayı tuzağı:** PostgreSQL `numeric` sütunu MVT'ye **metin** olarak kodlanır. Stilde `['get','magnitude']` sayı beklediği için metin değerler `1` gibi sabit bir sonuç verir ve heatmap ağırlığı bozulur. Fonksiyonda `e.magnitude::float8` kullanın; alternatif olarak stilde `['to-number', ['get','magnitude']]` yazın.
 
 ### Adım 2 · Tarih filtresi
 
@@ -119,7 +121,7 @@ Haritaya başlangıç ve bitiş tarihi seçilen bir tarih filtresi ekle.        
 ### Adım 4 · Heatmap
 
 ```text
-events için bir heatmap katmanı ekle; ağırlığı büyüklüğe bağla.                       ← K6
+events için bir heatmap katmanı ekle; ağırlığı ['to-number', ['get','magnitude']] ile büyüklüğe bağla.   ← K6
 'Birikimli' seçeneği açıkken filtre başlangıcı sabit kalsın, sadece bitiş ilerlesin.    ← K6
 ```
 

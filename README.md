@@ -89,7 +89,7 @@ opengis-webgis-atolye/
 - **← →** slaytlar arasında gezinir, **N** konuşma notlarını, **F** tam ekranı açar
 - **P** ile sunumu PDF olarak kaydedebilirsiniz
 
-> Logo için OpenGIS Türkiye logosunu `docs/assets/logo.png` olarak ekleyin. Dosya yoksa sunumlar logosuz açılır.
+> `docs/assets/logo.svg` geçici bir yer tutucu logodur; kurumsal logo gelince aynı adla değiştirin.
 
 ---
 

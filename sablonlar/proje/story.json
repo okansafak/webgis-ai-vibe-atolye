@@ -15,7 +15,7 @@
       "text": "Marmara'da son bir yılda kaydedilen depremler zaman içinde beliriyor.",
       "camera": { "center": [28.9, 40.8], "zoom": 8.5, "pitch": 30, "bearing": -10 },
       "layers": ["events"],
-      "timeRange": ["2025-12-01", "2026-12-01"]
+      "timeRange": ["2025-12-04", "2026-12-04"]
     },
     {
       "id": "moda",

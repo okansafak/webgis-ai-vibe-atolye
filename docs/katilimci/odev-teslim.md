@@ -17,7 +17,7 @@ flowchart LR
 
 ## 1. Kullanıcı hikâyesi issue'su { #1-kullanici-hikayesi-issuesu }
 
-Kendi deponda **Issues → New issue → Kullanıcı hikâyesi** şablonunu seç ([şablon](../../.github/ISSUE_TEMPLATE/kullanici-hikayesi.md)). Doldurman gerekenler:
+Kendi deponda **Issues → New issue → Kullanıcı hikâyesi** şablonunu seç ([şablon](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/.github/ISSUE_TEMPLATE/kullanici-hikayesi.md)). Doldurman gerekenler:
 
 - **Hikâye:** *"Bir … olarak, … istiyorum, böylece …"*
 - **Kabul kriterleri:** K1, K2, … Her biri ekranda kontrol edilebilir olmalı ("güzel görünsün" değil, "ilçe adına tıklayınca detay panelinde nüfus görünüyor").
@@ -34,7 +34,7 @@ git checkout -b hafta-2-odev
 git push -u origin hafta-2-odev
 ```
 
-GitHub'da **Compare & pull request** düğmesine bas. PR açıklaması depodaki [PR şablonu](../../.github/PULL_REQUEST_TEMPLATE.md) ile otomatik dolar. Açıklamaya `Closes #<issue-no>` yazarak PR'ı hikâyeye bağla.
+GitHub'da **Compare & pull request** düğmesine bas. PR açıklaması depodaki [PR şablonu](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/.github/PULL_REQUEST_TEMPLATE.md) ile otomatik dolar. Açıklamaya `Closes #<issue-no>` yazarak PR'ı hikâyeye bağla.
 
 ## PR açıklamasında olması gerekenler
 
@@ -42,7 +42,7 @@ GitHub'da **Compare & pull request** düğmesine bas. PR açıklaması depodaki 
 - [ ] Ne yaptın? (2–3 madde)
 - [ ] **Kabul kriterleri** issue'dan kopyalanmış, her biri ✅ işaretli ya da ❌ ise nedeni yazılı
 - [ ] **Sonuç denetimi:** ekran görüntüsü ya da kısa GIF / ekran kaydı ve dört sorunun cevabı (Ne istedik? Ne görüyoruz? Veri doğru mu? AI neyi değiştirdi?)
-- [ ] Kullanılan promptlar (ayrıca [`prompts.md`](../../sablonlar/proje/prompts.md) dosyasına ekle)
+- [ ] Kullanılan promptlar (ayrıca [`prompts.md`](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/proje/prompts.md) dosyasına ekle)
 - [ ] **AI neyi değiştirdi?** AI'a sorulan "hangi dosyalara dokundun, neden?" sorusunun kısa özeti
 - [ ] Karşılaştığın bir hata ve nasıl çözdüğün
 - [ ] Güvenlik kontrolü: kodda gizli anahtar yok, `.env` commit edilmedi

@@ -47,6 +47,8 @@ Docker yalnızca Supabase'i yerelde çalıştırmak isteyen ileri katılımcıla
 
 ## 3. İlk depo
 
+> **Not:** Starter deposunun adresi dönem başında eğitmen tarafından duyurulur. Bağlantı açılmıyorsa fork adımını atlamayın; önce mentörden güncel adresi isteyin.
+
 ```bash
 git config --global user.name "Adın Soyadın"
 git config --global user.email "eposta@ornek.com"

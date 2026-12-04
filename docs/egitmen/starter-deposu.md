@@ -2,6 +2,16 @@
 
 Katılımcıların fork'layacağı başlangıç deposu. Bu el kitabından ayrı bir depo olarak hazırlanır.
 
+## Yayın kontrolü (her dönem başı)
+
+> 4 Aralık 2026 itibarıyla depo henüz yayında değil. Aşağıdakiler tamamlanınca Ders 0'daki uyarıyı kaldırın.
+
+- [ ] Depo herkese açık ve `main` dalı klonlanabiliyor
+- [ ] `lesson-N-step-K` ve `lesson-N-done` dalları listeleniyor
+- [ ] `data/seed.sql` temiz bir Supabase projesinde hatasız çalışıyor
+- [ ] `data/locations.geojson`, `data/events.geojson`, `public/data/moda_buildings.geojson` yerinde
+- [ ] `npm install && npm run dev` her dalda açılıyor
+
 ## İçerik
 
 ```

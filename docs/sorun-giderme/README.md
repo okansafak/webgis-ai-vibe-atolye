@@ -44,7 +44,8 @@ Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi
 
 | Belirti | Neden | Çözüm | Kim çözer? |
 |---|---|---|---|
-| Katman boş, istekler 200 | Karo ikili değil metin (hex) olarak geliyor | `Accept: application/octet-stream`; `supabase.rpc` yerine fetch | 🛠️ asistan |
+| Katman boş, istek 406 (PGRST107) | PostgREST, `bytea` döndüren RPC'de `application/octet-stream` kabul etmiyor | `Accept: application/json`; dönen hex metnini (`\x...`) `ArrayBuffer`'a çevir | 🛠️ asistan |
+| Katman boş, istekler 200 | Karo ikili değil metin (hex) olarak geliyor | JSON yanıtındaki `\x` önekini atıp hex'i çöz (`supabaseMvt.ts`); alternatif: media-type domain | 🛠️ asistan |
 | 401 / 403 | `apikey` başlığı eksik ya da RLS açık ama politika yok | Başlıkları ve okuma politikasını kontrol et | 🛠️ asistan |
 | `source-layer` bulunamadı | MVT katman adı farklı | `ST_AsMVT(..., 'locations')` ile aynı ad | 🛠️ asistan |
 | Mesafe saçma çıkıyor | 4326'da `geometry` ile ölçülmüş | `::geography` | 🎤 eğitmen fark eder · 🛠️ asistan |

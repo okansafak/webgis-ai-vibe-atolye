@@ -107,7 +107,7 @@ Canlı ders: Ders 8 · Deploy ve final hazırlığı
 
 - [ ] Şema: `paket-8-deploy-hatti.excalidraw`
 - [ ] Dal: `lesson-8-step-2` (wrangler.jsonc eklenmiş), ardından `lesson-8-step-3`
-- [ ] VS Code'da `wrangler.jsonc` açık ([şablon](../../../sablonlar/proje/wrangler.jsonc))
+- [ ] VS Code'da `wrangler.jsonc` açık ([şablon](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/proje/wrangler.jsonc))
 - [ ] Demo Cloudflare uygulaması daha önce bir kez deploy edilmiş; kayıtta yeniden deploy çıktısı gösterilecek
 - [ ] Cloudflare panelinde uygulamanın build ayarları sayfası (değişken **değerleri** gizli); Supabase panelinde Authentication → URL Configuration sayfası
 - [ ] Telefon ya da mobil görünüm: canlı adres ve `/story` sayfası

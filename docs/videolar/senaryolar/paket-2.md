@@ -17,7 +17,7 @@
     - `docs/assets/semalar/paket-2-4326-3857.excalidraw` — solda küre üzerinde derece ağı (4326, "saklama"), sağda düz kare Web Mercator haritası (3857, "gösterim"), arada `ST_Transform` oku
     - `docs/assets/semalar/paket-2-supabase-mcp.excalidraw` — AI asistanı → MCP köprüsü → Supabase (PostgreSQL + PostGIS, API, Auth); köprünün üstünde "otomatik onay kapalı", "tek proje", "yalnızca geliştirme" etiketleri; yandan `supabase/migrations` klasörüne giden "iz" oku
     - `docs/assets/semalar/paket-2-anahtarlar.excalidraw` — misafir kartı (anon key → tarayıcı, RLS kapıda bekler) ve ana anahtar (service role key → kilitli kasa; tarayıcı, GitHub, AI sohbeti üzeri çizili)
-    - `docs/assets/semalar/paket-2-zxy-piramit.excalidraw` — z=0'da tek kare, z=1'de 4, z=2'de 16 kare; ekran çerçevesi yalnızca birkaç kareyi kapsıyor; z=13'te Kadıköy karesi `13/4756/3072` etiketli
+    - `docs/assets/semalar/paket-2-zxy-piramit.excalidraw` — z=0'da tek kare, z=1'de 4, z=2'de 16 kare; ekran çerçevesi yalnızca birkaç kareyi kapsıyor; z=13'te Kadıköy karesi `13/4756/3071` etiketli
     - `docs/assets/semalar/paket-2-mvt-fonksiyonu.excalidraw` — üç kutu: "1. Karenin sınırı (`ST_TileEnvelope`)" → "2. Geometriyi kareye sığdır (`ST_AsMVTGeom`)" → "3. İkili karoya paketle (`ST_AsMVT`)"; girişte z, x, y tam sayı; çıkışta `bytea`
     - `docs/assets/semalar/paket-2-invoker-definer.excalidraw` — iki kapı: INVOKER "çağıranın kartıyla girer, RLS kontrol eder"; DEFINER "fonksiyon sahibinin anahtarıyla girer, RLS atlanır" (kırmızı bayrak işareti)
 - [ ] **Eğitmen–asistan 20 dk ön prova:** her videonun sahne akışı birlikte okunur; asistan demo sahnelerini bir kez sessiz oynatır, eğitmen hangi cümlede ekrana geçileceğini işaretler. Sonradan seslendirme yapılacaksa asistan her demo kaydına 3–4 satırlık "burada ne oluyor" notu ekler
@@ -251,7 +251,7 @@ Bu sorun CBS dünyası için yeni değil. Yıllardır kullandığımız WMS serv
 **Sahne 3 · [Eğitmen · Ekran: şema `paket-2-zxy-piramit`]**
 "Şemaya bakalım. En üstte, zoom 0'da, bütün dünya tek bir kare. Zoom 1'de bu kare dörde bölünüyor, zoom 2'de on altıya. Her zoom seviyesinde her kare tekrar dörde bölünür. Her kareyi üç sayıyla adlandırırız: z yakınlaştırma seviyesi, x soldan kaçıncı sütun, y yukarıdan kaçıncı satır. Pafta numarası gibi düşünün; harita için bir pafta indeksi.
 
-Şimdi ekran çerçevesine bakın. Harita bütün piramidi istemez; yalnızca şu an ekranı kaplayan birkaç kareyi ister. Kaydırdığınızda yeni kenardaki kareleri, yakınlaştırdığınızda bir alt seviyenin karelerini ister. Zoom 13'te Kadıköy'ün bir karesinin adı 13, 4756, 3072. Bu sayıları canlı derste test için kullanacağız; ezberlemenize gerek yok.
+Şimdi ekran çerçevesine bakın. Harita bütün piramidi istemez; yalnızca şu an ekranı kaplayan birkaç kareyi ister. Kaydırdığınızda yeni kenardaki kareleri, yakınlaştırdığınızda bir alt seviyenin karelerini ister. Zoom 13'te Kadıköy'ün bir karesinin adı 13, 4756, 3071. Bu sayıları canlı derste test için kullanacağız; ezberlemenize gerek yok.
 
 Sonuç: veri ne kadar büyürse büyüsün, ekrana sığan kare sayısı aşağı yukarı aynıdır. Harita bu yüzden hızlı kalır."
 
@@ -262,7 +262,7 @@ Karolar metin değil, sıkıştırılmış ikili veridir; uzantıları genelde `
 
 Bir de zoom sınırları var. Kaynağı tanımlarken 'bu veri hangi zoom seviyelerinde istenir' diye belirtiriz. Çok uzaktan bakarken Kadıköy'ün tek tek parklarını göstermenin anlamı yoktur; çok yakından bakarken ise harita, en son seviyedeki karoyu büyüterek kullanır ve yeni istek atmaz.
 
-Kendi verimiz için bu karoları kim üretecek? PostGIS. Veritabanına 'bana 13, 4756, 3072 karesini ver' diyen küçük bir fonksiyon yazdıracağız. Bu bir sonraki videonun konusu."
+Kendi verimiz için bu karoları kim üretecek? PostGIS. Veritabanına 'bana 13, 4756, 3071 karesini ver' diyen küçük bir fonksiyon yazdıracağız. Bu bir sonraki videonun konusu."
 
 **Sahne 5 · [Asistan ekranı: tarayıcı, Network sekmesi, filtre `pbf` · Eğitmen anlatır]**
 "Asistanın ekranında Ders 1'in sonundaki uygulama açık; yalnızca altlık harita var. Network sekmesinde tarayıcının yaptığı istekleri görüyoruz. Filtreye 'pbf' yazdık. Her satır bir karo. Adreslerin sonunda üç sayı var: z, x, y.
@@ -307,7 +307,7 @@ OpenFreeMap: https://openfreemap.org
 
 - [ ] Dallar: `lesson-2-step-3` (fonksiyon migration'ı) ve `lesson-2-step-4` (haritaya bağlı)
 - [ ] VS Code: `supabase/migrations/` içindeki `locations_mvt` dosyası; karşılaştırma için `sablonlar/sql/02_mvt_fonksiyonlari.sql` ve `sablonlar/frontend/supabaseMvt.ts`
-- [ ] Supabase SQL Editor: kayıtlı salt okunur sorgu `select length(public.locations_mvt(13, 4756, 3072));`
+- [ ] Supabase SQL Editor: kayıtlı salt okunur sorgu `select length(public.locations_mvt(13, 4756, 3071));`
 - [ ] Tarayıcı: uygulama (`lesson-2-step-4`), Network filtresi `locations_mvt`; istek başlıklarında `apikey` değeri bulanık
 - [ ] Şemalar: `paket-2-mvt-fonksiyonu`, `paket-2-invoker-definer`
 - [ ] Gösterilecek promptlar: Ders 2 · Ana prompt · Prompt 2 · MCP; Adım 4 · Haritaya bağla
@@ -332,7 +332,7 @@ OpenFreeMap: https://openfreemap.org
 **Sahne 2 · [Eğitmen · Ekran: Prompt 2 slaytı]**
 "Kullanıcı hikâyemizi hatırlayalım: noktalar veritabanından gelsin, haritada ayrı bir katman olarak görünsün. Bunun için iki kabul kriterimiz var. K4: MVT fonksiyonu çalışıyor, test karesi için sıfırdan büyük bir uzunluk dönüyor. K5: Kadıköy'de kategoriye göre renklendirilmiş noktalar görünüyor.
 
-Prompt 2'ye bakın. 'z, x, y integer, dönüş tipi bytea' satırı fonksiyonun girişini ve çıkışını tarif ediyor. 'SECURITY INVOKER ve STABLE' satırı güvenlik kriterine bağlı. 'Migration olarak hazırla, uygulamadan önce göster' satırı iz bırakma kuralımız. En sonda da test: 13, 4756, 3072. Her satırın bir gerekçesi var; bu bir şartname."
+Prompt 2'ye bakın. 'z, x, y integer, dönüş tipi bytea' satırı fonksiyonun girişini ve çıkışını tarif ediyor. 'SECURITY INVOKER ve STABLE' satırı güvenlik kriterine bağlı. 'Migration olarak hazırla, uygulamadan önce göster' satırı iz bırakma kuralımız. En sonda da test: 13, 4756, 3071. Her satırın bir gerekçesi var; bu bir şartname."
 
 **Sahne 3 · [Eğitmen · Ekran: şema `paket-2-mvt-fonksiyonu`]**
 "Fonksiyon üç adımda çalışır. Girişte üç tam sayı alır: z, x ve y.
@@ -357,18 +357,18 @@ Canlı derste AI'ın SQL'ini onaylamadan önce bu kelimeyi arayacaksınız. Kod 
 
 Bir ayrıntı: promptta 'feature id parametresini kullanma' yazıyor. Bizim kimliklerimiz uzun bir metin, yani uuid; karonun feature id alanı ise yalnızca tam sayı kabul eder. Çözümü harita tarafında, `promoteId` ile yapıyoruz. Etkileşim haftasında bunun önemini göreceğiz.
 
-**[Asistan ekranı: SQL Editor, `select length(public.locations_mvt(13, 4756, 3072));`]** Haritaya bağlamadan önce SQL'de test ediyoruz. Sonuç birkaç bin bayt; sıfırdan büyük. K4 tamam. Sıfır gelseydi ya o karede veri yok demektir ya da koordinatlar ters girilmiştir."
+**[Asistan ekranı: SQL Editor, `select length(public.locations_mvt(13, 4756, 3071));`]** Haritaya bağlamadan önce SQL'de test ediyoruz. Sonuç yaklaşık 1 KB; sıfırdan büyük. K4 tamam. Sıfır gelseydi ya o karede veri yok demektir ya da koordinatlar ters girilmiştir."
 
 **Sahne 6 · [Asistan ekranı: VS Code, `supabaseMvt.ts` → tarayıcı · Eğitmen anlatır]**
 "Şimdi harita tarafı. MapLibre'ye karoları nereden alacağını özel bir protokolle söylüyoruz: `supabase-mvt`. Harita bir kare istediğinde bu küçük kod parçası devreye giriyor ve Supabase'deki fonksiyonu z, x, y ile çağırıyor.
 
-**[Asistan ekranı: `apikey` ve `Accept: application/octet-stream` satırları]** İki satıra dikkat. Birincisi `apikey`: anon key, yani misafir kartı. Değeri koda yazılmamış, ortam değişkeninden okunuyor; service role key hiçbir yerde yok. İkincisi `Accept: application/octet-stream`: 'bana ikili veri gönder' demek. Bu satır eksikse karo metin olarak gelir, istekler başarılı görünür ama katman boş kalır. Canlı derste en sık göreceğimiz hata bu.
+**[Asistan ekranı: `apikey` ve `Accept: application/json` satırları]** İki satıra dikkat. Birincisi `apikey`: anon key, yani misafir kartı. Değeri koda yazılmamış, ortam değişkeninden okunuyor; service role key hiçbir yerde yok. İkincisi `Accept: application/json`: PostgREST, `bytea` sonucu JSON'da `\x1a2b...` gibi bir hex metni olarak döndürür; koddaki `hexToArrayBuffer` bunu ikili karoya çevirir. `application/octet-stream` istemek 406 (PGRST107) hatası verir; istek başarısız olur ve katman boş kalır. Canlı derste en sık göreceğimiz hata bu.
 
 **[Asistan ekranı: `'source-layer': 'locations'` satırı]** Burada da fonksiyondaki katman adı tekrar ediyor. İki ad farklıysa harita hata vermez, sadece hiçbir şey çizmez.
 
 **[Asistan ekranı: tarayıcı, Network'te `locations_mvt` istekleri 200, haritada renkli noktalar]** Network'te istekler başarılı, haritada Kadıköy'de kategoriye göre renkli noktalar. Bildiğimiz bir yere bakıyoruz: Moda'daki yeşil alan Moda'da. K5 tamam.
 
-Canlı derste işler her zaman bu kadar düzgün gitmeyebilir. Üç belirtiyi bilin. İstekler başarılı ama katman boşsa: büyük ihtimalle `Accept` başlığı ya da katman adı. İstekler 401 ya da 403 dönüyorsa: anahtar başlığı eksik. Noktalar Afrika açıklarındaysa: boylam ve enlem ters girilmiş. İlk ikisini asistan çözer; üçüncüsünü siz, kod okumadan, haritaya bakarak fark edersiniz."
+Canlı derste işler her zaman bu kadar düzgün gitmeyebilir. Dört belirtiyi bilin. İstekler 406 dönüyorsa: `Accept` başlığı yanlış. İstekler başarılı ama katman boşsa: büyük ihtimalle katman adı ya da hex çözümü eksik. İstekler 401 ya da 403 dönüyorsa: anahtar başlığı eksik. Noktalar Afrika açıklarındaysa: boylam ve enlem ters girilmiş. İlk üçünü asistan çözer; sonuncusunu siz, kod okumadan, haritaya bakarak fark edersiniz."
 
 **Sahne 7 · [Eğitmen]**
 "Özetle: veritabanı karoyu üretir, harita yalnızca ihtiyacı olanı ister, köprüde tablo kuralları geçerli kalır. Kontrol sorumuz: **Neden `SECURITY INVOKER`?** Perşembe günkü canlı derste bu fonksiyonu kendi projenizde AI'a yazdıracak, SQL'i onaylamadan önce bu soruyu sesli soracak ve noktaları katman panelinden açıp kapatacaksınız."

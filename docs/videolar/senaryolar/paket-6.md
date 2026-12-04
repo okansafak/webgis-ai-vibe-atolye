@@ -8,7 +8,7 @@
 
 - [ ] Kayıt ortamı: OBS 1920×1080 / 30 fps, MKV kayıt; VS Code yazı boyutu 18–20 pt; tarayıcı %125; işletim sistemi ve sohbet bildirimleri kapalı
 - [ ] Demo projesi: starter deposunun `lesson-6-step-1` (3D arazi), `lesson-6-step-2` (binalar), `lesson-6-step-3` (Story Map) ve `lesson-6-done` branch'leri yerelde hazır, `npm run dev` ile çalışıyor
-- [ ] `public/data/moda_buildings.geojson` ve `public/story.json` ([şablon](../../../sablonlar/proje/story.json)) depoda; story.json'daki üç bölüm (giris, depremler, moda) şablondakiyle aynı
+- [ ] `public/data/moda_buildings.geojson` ve `public/story.json` ([şablon](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/proje/story.json)) depoda; story.json'daki üç bölüm (giris, depremler, moda) şablondakiyle aynı
 - [ ] Supabase: atölyenin **geliştirme projesi**, `locations` ve `events` tabloları ve MVT fonksiyonları çalışıyor. `.env` dosyası ekranda açılmaz; anahtar görünürse kurguda bulanıklaştırılır ve anahtar yenilenir
 - [ ] AWS Terrain karolarının yüklendiği kayıt öncesi denendi (yavaşsa kayıttan önce bir kez Moda'yı gezip önbelleği ısıtın)
 - [ ] Excalidraw şemaları (yalnızca ad ve içerik; çizimi eğitmen ya da asistan hazırlar):

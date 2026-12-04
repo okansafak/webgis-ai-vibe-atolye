@@ -25,6 +25,7 @@ $$;
 -- MapLibre kaynağında promoteId: 'id' verilerek feature-state yine çalışır.
 
 -- Depremler (zaman alanı t = milisaniye)
+-- magnitude numeric MVT'de metin olarak kodlanır; stil sayı beklediği için float8'e çevrilir.
 create or replace function public.events_mvt(z integer, x integer, y integer)
 returns bytea
 language sql
@@ -36,7 +37,7 @@ as $$
     select ST_TileEnvelope(z, x, y) as geom
   ),
   mvtgeom as (
-    select e.id::text as id, e.magnitude,
+    select e.id::text as id, e.magnitude::float8 as magnitude,
            (extract(epoch from e.event_date) * 1000)::bigint as t,
            ST_AsMVTGeom(ST_Transform(e.geom, 3857), b.geom, 4096, 64, true) as geom
     from public.events e, bounds b
@@ -79,6 +80,6 @@ as $$
 $$;
 
 -- Testler
--- select length(public.locations_mvt(13, 4756, 3072));
+-- select length(public.locations_mvt(13, 4756, 3071));
 -- select * from public.event_stats(2.5);
 -- select public.events_within(29.03, 40.99, 5000);

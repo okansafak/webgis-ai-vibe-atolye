@@ -1,9 +1,28 @@
 // Ders 2 · Supabase MVT fonksiyonlarını MapLibre'ye bağlayan özel protokol (referans)
 // Kullanım: tiles: ['supabase-mvt://locations_mvt/{z}/{x}/{y}']
+// Not: PostgREST bytea'yı JSON'da hex metni olarak döndürür; Accept: application/json + hex çözümü kullanılır.
 import maplibregl from 'maplibre-gl';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+
+/**
+ * PostgREST'in bytea için döndürdüğü "\\x1a2b..." metnini ArrayBuffer'a çevirir.
+ * Veri olmayan karelerde yanıt boş ("\\x") ya da null olabilir: boş karo döner, hata değil.
+ */
+function hexToArrayBuffer(hex: string | null): ArrayBuffer {
+  if (!hex) return new ArrayBuffer(0);
+  const clean = hex.startsWith('\\x') ? hex.slice(2) : hex;
+  if (clean.length === 0) return new ArrayBuffer(0);
+  if (clean.length % 2 !== 0 || !/^[0-9a-f]+$/i.test(clean)) {
+    throw new Error('MVT yanıtı geçerli hex değil');
+  }
+  const bytes = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < bytes.length; i += 1) {
+    bytes[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return bytes.buffer;
+}
 
 /**
  * @param getAccessToken Giriş yapmış kullanıcının JWT'sini döndürür (Ders 7).
@@ -17,7 +36,9 @@ export function registerSupabaseMvt(getAccessToken?: () => string | undefined) {
 
     const headers: Record<string, string> = {
       apikey: ANON_KEY,
-      Accept: 'application/octet-stream', // ikili karo iste; yoksa metin (hex) gelir
+      // ÖNEMLİ: PostgREST, bytea döndüren RPC'de application/octet-stream istemez (406 / PGRST107).
+      // Varsayılan JSON yanıtı "\\x1a2b..." biçiminde hex metnidir; aşağıda ikiliye çeviriyoruz.
+      Accept: 'application/json',
     };
     const token = getAccessToken?.();
     if (token) headers.Authorization = `Bearer ${token}`;
@@ -27,7 +48,7 @@ export function registerSupabaseMvt(getAccessToken?: () => string | undefined) {
       signal: abortController.signal,
     });
     if (!res.ok) throw new Error(`MVT isteği başarısız: ${res.status}`);
-    return { data: await res.arrayBuffer() };
+    return { data: hexToArrayBuffer(await res.json()) };
   });
 }
 

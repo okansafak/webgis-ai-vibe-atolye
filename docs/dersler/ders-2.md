@@ -28,7 +28,7 @@ locations ve events tabloları dolu, MVT fonksiyonu test edildi, her şema deği
 | K1 | locations ve events tabloları oluşturuldu | Supabase panelinde Table Editor'da iki tablo görünüyor |
 | K2 | Tablolar dolu | AI'ın sayım cevabında kayıt sayıları sıfırdan büyük; Table Editor'da satırlar var |
 | K3 | Koordinat sistemi doğru: SRID 4326 | AI'ın kontrol cevabında SRID 4326 yazıyor; bildiğiniz bir yer haritada doğru konumda |
-| K4 | MVT fonksiyonu çalışıyor | Test karesi için AI'ın verdiği uzunluk sıfırdan büyük |
+| K4 | MVT fonksiyonu çalışıyor | z=13, x=4756, y=3071 testi sıfırdan büyük; haritada Kadıköy merkezi (Moda, Caferağa) noktaları görünüyor |
 | K5 | Katman haritada | Kadıköy'de kategoriye göre renklendirilmiş noktalar görünüyor |
 | K6 | Katman panelden yönetiliyor | Kutucukla açılıp kapanıyor, kaydırıcıyla saydamlaşıyor |
 | K7 | Her şema değişikliği depoda | GitHub'da `supabase/migrations` klasöründe dosyalar var |
@@ -74,8 +74,8 @@ Kurulum gününde herkesin Supabase geliştirme projesi açılmış ve MCP bağl
 |---|---|---|---|
 | 1 | MCP ile tablolar | PostGIS + iki tablo + GIST indeksi; SQL'i oku, onay sorularıyla denetle, onayla | 15–25 dk |
 | 2 | Veri | seed.sql'i çalıştır, kayıtları say | 25–35 dk |
-| 3 | MVT fonksiyonu | Migration + z=13, x=4756, y=3072 testi | 35–45 dk |
-| 4 | Haritaya bağla | addProtocol + Accept: application/octet-stream | 45–60 dk |
+| 3 | MVT fonksiyonu | Migration + z=13, x=4756, y=3071 testi (Kadıköy merkezi) | 35–45 dk |
+| 4 | Haritaya bağla | addProtocol + Accept: application/json; hex yanıtı ArrayBuffer'a çevir | 45–60 dk |
 | 5 | Katman paneli | Görünürlük ve opaklık | 60–75 dk |
 
 ## 🧾 Ana prompt · Prompt 2 · MCP
@@ -95,7 +95,7 @@ locations için MVT üreten bir fonksiyon yaz:                                  
 - SECURITY INVOKER ve STABLE                                                  ← K8
 SIRA:
 Migration olarak hazırla, UYGULAMADAN ÖNCE GÖSTER.                            ← K7
-Sonra z=13, x=4756, y=3072 için tile uzunluğunu test et.                      ← K4
+Sonra z=13, x=4756, y=3071 için tile uzunluğunu test et.                      ← K4
 ```
 
 > `←` ile başlayan açıklamaları promptu yapıştırırken silebilirsiniz; AI için zararsızdır.
@@ -143,11 +143,15 @@ Sonra iki tablodaki kayıt sayısını ve geometri SRID'ini salt okunur bir sorg
 React + MapLibre uygulamamda Supabase'deki locations_mvt fonksiyonunu vektör katmanı olarak göster.
 - maplibregl.addProtocol ile 'supabase-mvt://{z}/{x}/{y}' biçiminde özel bir protokol tanımla.
 - Tile'ı fetch ile /rest/v1/rpc/locations_mvt adresinden al; apikey ve Authorization başlıklarını ekle,
-  'Accept: application/octet-stream' iste ve ArrayBuffer döndür.
+  'Accept: application/json' iste; dönen hex metnini (\x1a...) ArrayBuffer'a çevir; boş yanıtta boş karo döndür.
 - URL ve anon key'i import.meta.env.VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY'den oku.
 - Katmanı kategoriye göre renklendirilmiş circle katmanı olarak ekle.                               ← K5
 Service role key KULLANMA.                                                                           ← K8
 ```
+
+> **Neden `application/octet-stream` değil?** Supabase'in kullandığı PostgREST, `bytea` döndüren RPC'lerde `Accept: application/octet-stream` isteğini **406 / PGRST107** ile reddeder. Varsayılan JSON yanıtı `"\x1a2b..."` biçiminde bir hex metnidir. `Accept: application/json` isteyip bu metni ikiliye çevirmek en taşınabilir çözümdür. Sunucu tarafında `create domain "application/vnd.mapbox-vector-tile" as bytea` ile gerçek ikili yanıt da verilebilir. Hazır kod: `sablonlar/frontend/supabaseMvt.ts`.
+
+> **Test karesi:** `z=13, x=4756, y=3071` Kadıköy merkezini kapsar. `y=3072` yalnızca güney sahilini (Fenerbahçe, Kalamış, Moda Sahili) döndürür; K4 yalnızca "sıfırdan büyük" olsaydı bu hata sessiz kalırdı.
 
 ### Adım 5 · Katman paneli (Prompt 3)
 
@@ -171,7 +175,7 @@ Kod okumadan, ekrana ve Supabase paneline bakarak:
 - [ ] **K1** Table Editor'da locations ve events tabloları var
 - [ ] **K2** Tablolarda kayıt var, sayılar mantıklı
 - [ ] **K3** SRID 4326; bildiğiniz bir yer (ör. Moda, Kadıköy iskelesi çevresi) doğru konumda
-- [ ] **K4** MVT testi sıfırdan büyük bir uzunluk döndürdü
+- [ ] **K4** z=13, x=4756, y=3071 testi geçti; Kadıköy merkezi noktaları haritada
 - [ ] **K5** Noktalar Kadıköy'de, kategoriye göre renkli
 - [ ] **K6** Katman panelden açılıp kapanıyor, saydamlığı değişiyor
 - [ ] **K7** GitHub'da `supabase/migrations` klasöründe dosyalar var
@@ -197,7 +201,8 @@ Kod okumadan, ekrana ve Supabase paneline bakarak:
 
 | Belirti | Neden | Çözüm | Kim |
 |---|---|---|---|
-| Katman boş, istekler 200 | Tile metin (hex) olarak geliyor | Accept: application/octet-stream; rpc yerine fetch | Asistan |
+| Katman boş, istek 406 (PGRST107) | PostgREST bytea RPC'de `application/octet-stream` kabul etmiyor | `Accept: application/json`; hex yanıtı ArrayBuffer'a çevir | Asistan |
+| Katman boş, istekler 200 | Hex yanıt çözülmeden MapLibre'ye verilmiş | `\x` önekini atıp hex'i ArrayBuffer'a çevir (`supabaseMvt.ts`) | Asistan |
 | 401 / 403 | apikey başlığı eksik | Başlıkları kontrol et | Asistan |
 | Noktalar Afrika açıklarında | Enlem/boylam ters | Seed'de boylam, enlem sırası | Eğitmen fark eder / asistan düzeltir |
 | MCP araçları görünmüyor | Bağlantı onaylanmamış | MCP'yi yeniden yetkilendir | Asistan / mentör |

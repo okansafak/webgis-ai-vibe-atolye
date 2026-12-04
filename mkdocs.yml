@@ -1,12 +1,13 @@
 site_name: OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
 site_description: Katılımcılar, mentörler ve eğitmenler için atölye el kitabı
-repo_url: https://github.com/opengisturkiye/opengis-webgis-atolye
+repo_url: https://github.com/okansafak/webgis-ai-vibe-atolye
 docs_dir: docs
+strict: true
 theme:
   name: material
   language: tr
-  logo: assets/logo.png
-  favicon: assets/logo.png
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   palette:
     primary: orange
     accent: green
