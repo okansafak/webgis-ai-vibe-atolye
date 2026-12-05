@@ -32,7 +32,7 @@ Haftalık takım çalışması (2–3 saat) ve final akşamları bu toplamın d�
 
 | Gün | Saat | Ne olur |
 |---|---|---|
-| Pazartesi | — | Haftanın 2 video paketi ve ödevi yayınlanır |
+| Pazartesi | — | Haftanın 2 video paketi ve ödevi yayınlanır (Hafta 1'in paketleri kayıtla birlikte açılmıştır) |
 | Salı | 20:30–22:00 | Canlı ders 1 |
 | Perşembe | 20:30–22:00 | Canlı ders 2 |
 | Cuma–Cumartesi | Takım belirler | Ödev, Cumartesi 24:00'e kadar PR |
@@ -42,7 +42,7 @@ Haftalık takım çalışması (2–3 saat) ve final akşamları bu toplamın d�
 
 | Hafta | Sprint | Videolar | Salı | Perşembe | Pazar (demo ve kabul) |
 |---|---|---|---|---|---|
-| 0 | Sprint 0 · proje ortamı | Paket 0–2 | — | — | [Kurulum günü](../dersler/ders-0-kurulum-gunu.md) |
+| 0 | Sprint 0 · proje ortamı | Paket 0 (Paket 1–2 de kayıtla birlikte açılır) | — | — | [Kurulum günü](../dersler/ders-0-kurulum-gunu.md) |
 | 1 | Sprint 1 · iskelet ve veri | Paket 1–2 | [Ders 1](../dersler/ders-1.md) | [Ders 2](../dersler/ders-2.md) | Veri ve katmanlar |
 | 2 | Sprint 2 · etkileşim ve analiz | Paket 3–4 | [Ders 3](../dersler/ders-3.md) | [Ders 4](../dersler/ders-4.md) | Analiz ve dashboard |
 | 3 | Sprint 3 · zaman ve hikâye | Paket 5–6 | [Ders 5](../dersler/ders-5.md) | [Ders 6](../dersler/ders-6.md) | Hikâye |

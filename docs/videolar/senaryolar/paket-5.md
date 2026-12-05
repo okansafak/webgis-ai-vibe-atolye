@@ -77,7 +77,7 @@ Veritabanında tarih sütunumuzun adı `event_date`, tipi `timestamptz`. Sonunda
 
 **[Eğitmen · Ekran: Adım 1 promptu]** Peki haritaya nasıl gidiyor? Haritadaki depremler vektör karolarla geliyor. Adım 1 promptu, Paket 2'deki yeşil alan fonksiyonuna benzer bir `events_mvt` fonksiyonu istiyor. Birinci satır: id, büyüklük ve tarihi taşı — K1 ve K6. İkinci satır biraz teknik: tarihi milisaniye cinsinden `t` adlı bir sayı olarak ekle — K1 ve K7. Neden sayı? Bunu bir sonraki videoda ayrıntılı konuşacağız; şimdilik şunu bilin: bu sayı da UTC'dir. 1970'ten bu yana geçen milisaniye. Dünyanın her yerinde aynı an için aynı sayı.
 
-Üçüncü satır: 'Migration olarak önce göster, sonra test et.' Bu, projedeki onay adımımız. AI veritabanını değiştirmeden önce ne yapacağını gösterir. Biz de Paket 4'teki dört soruyu sorarız: `DROP` ya da `DELETE` var mı? `SECURITY DEFINER` var mı? Hangi tabloya dokunuyor? Migration klasörüne kaydediliyor mu? Bu fonksiyon da sadece okur; `SECURITY INVOKER` ve `STABLE` olmalı. Bir de bu derse özel soru: tarih alanı UTC olarak mı kalıyor? AI 'kolaylık olsun diye sütunu yerel saate çevireyim' derse durduruyoruz. Dönüşüm sadece ekranda yapılır."
+Üçüncü satırın sonu: 'Migration olarak önce göster, sonra test et.' Bu, projedeki onay adımımız. AI veritabanını değiştirmeden önce ne yapacağını gösterir. Biz de Paket 4'teki dört soruyu sorarız: `DROP` ya da `DELETE` var mı? `SECURITY DEFINER` var mı? Hangi tabloya dokunuyor? Migration klasörüne kaydediliyor mu? Bu fonksiyon da sadece okur; `SECURITY INVOKER` ve `STABLE` olmalı. Bir de bu derse özel soru: tarih alanı UTC olarak mı kalıyor? AI 'kolaylık olsun diye sütunu yerel saate çevireyim' derse durduruyoruz. Dönüşüm sadece ekranda yapılır."
 
 **Sahne 5 · [Asistan ekranı: Supabase Table Editor, `events` tablosu · Eğitmen anlatır]**
 
@@ -162,9 +162,9 @@ Bir dakika, Paket 4'te 'saymayı veritabanına yaptır' dememiş miydik? Evet, v
 
 **[Eğitmen · Ekran: `paket-5-tarih-sayi` şeması]** Şimdi ikinci kavram: tarih neden sayı? Şemanın solunda bir tarih metni var: yıl, ay, gün, saat, harfler ve iki nokta. İnsan için okunaklı. Ama haritanın filtre dili metinlerle 'büyük mü, küçük mü' karşılaştırmasını tarihe göre güvenilir yapamaz. Metin harf harf karşılaştırılır; biçim biraz farklıysa, saat dilimi eki varsa ya da yoksa, sonuç yanlış olur. Ders sayfasındaki ilk sık hata tam bu: 'Filtre hiçbir şey göstermiyor; neden: tarih MVT'de metin.'
 
-Sağda aynı an bir sayı olarak duruyor: 1970'ten bu yana geçen milisaniye, `t` alanı. Sayılarla 'başlangıçtan büyük ya da eşit, bitişten küçük' sorusu tertemiz sorulur. Sayı doğrusunu düşünün: başlangıç ve bitiş iki işaret, aradaki her şey görünür. Ayrıca tarayıcının saat sistemi de zaten milisaniyeyle çalışır, yani kullanıcının seçtiği tarih de aynı dile kolayca çevrilir. Ders sayfasında bunu 'MVT'de tarih = sayı' diye özetledik.
+Sağda aynı an bir sayı olarak duruyor: 1970'ten bu yana geçen milisaniye, `t` alanı. Sayılarla 'başlangıçtan büyük ya da eşit, bitişten küçük ya da eşit' sorusu tertemiz sorulur. Sayı doğrusunu düşünün: başlangıç ve bitiş iki işaret, aradaki her şey görünür. Ayrıca tarayıcının saat sistemi de zaten milisaniyeyle çalışır, yani kullanıcının seçtiği tarih de aynı dile kolayca çevrilir. Ders sayfasında bunu 'MVT'de tarih = sayı' diye özetledik.
 
-Son bir ayrıntı, proje yöneticisinin yakalayacağı türden: **bitiş günü dahil mi?** Kullanıcı '1 Mart – 31 Mart' seçtiğinde 31 Mart akşamı olan depremi görmek ister. Bitişi '31 Mart saat 00:00' olarak alırsak o gün dışarıda kalır. Doğrusu bitişi bir sonraki günün başı olarak almak. Bir de hangi günün başı? Türkiye saatiyle mi, UTC ile mi? Kullanıcı Türkiye'de, takvimini Türkiye saatiyle okuyor. Bu tür bir ayrıntı promptta yoksa planı okurken AI'a soruyoruz: 'Bitiş günü dahil mi, gün sınırını hangi saate göre alıyorsun?'"
+Son bir ayrıntı, proje yöneticisinin yakalayacağı türden: **bitiş günü dahil mi?** Kullanıcı '1 Mart – 31 Mart' seçtiğinde 31 Mart akşamı olan depremi görmek ister. Bitişi '31 Mart saat 00:00' olarak alırsak o gün dışarıda kalır. Doğrusu bitişi o günün sonu, yani 23:59:59,999 olarak almak. Bir de hangi günün başı? Türkiye saatiyle mi, UTC ile mi? Kullanıcı Türkiye'de, takvimini Türkiye saatiyle okuyor. Bu tür bir ayrıntı promptta yoksa planı okurken AI'a soruyoruz: 'Bitiş günü dahil mi, gün sınırını hangi saate göre alıyorsun?'"
 
 **Sahne 5 · [Asistan ekranı: tarayıcı, Network sekmesi açık, liste temiz · Eğitmen anlatır]**
 
@@ -174,9 +174,9 @@ Son bir ayrıntı, proje yöneticisinin yakalayacağı türden: **bitiş günü 
 
 **[Asistan ekranı: aralığı geri genişlet]** Şimdi geri genişletiyoruz: noktalar geri geldi, yine yeni istek yok. K1'in ikinci yarısı tamam. Not: haritayı kaydırırsanız yeni bölgenin karoları elbette indirilir; o normal. Bizim kriterimiz 'filtre değişince'.
 
-**[Asistan ekranı: VS Code, filtreyi kuran satır]** Kodda tek bir yere bakıyoruz: haritaya verilen filtre. Asistan okuyor: 'hepsi doğru olsun: `t` başlangıçtan büyük ya da eşit, `t` bitişten küçük.' Burada tarih değil, `t` sayısı karşılaştırılıyor. Teknik kontrol listesindeki 'tarih filtresi yeni ağ isteği oluşturuyor mu?' maddesine de az önce ekranda 'hayır' cevabını verdik.
+**[Asistan ekranı: VS Code, filtreyi kuran satır]** Kodda tek bir yere bakıyoruz: haritaya verilen filtre. Asistan okuyor: 'hepsi doğru olsun: `t` başlangıçtan büyük ya da eşit, `t` bitişten küçük ya da eşit.' Bitiş, seçilen son Türkiye gününün sonu. Burada tarih değil, `t` sayısı karşılaştırılıyor. Teknik kontrol listesindeki 'tarih filtresi yeni ağ isteği oluşturuyor mu?' maddesine de az önce ekranda 'hayır' cevabını verdik.
 
-**[Asistan ekranı: tarayıcı, bilinen depremin gününe daraltılmış aralık, depreme tıklama]** Son olarak K7: aralığı bilinen depremimizin olduğu güne daraltıyoruz. Deprem orada, doğru yerde. Tıklıyoruz, panelde tarih ve saat AFAD'daki değerle aynı. Bir gün kayma olsaydı, deprem bu aralıkta hiç görünmezdi. Bu yüzden 'bilinen bir olay' testi bu kadar güçlü."
+**[Asistan ekranı: tarayıcı, bilinen depremin gününe daraltılmış aralık, depreme tıklama]** Son olarak K7: aralığı bilinen depremimizin olduğu güne daraltıyoruz. Deprem orada, doğru yerde: gün AFAD'daki günle aynı. Uygulamada depreme tıklayınca açılan bir panel yok; saati SQL Editor'daki TSİ sütunundan karşılaştırıyoruz. Bir gün kayma olsaydı, deprem bu aralıkta hiç görünmezdi. Bu yüzden 'bilinen bir olay' testi bu kadar güçlü."
 
 **Sahne 6 · [Eğitmen]**
 
@@ -186,7 +186,7 @@ Son bir ayrıntı, proje yöneticisinin yakalayacağı türden: **bitiş günü 
 
 **Tarih MVT'ye neden sayı olarak konur?**
 
-**Beklenen cevap:** Haritanın filtre ifadeleri "büyük/küçük" karşılaştırmasını sayılarla güvenilir biçimde yapar; metin tarih harf harf karşılaştırılır ve biçim farkı yüzünden filtre boş kalabilir. Milisaniye cinsinden `t` alanıyla "başlangıç ≤ t < bitiş" doğrudan sorulur, veri yeniden indirilmeden `setFilter` ile süzülür (K1, K2).
+**Beklenen cevap:** Haritanın filtre ifadeleri "büyük/küçük" karşılaştırmasını sayılarla güvenilir biçimde yapar; metin tarih harf harf karşılaştırılır ve biçim farkı yüzünden filtre boş kalabilir. Milisaniye cinsinden `t` alanıyla "başlangıç ≤ t ≤ bitiş (gün sonu)" doğrudan sorulur, veri yeniden indirilmeden `setFilter` ile süzülür (K1, K2).
 
 ### 📝 Video açıklaması (YouTube)
 
@@ -210,7 +210,7 @@ MapLibre GL JS: https://maplibre.org/maplibre-gl-js/docs/
 
 - [ ] Dal: `lesson-5-step-3` (kaydırıcı, Play/Pause, hız seçimi, 7 günlük pencere)
 - [ ] Ekranda açık: tarayıcıda uygulama, React DevTools'ta "Highlight updates when components render" açık, VS Code'da animasyon bileşeni
-- [ ] Uygulamada başka bir sayfaya ya da panele geçiş yolu (bileşenin kapanmasını göstermek için) provada belirlenmiş
+- [ ] VS Code'da animasyon bileşeninin temizlik bölümü (`useEffect` dönüşündeki `cancelAnimationFrame`) işaretli; `lesson-5-done`'da zaman paneli hep ekranda olduğu için kapanma kodda gösterilir
 - [ ] Şemalar: `paket-5-film-seridi`
 - [ ] Gösterilecek prompt: Prompt 6, satır sonlarındaki K3, K4, K5 işaretleriyle
 
@@ -261,7 +261,7 @@ Ve şemanın en sonundaki kare: **Pause.** Her kare bir sonraki randevuyu aldı�
 
 "Asistanın ekranında `lesson-5-step-3` dalı. React DevTools'ta 'yeniden çizilen bileşeni vurgula' ayarı açık. Yani ekranda bir bileşen yeniden çizilirse etrafında renkli bir çerçeve yanıp sönecek.
 
-**[Asistan ekranı: Play, hız 1 hafta]** Play'e basıyoruz, hız bir hafta. Noktalar akıyor: eski depremler kayboluyor, yenileri beliriyor. K5 tamam. Şimdi vurgulara bakın: çerçeve sadece kaydırıcının etrafında yanıp sönüyor, saniyede birkaç kez. Haritanın, panellerin, dashboard'un etrafında çerçeve yok. Doğru kodun görüntüsü bu. Yanlış kodda bütün ekran sürekli yanıp sönerdi.
+**[Asistan ekranı: Play, hız 1 hafta]** Play'e basıyoruz, hız bir hafta. Noktalar akıyor: eski depremler kayboluyor, yenileri beliriyor. K5 tamam. Şimdi vurgulara bakın: çerçeve sadece kaydırıcının bulunduğu zaman panelinin etrafında yanıp sönüyor, saniyede birkaç kez. Haritanın, diğer panellerin, dashboard'un etrafında çerçeve yok. Doğru kodun görüntüsü bu. Yanlış kodda bütün ekran sürekli yanıp sönerdi.
 
 **[Asistan ekranı: hız 1 gün → 1 ay]** Hızı bir güne düşürüyoruz: yavaş ve ayrıntılı. Bir aya çıkarıyoruz: yıllar hızla akıyor. Üç hız da çalışıyor; K3 tamam.
 
@@ -269,7 +269,7 @@ Ve şemanın en sonundaki kare: **Pause.** Her kare bir sonraki randevuyu aldı�
 
 **[Asistan ekranı: tarayıcı, Pause, 5 saniye bekleme]** Şimdi kontrol noktası: Pause. Basıyoruz ve bekliyoruz. Bir, iki, üç, dört, beş. Hiçbir şey kıpırdamıyor, vurgu çerçeveleri de durdu. K4 tamam.
 
-**[Asistan ekranı: Play, ardından başka panele geçiş]** Son test: oynarken başka bir ekrana geçiyoruz. Geri döndüğümüzde animasyon arka planda ilerlememiş, konsolda hata yok. Bileşen kapanırken de temizlik yapılmış."
+**[Asistan ekranı: VS Code, temizlik bölümü]** Son kontrol: bileşen bir gün ekrandan kalkarsa ne olur? Bizim uygulamada zaman paneli hep açık, o yüzden bunu kodda gösteriyoruz: temizlik bölümündeki `cancelAnimationFrame`, bileşen kapanırken animasyonu da durdurur. Bu satır olmasaydı animasyon arka planda çalışmaya devam ederdi."
 
 **Sahne 6 · [Eğitmen]**
 

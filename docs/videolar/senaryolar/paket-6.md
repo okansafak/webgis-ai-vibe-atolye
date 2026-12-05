@@ -63,7 +63,7 @@ Sahadan bir örnek vereyim. Sunum hazırladığımız projelerde sık yaşadığ
 **Sahne 4 · [Eğitmen · Ekran: `paket-6-kamera` şeması]**
 "Şemaya bakalım. Haritanın üstünde bir kamera düşünün, bir drone gibi.
 
-Birinci değer **merkez**, yani kameranın tam altındaki nokta. Burada GIS'çilerin en çok dikkat etmesi gereken bir ayrıntı var: web haritalarında merkez önce boylam, sonra enlem yazılır. Kadıköy için 29,03 ve 40,99. Biz alışkanlıkla 'enlem, boylam' deriz; AI da bazen karıştırır. Sırayı ters yazarsanız harita sizi Kadıköy yerine Somali açıklarına götürür. Hikâyede 'Moda' diyen bölüm Moda'yı göstermiyorsa ilk bakacağınız yer burası.
+Birinci değer **merkez**, yani kameranın tam altındaki nokta. Burada GIS'çilerin en çok dikkat etmesi gereken bir ayrıntı var: web haritalarında merkez önce boylam, sonra enlem yazılır. Kadıköy için 29,03 ve 40,99. Biz alışkanlıkla 'enlem, boylam' deriz; AI da bazen karıştırır. Sırayı ters yazarsanız harita sizi Kadıköy yerine Suudi Arabistan çöllerine götürür. Hikâyede 'Moda' diyen bölüm Moda'yı göstermiyorsa ilk bakacağınız yer burası.
 
 İkinci değer **zoom**, yani kameranın yüksekliği. Küçük sayı uzaktan, büyük sayı yakından bakar. 8 civarı bütün Marmara'yı, 13 Kadıköy'ü, 16 Moda'nın sokaklarını gösterir.
 
@@ -184,7 +184,7 @@ Satırın ne işe yaradığını AI'a da soruyoruz: 'encoding satırı ne işe y
 **[Asistan ekranı: tarayıcı, harita eğik, Çamlıca yönü]**
 Şimdi haritayı eğiyoruz. Tepeler kabarık, yamaçlar gölgeli; diken yok, çukur yok. K1'in ilk yarısı tamam. Asistan düğmeye basıyor: harita düzleşiyor. Tekrar basıyor: arazi geri geliyor. K1 tamam. **[Asistan ekranı: atıf alanı yakın plan]** Sağ alttaki atıf alanında yükselti kaynağı yazıyor. K2 tamam.
 
-Bir not: AWS karoları bazen yavaş gelir. Ekranınızda arazi geç beliriyorsa bu bir hata değil; ders sayfasındaki sık hatalar tablosunda çözümü var: abartmayı ve maxzoom'u düşürmek."
+Bir not: AWS karoları bazen yavaş gelir. Ekranınızda arazi geç beliriyorsa bu bir hata değil; ders sayfasındaki sık hatalar tablosunda çözümü var: maxzoom'u düşürmek, gerekirse gölgelendirmeyi kapatmak."
 
 **Sahne 6 · [Eğitmen]**
 "Özetle: yükseklik web'e renkli resimler olarak gelir; haritaya bu renkleri hangi kuralla okuyacağını söylemezsek arazi bozulur. Abartma ve gölgelendirme okunurluk içindir ve abartmayı belirtmek dürüstlüktür. Atıf her zaman görünür. Kontrol sorumuz: **encoding unutulursa ne olur?** Derste ilk adımımız tam olarak bu araziyi kurmak olacak. Bir sonraki videoda bu zeminin üstüne binaları dikiyoruz."
@@ -215,10 +215,10 @@ Kaynaklar: AWS Terrain Tiles https://registry.opendata.aws/terrain-tiles/ · Map
 ### 🎬 Hazırlık
 
 - [ ] Branch: `lesson-6-step-2`, tarayıcıda Moda zoom 16 civarı, eğik görünüm
-- [ ] VS Code'da `public/data/moda_buildings.geojson` (bir bina kaydının `height` ve `num_floors` alanları görünür) ve fill-extrusion katmanının tanımlandığı dosya açık
+- [ ] VS Code'da `public/data/moda_buildings.geojson` (bir bina kaydının `height` ve `height_source` alanları görünür) ve fill-extrusion katmanının tanımlandığı dosya açık
 - [ ] Şema: `paket-6-extrusion.excalidraw`
 - [ ] Gösterilecek prompt: Ders 6 · Adım 2 promptu
-- [ ] AI sohbetinde hazır soru: *"moda_buildings.geojson'da kaç binanın height alanı boş, kaçında num_floors var? Kod yazma, sadece sayıları ve nasıl saydığını söyle."* (asistan cevabı provada bir kez doğrular)
+- [ ] AI sohbetinde hazır soru: *"moda_buildings.geojson'da height_source alanına göre kaç binanın yüksekliği ölçüm, kaçı kat × 3 m, kaçı tahmin? Kod yazma, sadece sayıları ve nasıl saydığını söyle."* (asistan cevabı provada bir kez doğrular)
 
 ### 🗺️ Sahne akışı
 
@@ -247,7 +247,7 @@ Varsayım yapmak suç değil; her projede yaparız. Suç olan, varsayımı sakla
 **Sahne 4 · [Eğitmen · Ekran: `paket-6-extrusion` şeması]**
 "Şemanın sol tarafı: elimizde binaların taban poligonları var, CBS'te her gün gördüğünüz düz çokgenler. **Extrusion**, Türkçesiyle 'yukarı çekme', bu tabanı belirli bir yüksekliğe kadar dikey olarak uzatıp bir kutuya dönüştürmektir. MapLibre'de bunun için özel bir katman tipi var: fill-extrusion. Her binanın ne kadar yükseleceğini bir öznitelikten okur.
 
-Verimiz Overture Maps'ten geliyor; Moda çevresinde küçük bir kutu. Overture'da iki ilgili alan var: `height`, yani ölçülmüş yükseklik, ve `num_floors`, kat sayısı. Sorun şu: bu alanlar birçok binada boş.
+Verimiz Overture Maps'ten geliyor; Moda çevresinde küçük bir kutu. Overture'da iki ilgili alan var: `height`, yani ölçülmüş yükseklik, ve `num_floors`, kat sayısı. Sorun şu: bu alanlar birçok binada boş. Starter dosyasında bu boşluklar veri hazırlanırken dolduruldu ve her binaya, yüksekliğin nereden geldiğini söyleyen bir `height_source` alanı eklendi.
 
 Şemanın sağındaki merdivene bakalım. Bir binanın yüksekliğini bulmak için üç basamak var:
 Birinci basamak: ölçülmüş yükseklik varsa onu kullan.
@@ -261,10 +261,10 @@ Eksik yükseklik için bu merdiveni koymazsak ne olur? Yüksekliği boş binalar
 Üç küçük ayrıntı daha. **Renk**: binalar yükseldikçe koyulaşıyor; bu sayede yüksek yapılar eğik bakmadan da fark ediliyor. **Zoom sınırı**: binalar sadece zoom 15 ve üzerinde görünüyor. Bütün İstanbul ölçeğinde binlerce kutu çizmek hem okunmaz hem tarayıcıyı yorar; mahalle ölçeğine gelince binalar beliriyor. **Atıf**: binaların kaynağı Overture; atıf zorunlu ve haritada görünmeli."
 
 **Sahne 5 · [Asistan ekranı: VS Code, `moda_buildings.geojson` içinde bir bina kaydı]**
-"Asistanımız veri dosyasından bir binayı açtı. Bu binanın `height` alanı boş, `num_floors` alanında 5 yazıyor. Merdivene göre bu bina kaç metre olur? Beş çarpı üç, 15 metre.
+"Asistanımız veri dosyasından bir binayı açtı. `height` alanında 15, `height_source` alanında 'kat × 3 m' yazıyor: Overture'da ölçüm yoktu, kat sayısı 5'ti; beş çarpı üç, 15 metre. Ne ölçümü ne kat sayısı olan binalara dosyada 12 m tahmin yazıldı; bu yüzden prompttaki 6 m bu dosyada devreye girmez, kendi verinizde girer.
 
 **[Asistan ekranı: AI sohbeti, hazır soru]**
-Kaç binada yükseklik eksik, bunu da AI'a soruyoruz. AI dosyadaki binaların ne kadarında height olmadığını ve kaçında kat bilgisi bulunduğunu sayıp söylüyor. Bu sayıyı neden istiyoruz? Çünkü README'ye yazacağımız cümle şu olacak: 'Binaların şu kadarında yükseklik kat sayısından tahmin edilmiştir, şu kadarında varsayılan 6 metre kullanılmıştır.' Sahadaki vakada eksik olan cümle tam olarak bu.
+Kaç binada yükseklik eksik, bunu da AI'a soruyoruz. AI `height_source` alanını sayıyor: 6 bina ölçüm, 468 bina kat × 3 m, 2.634 bina 12 m tahmin. Bu sayıyı neden istiyoruz? Çünkü README'ye yazacağımız cümle şu olacak: 'Binaların şu kadarında yükseklik kat sayısından tahmin edilmiştir, şu kadarında varsayılan bir yükseklik kullanılmıştır.' Sahadaki vakada eksik olan cümle tam olarak bu.
 
 **[Asistan ekranı: Ders 6 · Adım 2 promptu]**
 Prompta bakalım: fill-extrusion katmanı ← K3; coalesce ifadesi ← K4; renk ve zoom 15 ← K3. Altındaki not da önemli: 'Sondaki 6, hiç bilgi olmayan binalar için varsayılan 6 metredir; bu varsayım README'ye yazılmalıdır.'
@@ -361,7 +361,7 @@ Planı onaylarken soracağımız diğer sorular da ders sayfasında yazıyor: Hi
 Bitmiş kodu satır satır okumak yerine AI'a iki denetim sorusu soruyoruz: Story Map yeni bir harita mı oluşturuyor, mevcut bileşeni mi kullanıyor? Bölümden çıkınca animasyon duruyor mu? AI mevcut harita bileşeninin kullanıldığını ve bölüm değişince animasyonun durdurulduğunu söylüyor. Teknik asistan bunu kodda doğruluyor; AI'ın sözüne değil, doğrulamaya güveniyoruz.
 
 **[Asistan ekranı: bölünmüş ekran, solda story.json, sağda `/story`]**
-Şimdi K6'nın canlı gösterimi. Asistan story.json'da Moda bölümünün zoom değerini 16'dan 14'e indiriyor ve dosyayı kaydediyor. Koda dokunmadı. Sayfayı yeniliyor, Moda bölümüne kaydırıyor: harita artık daha uzaktan bakıyor. Kod değişmedi, hikâye değişti. İletişim ekibinin yapacağı iş tam olarak bu.
+Şimdi K6'nın canlı gösterimi. Asistan story.json'da Moda bölümünün zoom değerini 16'dan 15'e indiriyor (binalar zoom 15'in altında kaybolur, daha aşağı inmeyin) ve dosyayı kaydediyor. Koda dokunmadı. Sayfayı yeniliyor, Moda bölümüne kaydırıyor: harita artık daha uzaktan bakıyor. Kod değişmedi, hikâye değişti. İletişim ekibinin yapacağı iş tam olarak bu.
 
 **[Asistan ekranı: tarayıcı, depremler bölümü]**
 İkinci bölüme geliyoruz: zaman aralığı olan bölüm. Depremler zaman içinde beliriyor; K8. Bir sonraki bölüme geçince animasyon duruyor.

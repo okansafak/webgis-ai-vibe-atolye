@@ -16,7 +16,7 @@ MCP (Model Context Protocol), AI asistanının Supabase ve Cloudflare'de araç �
 | RLS ve güvenlik denetimi | Politikalar migration olarak; ardından Supabase güvenlik uyarıları | Supabase | 7 |
 | Veritabanı ve API hataları | Son hatalı isteklerin logları | Supabase | 8 |
 | Build durumu | Son build başarılı mı, hata nerede? | Cloudflare Builds | 8 |
-| Canlı uygulamadaki hatalar | Logları ve istatistikleri getir | Cloudflare Observability | 8 |
+| Canlı uygulamadaki istekler | Worker logları ve istatistikleri (yalnızca statik dosya sunan Worker'da çoğunlukla boştur; tarayıcıdaki hatalar konsolda görülür) | Cloudflare Observability | 8 |
 
 **Elle kalacak işler:** hesap açmak, MCP bağlantısını ilk kez onaylamak, Google Cloud Console'da OAuth istemcisi oluşturmak, anahtarları `.env` dosyasına koymak.
 
@@ -43,6 +43,7 @@ MCP (Model Context Protocol), AI asistanının Supabase ve Cloudflare'de araç �
 
 - `project_ref` parametresi MCP'yi **tek bir projeye** kısıtlar. Bu parametre olmadan MCP hesaptaki bütün projelere erişir.
 - Uzak MCP'yi doğrudan destekleyen istemcilerde Cloudflare adresleri `mcp-remote` olmadan eklenebilir.
+- **Cloudflare notu (5 Aralık 2026):** Cloudflare, `builds` ve `observability` sunucularını depoda *deprecated* olarak işaretledi ve tek bir [Cloudflare API MCP sunucusuna](https://github.com/cloudflare/mcp-server-cloudflare) (`https://mcp.cloudflare.com/mcp`) geçmeyi öneriyor. Eski adresler şimdilik çalışıyor; dönem başı provada Ders 8'in iki MCP adımını denetleyin, çalışmazsa yeni sunucuyu kullanın.
 - **OpenCode** farklı bir biçim kullanır (`opencode.json` içinde `mcp.servers`, `"type": "remote"`): hazır örnek ve yetkilendirme komutları [OpenCode kurulumu](../araclar/opencode.md#proje-ayari) sayfasında.
 - Araç gruplarını daraltmak (`features`) ve salt okunur mod (`read_only=true`) için Supabase belgelerindeki URL oluşturucuyu kullanın.
 

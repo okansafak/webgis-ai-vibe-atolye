@@ -81,7 +81,7 @@ Geometri sütununun tipi iki bilgi taşır: ne tür bir geometri olduğu ve hang
 
 Kuralımız tek cümle: **4326'da sakla, 3857'de göster.** Veri veritabanında tek bir sistemde, derece olarak durur. Haritaya gönderilirken, arada `ST_Transform` adlı fonksiyonla 3857'ye dönüştürülür. Neden ikisini de saklamıyoruz? Çünkü aynı verinin iki kopyası, er geç birbirini tutmayan iki kopya demektir. Projelerde 'hangi dosya güncel?' tartışmasını hepimiz yaşadık.
 
-Bir uyarı daha: 4326'da sıra **boylam, enlem**'dir. Kadıköy için yaklaşık 29 ve 41. Sırayı ters verirseniz noktalar Afrika açıklarında bir yere düşer. Canlı derste bunu kod okumadan, haritaya bakarak yakalayacaksınız."
+Bir uyarı daha: 4326'da sıra **boylam, enlem**'dir. Kadıköy için yaklaşık 29 ve 41. Sırayı ters verirseniz noktalar Kadıköy yerine Suudi Arabistan çölüne düşer. Canlı derste bunu kod okumadan, haritaya bakarak yakalayacaksınız."
 
 **Sahne 5 · [Asistan ekranı: Supabase SQL Editor · Eğitmen anlatır]**
 "Şimdi teknik asistanımızın ekranındayız. Bu, atölyenin geliştirme projesi; gerçek bir kurumun verisi yok. Asistan önceden kaydettiği ilk sorguyu çalıştırıyor. Bu sorgu sadece okur, hiçbir şeyi değiştirmez.
@@ -368,7 +368,7 @@ Bir ayrıntı: promptta 'feature id parametresini kullanma' yazıyor. Bizim kiml
 
 **[Asistan ekranı: tarayıcı, Network'te `locations_mvt` istekleri 200, haritada renkli noktalar]** Network'te istekler başarılı, haritada Kadıköy'de kategoriye göre renkli noktalar. Bildiğimiz bir yere bakıyoruz: Moda'daki yeşil alan Moda'da. K5 tamam.
 
-Canlı derste işler her zaman bu kadar düzgün gitmeyebilir. Dört belirtiyi bilin. İstekler 406 dönüyorsa: `Accept` başlığı yanlış. İstekler başarılı ama katman boşsa: büyük ihtimalle katman adı ya da hex çözümü eksik. İstekler 401 ya da 403 dönüyorsa: anahtar başlığı eksik. Noktalar Afrika açıklarındaysa: boylam ve enlem ters girilmiş. İlk üçünü asistan çözer; sonuncusunu siz, kod okumadan, haritaya bakarak fark edersiniz."
+Canlı derste işler her zaman bu kadar düzgün gitmeyebilir. Dört belirtiyi bilin. İstekler 406 dönüyorsa: `Accept` başlığı yanlış. İstekler başarılı ama katman boşsa: büyük ihtimalle katman adı ya da hex çözümü eksik. İstekler 401 ya da 403 dönüyorsa: anahtar başlığı eksik. Noktalar Kadıköy yerine Suudi Arabistan'daysa: boylam ve enlem ters girilmiş. İlk üçünü asistan çözer; sonuncusunu siz, kod okumadan, haritaya bakarak fark edersiniz."
 
 **Sahne 7 · [Eğitmen]**
 "Özetle: veritabanı karoyu üretir, harita yalnızca ihtiyacı olanı ister, köprüde tablo kuralları geçerli kalır. Kontrol sorumuz: **Neden `SECURITY INVOKER`?** Perşembe günkü canlı derste bu fonksiyonu kendi projenizde AI'a yazdıracak, SQL'i onaylamadan önce bu soruyu sesli soracak ve noktaları katman panelinden açıp kapatacaksınız."

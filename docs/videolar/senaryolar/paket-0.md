@@ -57,7 +57,7 @@
 Bugünün kutusunda iki araç var. **Node.js**, AI'ın yazacağı web uygulamasını sizin bilgisayarınızda çalıştıran motor. Onunla birlikte **npm** gelir; uygulamanın ihtiyaç duyduğu hazır paketleri indirir. **Git** ise projenin kayıt defteri: her değişikliği bir 'kurtarma noktası' olarak saklar. Kod yazmayacaksınız ama bu iki araç olmadan AI'ın yazdığı kod ne çalışır ne de güvenle geri alınır."
 
 **Sahne 3 · [Mentör ekranı: nodejs.org, kurulum sihirbazı]**
-"nodejs.org adresine gidiyoruz. Sayfada iki seçenek görebilirsiniz; biz **LTS** yazanı seçiyoruz. LTS 'uzun süreli destek' demek, yani kararlı sürüm. Atölye için en az 20 numaralı sürüm gerekiyor; bugün indirdiğiniz LTS bunu zaten karşılar. İndirilen kurulum dosyasını açıyoruz ve ekranlarda varsayılanlarla ilerliyoruz: İleri, sözleşmeyi kabul, İleri. Sihirbaz 'ek araçları da kur' diye bir kutu sorarsa işaretlemeniz gerekmiyor. Kurulum bitince Kapat."
+"nodejs.org adresine gidiyoruz. Sayfada iki seçenek görebilirsiniz; biz **LTS** yazanı seçiyoruz. LTS 'uzun süreli destek' demek, yani kararlı sürüm. Atölye için 22 ya da üzeri öneriliyor, en az 20.19 gerekiyor; bugün indirdiğiniz LTS bunu zaten karşılar. İndirilen kurulum dosyasını açıyoruz ve ekranlarda varsayılanlarla ilerliyoruz: İleri, sözleşmeyi kabul, İleri. Sihirbaz 'ek araçları da kur' diye bir kutu sorarsa işaretlemeniz gerekmiyor. Kurulum bitince Kapat."
 
 **Sahne 4 · [Mentör ekranı: git-scm.com, kurulum sihirbazı]**
 "Şimdi git-scm.com. Windows için indirme düğmesine basıyoruz. Git'in kurulumunda çok sayıda ekran var; korkmayın, neredeyse hepsinde varsayılan doğru. İki ekrana dikkat edelim. Birincisi varsayılan editör sorusu: listeden Visual Studio Code'u seçebilirsiniz, VS Code'u bir sonraki videoda kuracağız. İkincisi PATH ekranı: önerilen seçenek kalsın, böylece Git her terminalden çalışır. Gerisi İleri, İleri, Kur.
@@ -65,7 +65,7 @@ Bugünün kutusunda iki araç var. **Node.js**, AI'ın yazacağı web uygulamas�
 macOS kullanıyorsanız Git çoğu zaman hazır gelir; terminalde komutu yazdığınızda gerekirse sistem kurmayı kendisi önerir."
 
 **Sahne 5 · [Mentör ekranı: yeni bir terminal]**
-"Şimdi kontrol. Önemli bir ayrıntı: kurulumdan önce açık olan terminal yeni araçları tanımaz, bu yüzden terminali kapatıp **yeniden açıyoruz**. Üç komut yazıyoruz: `node -v`, `npm -v` ve `git --version`. Üçü de birer sürüm numarası döndürdü; node için v20 ya da üzeri görüyoruz.
+"Şimdi kontrol. Önemli bir ayrıntı: kurulumdan önce açık olan terminal yeni araçları tanımaz, bu yüzden terminali kapatıp **yeniden açıyoruz**. Üç komut yazıyoruz: `node -v`, `npm -v` ve `git --version`. Üçü de birer sürüm numarası döndürdü; node için v22 ya da üzeri görüyoruz; en az 20.19 olmalı.
 
 'Komut tanınmıyor' derse ilk yapılacak şey terminali yeniden açmak, gerekirse bilgisayarı yeniden başlatmak. Kurumsal bilgisayarda yönetici izni yüzünden kurulum engellenirse kişisel bilgisayar ya da GitHub Codespaces kullanabilirsiniz; kurulum gününde mentörler bunda yardım eder.
 
@@ -78,7 +78,7 @@ Bir de şunu bilin: bu üç komutu yazmanız, terminalle ilgili bilmeniz gereken
 
 Üç komut da sürüm döndürüyor mu?
 
-**Beklenen cevap:** Evet: `node -v` v20 veya üzerini, `npm -v` ve `git --version` birer sürüm numarasını gösteriyor. Biri "tanınmıyor" diyorsa terminal yeniden açılır, olmazsa PATH kontrolü için mentöre yazılır.
+**Beklenen cevap:** Evet: `node -v` v22 veya üzerini (en az 20.19), `npm -v` ve `git --version` birer sürüm numarasını gösteriyor. Biri "tanınmıyor" diyorsa terminal yeniden açılır, olmazsa PATH kontrolü için mentöre yazılır.
 
 ### 📝 Video açıklaması (YouTube)
 
@@ -112,7 +112,7 @@ Kaynaklar: https://nodejs.org · https://git-scm.com/downloads
 | 1 | 0:30 | Mentör | Kamera | Açılış |
 | 2 | 1:00 | Mentör | Şema: kurulum haritası | Neden: proje ofisi ve yazılım ekibi benzetmesi |
 | 3 | 1:00 | Mentör ekranı | code.visualstudio.com, kurulum | VS Code kurulumu, yazı boyutu, Türkçe dil paketi isteğe bağlı |
-| 4 | 1:30 | Mentör ekranı | Extensions paneli | ESLint, Prettier, GitLens; ne işe yaradıkları |
+| 4 | 1:30 | Mentör ekranı | Extensions paneli | Oxc (oxlint), Prettier, GitLens; ne işe yaradıkları |
 | 5 | 1:30 | Mentör ekranı | AI asistanı paneli | Asistan kurulumu, giriş, ilk soru ve cevap |
 | 6 | 0:30 | Mentör | Kamera | Kapanış |
 
@@ -130,7 +130,7 @@ Kaynaklar: https://nodejs.org · https://git-scm.com/downloads
 VS Code açıldı. İlk iş yazı boyutunu büyütmek; ayarlardan 'font size' aratıp 18 yapıyorum. Arayüzü Türkçe kullanmak isterseniz Türkçe dil paketini kurabilirsiniz, ama videolarda menü adlarını İngilizce söyleyeceğiz."
 
 **Sahne 4 · [Mentör ekranı: Extensions paneli]**
-"Soldaki kare simgeyle eklentiler paneline geçiyoruz. Üç eklenti kuracağız. **ESLint**, koddaki olası hataları altını çizerek gösterir; bir yazım denetimi gibi. **Prettier**, kodu düzenli bir biçimde hizalar; AI'ın yazdığı kod herkesin ekranında aynı görünür. **GitLens**, bir satırı kimin, ne zaman değiştirdiğini gösterir; AI'ın neye dokunduğunu takip ederken çok işimize yarayacak. Her birini aratıp Install diyoruz. Eklenti panelinde başka önerileri de görebilirsiniz; şimdilik bu üçü yeter. Projede de kapsam dışı paket eklemiyoruz, kendi ofisimizde de öyle."
+"Soldaki kare simgeyle eklentiler paneline geçiyoruz. Üç eklenti kuracağız. **Oxc**, koddaki olası hataların altını çizer; bir yazım denetimi gibi. Projede oxlint kullanılıyor, bu eklenti onun VS Code'daki karşılığı. **Prettier**, kodu düzenli bir biçimde hizalar; AI'ın yazdığı kod herkesin ekranında aynı görünür. **GitLens**, bir satırı kimin, ne zaman değiştirdiğini gösterir; AI'ın neye dokunduğunu takip ederken çok işimize yarayacak. Her birini aratıp Install diyoruz. Eklenti panelinde başka önerileri de görebilirsiniz; şimdilik bu üçü yeter. Projede de kapsam dışı paket eklemiyoruz, kendi ofisimizde de öyle."
 
 **Sahne 5 · [Mentör ekranı: AI asistanı paneli]**
 "Şimdi yazılım ekibimizi işe alıyoruz. Atölyede kullanılacak AI kod asistanını, katılımcı sayfasındaki yönergeye göre kuruyoruz ve hesabımızla giriş yapıyoruz. Giriş ekranını kayıttan çıkardık; sizin ekranınızda tarayıcı açılıp onay isteyebilir.
@@ -150,7 +150,7 @@ Asistan cevap veriyor mu?
 
 ### 📝 Video açıklaması (YouTube)
 
-Sprint 0: VS Code kurulumu, ESLint, Prettier ve GitLens eklentileri, AI kod asistanına ilk soru (Kurulum günü · K2).
+Sprint 0: VS Code kurulumu, Oxc (oxlint), Prettier ve GitLens eklentileri, AI kod asistanına ilk soru (Kurulum günü · K2).
 İlk soru: "Merhaba. Bana Node.js'in ne işe yaradığını tek cümleyle açıklar mısın?"
 Katılımcı kontrol listesi: el kitabında "Başlarken" sayfası.
 Kaynaklar: https://code.visualstudio.com · https://code.visualstudio.com/docs

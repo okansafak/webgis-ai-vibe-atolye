@@ -66,7 +66,7 @@ Build'in bir faydası daha var: bir kalite kapısıdır. Geliştirme hâlinde g�
 
 Peki bu bir sorun mu? Anon key için değil. Anon key bir kapı kartı gibidir: binaya girmenizi sağlar ama hangi odaya girebileceğinize kapıdaki kural karar verir. O kuralları geçen hafta RLS ile yazdık. Service role key ise bütün kapıları açan ana anahtardır; RLS'i tamamen atlar. Bu anahtar tarayıcıya, `VITE_` ile başlayan bir değişkene, GitHub'a ya da AI sohbetine **asla** girmez. AI 'izin hatasını çözmek için service role key ekleyelim' derse bu bir kırmızı bayraktır; reddedersiniz."
 
-**Sahne 5 · [Asistan ekranı: VS Code'da `.env.example`]** "Asistanımızın ekranına geçiyoruz. Burada `.env.example` dosyası var. İçinde gerçek değer yok, yalnızca yer tutucular: proje adresi ve anon key. Altındaki uyarıyı okuyalım: service role key buraya ve hiçbir `VITE_` değişkenine yazılmaz.
+**Sahne 5 · [Asistan ekranı: VS Code'da `.env.example`]** "Asistanımızın ekranına geçiyoruz. Burada `.env.example` dosyası var. İçinde gerçek değer yok, yalnızca yer tutucular: proje adresi ve anon key. En üstteki uyarıyı okuyalım: service role key buraya ve hiçbir `VITE_` değişkenine yazılmaz.
 
 **[Asistan ekranı: `.gitignore`]** Şimdi `.gitignore` dosyası. `.env` burada listeleniyor; yani Git bu dosyayı hiç görmüyor, GitHub'a da gitmiyor.
 
@@ -106,7 +106,7 @@ Canlı ders: Ders 8 · Deploy ve final hazırlığı
 ### 🎬 Hazırlık
 
 - [ ] Şema: `paket-8-deploy-hatti.excalidraw`
-- [ ] Dal: `lesson-8-step-2` (wrangler.jsonc eklenmiş), ardından `lesson-8-step-3`
+- [ ] Dal: `lesson-8-step-2`, ardından `lesson-8-step-3` (ikisi de Ders 7 sonuyla aynı; `wrangler.jsonc` starter'da baştan beri var)
 - [ ] VS Code'da `wrangler.jsonc` açık ([şablon](https://github.com/okansafak/webgis-ai-vibe-atolye/blob/main/sablonlar/proje/wrangler.jsonc))
 - [ ] Demo Cloudflare uygulaması daha önce bir kez deploy edilmiş; kayıtta yeniden deploy çıktısı gösterilecek
 - [ ] Cloudflare panelinde uygulamanın build ayarları sayfası (değişken **değerleri** gizli); Supabase panelinde Authentication → URL Configuration sayfası
@@ -138,7 +138,7 @@ Bizim uygulamamız tek sayfalık bir uygulama. `/story` adresini açtığınızd
 
 Şemanın üst kısmı otomatik yayın. Deponuzu GitHub üzerinden Cloudflare'e bağladığınızda, Workers Builds her push'ta kodu alır, build'i kendisi çalıştırır ve yayınlar. Ama dikkat: `.env` dosyası GitHub'a gitmiyordu. Cloudflare build alırken Supabase adresini nereden bilecek? Cevap: iki `VITE_` değişkenini Cloudflare'in build ayarlarına biz gireriz. Unutulursa build başarılı görünür ama harita boş gelir.
 
-Ve son kutu: Supabase Auth. Giriş yaptıktan sonra Supabase kullanıcıyı bir adrese geri gönderir. Bu adresi güvenlik nedeniyle önceden tanımlarız. Listede yalnızca localhost varsa, canlıda giriş yapan kullanıcı kendi bilgisayarında olmayan bir localhost adresine gönderilir. Bu yüzden canlı adresi Site URL olarak ve yönlendirme listesine ekleriz.
+Ve son kutu: Supabase Auth. Doğrulama e-postasındaki bağlantıya tıklayan ya da Google ile giriş yapan kullanıcıyı Supabase bir adrese geri gönderir. Bu adresi güvenlik nedeniyle önceden tanımlarız. Site URL hâlâ localhost ise ve listede yalnızca localhost varsa, canlıda kayıt olan kullanıcı kendi bilgisayarında olmayan bir localhost adresine gönderilir. Bu yüzden canlı adresi Site URL olarak ve yönlendirme listesine ekleriz.
 
 Şimdi bu hattı bir proje yöneticisi gözüyle özetleyelim. İlk deploy'u bir kez elle, `wrangler deploy` komutuyla yapıyoruz; adresin çalıştığını görmek için. Sonra işi tekrar edilebilir hâle getiriyoruz: GitHub'a giden her değişiklik aynı yoldan, aynı komutla, aynı ayarlarla yayına çıkar. Kimse dosya kopyalamaz, kimse 'ben yükledim ama hangisini yükledim' demez. Hangi sürümün yayında olduğunu GitHub'daki son commit söyler. Bir şey bozulursa önceki commit'e dönmek, yani bir önceki kurtarma noktasına geçmek mümkündür.
 
@@ -150,9 +150,9 @@ Bu hat bize üç ayrı yer veriyor ve her biri farklı bir bilgiyi tutuyor: kod 
 
 **[Asistan ekranı: telefonda canlı adres]** Telefonda Kadıköy haritası açıldı, katmanlar yerinde. Bu K1. Şimdi `/story` adresine gidip sayfayı yeniliyoruz. Hikâye sayfası yeniden açıldı, 404 yok. Bu da K3.
 
-Burada bir an durup AI ile çalışma tarafına bakalım. Ders 8'deki Adım 2 promptunda AI'dan yalnızca bu dosyayı eklemesini ve deploy etmesini istiyoruz. Planı onaylarken sorduğumuz soru şu: bu adımda değişen tek dosya `wrangler.jsonc` mi? AI başka dosyalara da dokunuyorsa ya da Cloudflare'de bir şeyi silmeyi öneriyorsa nedenini sorarız."
+Burada bir an durup AI ile çalışma tarafına bakalım. Ders 8'deki Adım 2 promptunda AI'dan yalnızca bu dosyayı kontrol etmesini ve deploy etmesini istiyoruz. Planı onaylarken sorduğumuz soru şu: bu adımda değişebilecek tek dosya `wrangler.jsonc` mi? AI başka dosyalara da dokunuyorsa ya da Cloudflare'de bir şeyi silmeyi öneriyorsa nedenini sorarız."
 
-**Sahne 5 · [Asistan ekranı: Cloudflare panelinde build ayarları]** "Otomatik yayına geçiyoruz. Asistan, Cloudflare panelinde uygulamanın build ayarlarını açtı. Build komutu `npm run build`. Değişkenler bölümünde yalnızca iki ad var: `VITE_SUPABASE_URL` ve `VITE_SUPABASE_ANON_KEY`. Değerleri kayıtta gizli. Proje yöneticisi olarak tek sorumuz: listede başka bir şey, özellikle `SERVICE` ya da `SECRET` geçen bir ad var mı? Yok.
+**Sahne 5 · [Asistan ekranı: Cloudflare panelinde build ayarları]** "Otomatik yayına geçiyoruz. Asistan, Cloudflare panelinde uygulamanın build ayarlarını açtı. Build komutu `npm run build`, deploy komutu `npx wrangler deploy`. Değişkenler bölümünde yalnızca iki ad var: `VITE_SUPABASE_URL` ve `VITE_SUPABASE_ANON_KEY`. Değerleri kayıtta gizli. Proje yöneticisi olarak tek sorumuz: listede başka bir şey, özellikle `SERVICE` ya da `SECRET` geçen bir ad var mı? Yok.
 
 **[Asistan ekranı: Supabase'de Authentication → URL Configuration]** Supabase tarafında Site URL canlı adres; yönlendirme listesinde hem canlı adres hem localhost var. Böylece hem geliştirmede hem canlıda giriş çalışır. Bu K2'nin ayarı.
 
@@ -191,7 +191,7 @@ Supabase yönlendirme adresleri: https://supabase.com/docs/guides/auth/redirect-
 - [ ] Dal: `lesson-8-step-4`
 - [ ] MCP bağlantıları: Supabase (geliştirme projesi), Cloudflare Builds, Cloudflare Observability ([MCP kurulumu](../../mcp/kurulum.md))
 - [ ] Hazırlanmış hata 1: demo uygulamasının build ayarlarından `VITE_SUPABASE_URL` kayıttan önce bilerek silinmiş ve bir build alınmış (canlıda harita boş)
-- [ ] Hazırlanmış hata 2: Supabase yönlendirme listesinden canlı adres geçici olarak çıkarılmış (giriş localhost'a dönüyor); kayıttan sonra iki ayar da geri alınır
+- [ ] Hazırlanmış hata 2: Supabase'te Site URL geçici olarak localhost'a alınmış ve canlı adres yönlendirme listesinden çıkarılmış (doğrulama bağlantısı localhost'a dönüyor); kayıttan sonra iki ayar da geri alınır
 - [ ] Gösterilecek prompt: Ders 8 · Adım 4 MCP ile kontrol
 
 ### 🗺️ Sahne akışı
@@ -213,9 +213,9 @@ Supabase yönlendirme adresleri: https://supabase.com/docs/guides/auth/redirect-
 
 **Sahne 3 · [Eğitmen · Ekran: log kaynakları şeması]** "Şemanın solunda üç klasik hata var. Bunları Ders 8'in kabul kriterleriyle ekrandan yakalıyoruz, kod okumadan.
 
-Birincisi: **canlıda harita boş.** Sayfa açılıyor, paneller yerinde ama veri yok. En sık nedeni, Cloudflare build alırken iki `VITE_` değişkeninin girilmemiş olması. Uygulama Supabase'in adresini bilmiyor.
+Birincisi: **canlıda harita boş.** Adres açılıyor ama harita gelmiyor; bizim starter'da sayfa tamamen beyaz kalır ve tarayıcı konsolunda '.env dosyasında VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY olmalı' hatası görünür. En sık nedeni, Cloudflare build alırken iki `VITE_` değişkeninin girilmemiş olması. Uygulama Supabase'in adresini bilmiyor.
 
-İkincisi: **giriş sonrası localhost'a dönüyor.** Kullanıcı canlı adreste giriş yapıyor, adres çubuğunda birden localhost görünüyor. Neden: canlı adres Supabase'in yönlendirme listesinde yok.
+İkincisi: **giriş sonrası localhost'a dönüyor.** Kullanıcı canlı adreste kayıt olup doğrulama bağlantısına tıklıyor ya da Google ile giriyor, adres çubuğunda birden localhost görünüyor. Neden: Site URL hâlâ localhost, canlı adres Supabase'in yönlendirme listesinde yok.
 
 Üçüncüsü: **yenilemede 404.** Önceki videoda gördük; SPA ayarı eksik.
 
@@ -225,21 +225,21 @@ Bir kural çok önemli: bu adım yalnızca **okuma** adımıdır. AI logu okurke
 
 AI'a hatayı nasıl vereceğimizi de hatırlayalım. 'Çalışmıyor' demek, telefondaki 'sistem çalışmıyor' cümlesinin aynısıdır. Bunun yerine Ders 1'den beri kullandığımız kalıbı kullanırız: hatanın tam metni ya da ekranda ne gördüğümüz, ne yaptığımız ve ne beklediğimiz. Ardından tek bir cümle: 'Sadece nedenini açıkla ve en küçük düzeltmeyi öner.' Bu cümle AI'ın bir sorunu çözerken başka beş şeyi değiştirmesini engeller.
 
-Son olarak hangi logun hangi hatayla eşleştiğine bakalım, çünkü doğru kayda bakmak zamanın yarısını kazandırır. Harita boşsa önce build'e bakılır: uygulama doğru bilgilerle mi paketlendi? Giriş sorunluysa Supabase'e bakılır: giriş servisi isteği neden reddetti ya da yönlendirdi? Kullanıcı bir düğmeye basınca hata alıyorsa canlı uygulamanın hata kayıtlarına, yani Observability'ye bakılır. Bu eşleştirmeyi bir tablo olarak README'nize de yazabilirsiniz; canlıya geçiş kontrol listesinin bir parçasıdır."
+Son olarak hangi logun hangi hatayla eşleştiğine bakalım, çünkü doğru kayda bakmak zamanın yarısını kazandırır. Harita boşsa önce build'e bakılır: uygulama doğru bilgilerle mi paketlendi? Giriş sorunluysa Supabase'e bakılır: giriş servisi isteği neden reddetti ya da yönlendirdi? Kullanıcı bir düğmeye basınca hata alıyorsa önce tarayıcı konsoluna bakılır; tarayıcıdaki hatalar Cloudflare'e gitmez. Observability, Worker'a gelen istekleri gösterir; bizim gibi yalnızca dosya sunan bir uygulamada çoğunlukla boştur. Bu eşleştirmeyi bir tablo olarak README'nize de yazabilirsiniz; canlıya geçiş kontrol listesinin bir parçasıdır."
 
-**Sahne 4 · [Asistan ekranı: telefonda canlı adres, harita boş]** "Asistanın hazırladığı birinci hata: telefonda canlı adres açılıyor, harita boş. K1 karşılanmıyor. Önce eğitmen olarak kendi sorumu soruyorum: kod mu değişti, ayar mı? Son değişiklik bir ayardı. Sayfa açılıyor, paneller yerinde; demek ki yayın çalışıyor, eksik olan veri bağlantısı. Bu da bizi şemadaki ilk oka, build'e götürüyor.
+**Sahne 4 · [Asistan ekranı: telefonda canlı adres, harita boş]** "Asistanın hazırladığı birinci hata: telefonda canlı adres açılıyor ama sayfa boş, harita yok. K1 karşılanmıyor. Önce eğitmen olarak kendi sorumu soruyorum: kod mu değişti, ayar mı? Son değişiklik bir ayardı. Adres cevap veriyor; demek ki yayın çalışıyor, eksik olan veri bağlantısı. Bu da bizi şemadaki ilk oka, build'e götürüyor.
 
 **[Asistan ekranı: AI asistanında Adım 4 promptunun ilk satırı]** Asistan Ders 8'deki Adım 4 promptunun ilk satırını çalıştırıyor: 'Cloudflare Builds MCP ile son build'in durumunu getir. Başarısızsa logdaki hatayı açıkla.' AI bir MCP aracını çalıştırmak için onay istiyor; aracın yalnızca okuduğunu görüyoruz, onaylıyoruz.
 
 **[Asistan ekranı: AI'ın cevabı]** AI'ın cevabını okuyalım: build başarılı görünüyor, ama build ayarlarındaki değişken listesinde `VITE_SUPABASE_URL` yok; uygulama Supabase adresi olmadan paketlenmiş. İşte boş haritanın nedeni. Çözüm kodda değil, Cloudflare'in build ayarlarında: değişken eklenir, yeniden build alınır. Asistan değişkeni geri ekliyor; birkaç dakika sonra telefonda harita geri geliyor."
 
-**Sahne 5 · [Asistan ekranı: canlı adreste giriş, adres çubuğunda localhost]** "İkinci hata: canlı adreste giriş yaptık, adres çubuğu localhost'u gösteriyor. K2 karşılanmıyor.
+**Sahne 5 · [Asistan ekranı: canlı adreste kayıt, doğrulama bağlantısı sonrası adres çubuğunda localhost]** "İkinci hata: canlı adreste yeni bir hesapla kayıt olduk, doğrulama bağlantısına tıkladık; adres çubuğu localhost'u gösteriyor. K2 karşılanmıyor.
 
-**[Asistan ekranı: AI asistanında Adım 4 promptunun üçüncü satırı ve cevap]** Bu kez soru Supabase'e: 'Son 10 dakikadaki hatalı API isteklerini getir.' AI giriş servisinin loglarını okuyor ve yönlendirme adresiyle ilgili kaydı gösteriyor: istenen canlı adres izin verilen listede değil, Supabase kullanıcıyı varsayılan adrese göndermiş.
+**[Asistan ekranı: AI asistanında Adım 4 promptunun üçüncü satırı ve cevap]** Bu kez soru Supabase'e: 'Son 10 dakikadaki hatalı API isteklerini getir.' AI giriş servisinin loglarını okuyor ve yönlendirme adresiyle ilgili kaydı gösteriyor: canlı adres izin verilen listede değil, Supabase kullanıcıyı varsayılan adrese, yani hâlâ localhost olan Site URL'e göndermiş.
 
-**[Asistan ekranı: Supabase'de Authentication → URL Configuration]** Teşhis net. Asistan canlı adresi yönlendirme listesine geri ekliyor. Tekrar giriş yapıyoruz: adres çubuğu canlı adreste kalıyor. Fark ettiyseniz iki hatada da kod tek satır değişmedi; ikisi de bir ayardı ve ikisini de log söyledi.
+**[Asistan ekranı: Supabase'de Authentication → URL Configuration]** Teşhis net. Asistan Site URL'i canlı adrese geri alıyor ve canlı adresi yönlendirme listesine ekliyor. Yeni bir hesapla tekrar deniyoruz: doğrulama bağlantısı canlı adrese dönüyor. Fark ettiyseniz iki hatada da kod tek satır değişmedi; ikisi de bir ayardı ve ikisini de log söyledi.
 
-**[Asistan ekranı: AI asistanında Adım 4 promptunun ikinci satırı]** Bir de Observability'ye bakalım: 'Canlı uygulamadaki son hataları getir.' Şu an liste temiz. Bu da bir sonuçtur; kabul toplantısından önce bu sorguyu bir kez daha çalıştırıp 'canlıda bilinen bir hata yok' diyebilmek, raporunuzun bir satırıdır. Kayıt bittikten sonra asistan, bilerek bozduğumuz iki ayarın geri alındığını bir kez daha kontrol ediyor."
+**[Asistan ekranı: AI asistanında Adım 4 promptunun ikinci satırı]** Bir de Observability'ye bakalım: 'Canlı Worker'ın son isteklerini ve hatalarını getir.' Liste boş ya da temiz. Uygulamamız yalnızca dosya sunduğu için bu beklenen bir sonuçtur; tarayıcıdaki hatalar için konsola bakılır. Yine de kabul toplantısından önce bu sorguyu bir kez daha çalıştırıp 'canlıda bilinen bir hata yok' diyebilmek, raporunuzun bir satırıdır. Kayıt bittikten sonra asistan, bilerek bozduğumuz iki ayarın geri alındığını bir kez daha kontrol ediyor."
 
 **Sahne 6 · [Eğitmen]** "Özetle: önce belirtiyi kabul kriteriyle adlandırın, sonra doğru logu AI'a okutun, düzeltmeyi ancak teşhisten sonra onaylayın. Ders 8'de bunu canlı yapacağız: teknik asistan bir build değişkenini bilerek silecek, siz hatayı ekranda görecek ve AI'a logu okutarak nedenini bulacaksınız. Çözülemeyen bir hata olursa paniğe gerek yok; hata metni, ne yaptığınız ve ne beklediğiniz not edilir ve Pazar kliniğine getirilir. Kontrol sorumuz: Canlıda giriş çalışmıyorsa ilk nereye bakılır? Son videoda canlı uygulamanın performansına ve kabul toplantısı kontrol listesine bakacağız."
 

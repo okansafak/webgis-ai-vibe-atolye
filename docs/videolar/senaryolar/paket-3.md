@@ -123,7 +123,7 @@ MapLibre stil ifadeleri (`feature-state`): https://maplibre.org/maplibre-style-s
 
 - [ ] Dal: `lesson-3-step-1`
 - [ ] Geliştirme projesinde açıklaması `<b>deneme</b>` olan test kaydı (Paket hazırlığında oluşturuldu); haritada konumu not edilmiş
-- [ ] VS Code: popup'ın yazıldığı satır (`setText`), detay paneli bileşeni; karşılaştırma için `sablonlar/frontend/MapView.tsx`
+- [ ] VS Code: popup'ın yazıldığı satır (`setDOMContent` ve `textContent`), detay paneli bileşeni; karşılaştırma için `sablonlar/frontend/MapView.tsx`
 - [ ] Şemalar: `paket-3-popup-panel`, `paket-3-sethtml-risk`
 - [ ] Gösterilecek prompt: Ders 3 · Ana prompt · Adım 1 (`setHTML` ile DEĞİL satırı vurgulu)
 
@@ -171,7 +171,7 @@ Bu, MCP güvenliğinde konuştuğumuz prompt injection'ın kardeşidir. Orada ve
 
 **[Asistan ekranı: test kaydına tıklama]** Şimdi bir test. Geliştirme projesinde, kayıttan önce, bir kaydın açıklamasına bilerek `<b>deneme</b>` yazdık. Bu, metni kalın yapmaya yarayan zararsız bir etiket. Tıklıyoruz: panelde `<b>deneme</b>` aynen, köşeli parantezleriyle görünüyor. İlk bakışta hata gibi duruyor, ama tam tersine doğru davranış. Uygulama veriden gelen etiketi yorumlamadı, sadece gösterdi. Zararsız bir etiket yorumlanmıyorsa zararlı bir kod da çalışmaz. Canlı dersin sık hatalar tablosunda bu satırın çözümü 'doğru' diye yazılı.
 
-**[Asistan ekranı: VS Code, `.setText(...)` satırı ve panel bileşeni]** Kodda popup satırı `setText` ile yazılmış. Panel bir React bileşeni ve alanları normal metin olarak basıyor; `dangerouslySetInnerHTML` yok. Teknik kontrol listesindeki ilk madde bu."
+**[Asistan ekranı: VS Code, popup satırı ve panel bileşeni]** Kodda popup içeriği küçük bir kutu olarak kuruluyor ve ad ile kategori `textContent` ile, yani düz metin olarak yazılıyor; popup'a `setDOMContent` ile veriliyor. Bu, `setText` ile aynı derecede güvenli; `setHTML` yok. Panel bir React bileşeni ve alanları normal metin olarak basıyor; `dangerouslySetInnerHTML` yok. Teknik kontrol listesindeki ilk madde bu."
 
 **Sahne 6 · [Eğitmen]**
 "Bir soru gelebilir: 'Peki popup'ta adı kalın yazmak istersem?' Biçimlendirme isteniyorsa bunun güvenli yolu React bileşenidir: adı kalın gösteren kalıbı biz tanımlarız, veri yalnızca içine metin olarak yerleşir. Biçimi kod belirler, veri değil. Canlı derste AI 'kalın yazı için setHTML kullanalım' derse cevabınız bu cümle olsun.
@@ -230,21 +230,21 @@ React dokümantasyonu: https://react.dev
 "Bu videonun sonunda haritadaki bir filtre kuralını okuyabilecek ve 'bu filtre haritada mı yapılmalı, veritabanında mı?' sorusuna gerekçeli bir cevap verebileceksiniz."
 
 **Sahne 2 · [Eğitmen · Ekran: kullanıcı hikâyesi slaytı]**
-"Kullanıcımızın hikâyesinin ikinci parçası: adına göre aramak ve kategoriye göre süzmek. Vatandaş 'Şu parkın bilgisini alabilir miyim?' diye aradığında yüzlerce nokta arasında göz gezdirmek yerine adını yazmak istiyor. Aylık raporda yalnızca korulara bakmak istiyor.
+"Kullanıcımızın hikâyesinin ikinci parçası: adına göre aramak ve kategoriye göre süzmek. Vatandaş 'Şu parkın bilgisini alabilir miyim?' diye aradığında onlarca nokta arasında göz gezdirmek yerine adını yazmak istiyor. Aylık raporda yalnızca oyun alanlarına bakmak istiyor.
 
 İki kriterimiz var. K4: arama kutusu ada göre süzüyor ve Türkçe harflerde şaşırmıyor; 'çamlık' ile 'ÇAMLIK' aynı sonucu veriyor. K5: kategori kutuları haritayı ve tabloyu birlikte süzüyor. Tablo bu paketin son videosunda gelecek; bugün harita tarafını konuşuyoruz, ama K5'in 'birlikte' kelimesini unutmayın."
 
 **Sahne 3 · [Eğitmen · Ekran: şema `paket-3-ifadeler`]**
 "MapLibre'de filtreler 'ifade' denen küçük kurallarla yazılır. Görünüşü ilk anda yabancı gelebilir: köşeli parantezler, tırnaklar. Ama mantığı Excel formülüyle aynı. Excel'de `=EĞER(...)` yazdığınızda önce işlemin adı gelir, sonra argümanları. MapLibre ifadesinde de ilk kelime işlemin adı, gerisi argümanlar.
 
-Dört işlemi tanımanız yeterli. `get`: 'bu nesnenin şu alanını oku', örneğin kategori. `in`: 'bu değer şu listede var mı?' Kategori kutularından hangileri işaretliyse liste odur. `match`: 'değer şuysa bunu, buysa şunu yap'. Paket 2'de noktaları kategoriye göre renklendirirken bunu zaten kullandık: park yeşil, koru koyu yeşil, diğerleri turuncu. `all`: 'bu koşulların hepsi doğru olsun'. Arama ve kategori filtresi birlikte çalışacaksa ikisi bir `all` içinde birleşir.
+Dört işlemi tanımanız yeterli. `get`: 'bu nesnenin şu alanını oku', örneğin kategori. `in`: 'bu değer şu listede var mı?' Örneğin 'bu kimlik aramaya uyanlar listesinde mi?' `match`: 'değer şuysa bunu, buysa şunu yap'; kategori kutularında 'kapatılan kategorilerdense çizme' demek için de kullanılır. Paket 2'de noktaları kategoriye göre renklendirirken bunu zaten kullandık: park yeşil, koru koyu yeşil, diğerleri turuncu. `all`: 'bu koşulların hepsi doğru olsun'. Arama ve kategori filtresi birlikte çalışacaksa ikisi bir `all` içinde birleşir.
 
 Uygulama bu ifadeyi `setFilter` ile katmana verir: 'yalnızca bu kurala uyanları çiz'. Kodu ezberlemenize gerek yok; AI'ın kodunda bu dört kelimeyi gördüğünüzde kuralı sesli okuyabiliyorsanız yeter: 'kategorisi işaretli listede olan ve adında aranan kelime geçenler'."
 
 **Sahne 4 · [Eğitmen · Ekran: şema `paket-3-filtre-nerede`]**
 "Şimdi bir mimari karar. Filtre nerede yapılmalı? İki yol var.
 
-Birincisi haritada. Veri karolarla zaten tarayıcıya geldi; filtre sadece hangilerinin çizileceğine karar verir. Kullanıcı bir kutuyu kapattığı anda noktalar kaybolur, sunucuya yeni istek gitmez. Bizim gibi birkaç yüz kayıtlık bir katmanda doğru seçim bu.
+Birincisi haritada. Veri karolarla zaten tarayıcıya geldi; filtre sadece hangilerinin çizileceğine karar verir. Kullanıcı bir kutuyu kapattığı anda noktalar kaybolur, sunucuya yeni istek gitmez. Bizim gibi yüz kaydı bile bulmayan bir katmanda (79 yeşil alan) doğru seçim bu.
 
 İkincisi veritabanında. Filtre, MVT fonksiyonuna ya da tablo sorgusuna bir koşul olarak gider; sunucu yalnızca kurala uyan kayıtları gönderir. Her değişiklikte yeni bir istek gider, kullanıcı kısa bir bekleme hisseder. Ama yüz binlerce kayıtta tarayıcıya gereksiz veri inmez. Büyük veride doğru seçim bu.
 
@@ -258,11 +258,11 @@ Kullanıcı farkı nasıl görür? Haritada filtre anında tepki verir; veritaba
 İkincisi Türkçe harfler. Bilgisayarların standart küçük harfe çevirme kuralı İngilizce'ye göredir: büyük I'yı noktalı i'ye çevirir. Türkçede büyük I'nın küçüğü ı, büyük İ'nin küçüğü i'dir. Bu kural söylenmezse 'ÇAMLIK' araması 'çamlık' kaydını bulamayabilir. Promptta 'Türkçe büyük/küçük harf farkını göz önünde tut' satırı bu yüzden var. Çözümün ayrıntısını asistan seçer; bizim işimiz testte iki yazımı da denemek. Kabul testinde yalnızca kolay bir adı değil, içinde I, ı, İ ya da i geçen bir adı seçin. Hata en çok orada saklanır; sahada da sorun hep test edilmeyen kayıtta çıkar."
 
 **Sahne 6 · [Asistan ekranı: tarayıcı, `lesson-3-step-2`, Network açık · Eğitmen anlatır]**
-"Asistanın ekranında Adım 2'nin sonu. Katman panelinde kategori kutuları var. 'Koru' kutusunu kapatıyor: korular haritadan anında kayboluyor. Network sekmesine bakın: yeni bir `locations_mvt` isteği yok. Filtre haritada yapıldı.
+"Asistanın ekranında Adım 2'nin sonu. Katman panelinde kategori kutuları var. 'Park' kutusunu kapatıyor: parklar haritadan anında kayboluyor, geriye bahçe, koru ve oyun alanları kalıyor. Network sekmesine bakın: yeni bir `locations_mvt` isteği yok. Filtre haritada yapıldı.
 
 **[Asistan ekranı: arama kutusu]** Şimdi arama. Asistan önceden seçtiğimiz parkın adını küçük harfle yazıyor; yazarken harita titremiyor, kısa bir beklemeden sonra yalnızca o park kalıyor. Aramayı silip aynı adı büyük harflerle yazıyor: sonuç aynı. K4 tamam.
 
-**[Asistan ekranı: VS Code, `setFilter` satırı ve ifade]** Koda bakalım. Asistan `setFilter` satırını gösteriyor. İfadeyi sesli okuyoruz: en dışta `all`, yani iki koşul birden. İlkinde `in` ve `get category`: kategori işaretli listede mi. İkincisinde ad alanı ve arama metni. Okuyabildik; kod yazmadık.
+**[Asistan ekranı: VS Code, `setFilter` satırı ve ifade]** Koda bakalım. Asistan `setFilter` satırını gösteriyor. İfadeyi sesli okuyoruz: en dışta `all`, yani iki koşul birden. İlkinde `match` ve `get category`: kategori kapatılanlar arasındaysa çizme, değilse çiz. İkincisinde `in` ve `get id`: kimlik, aramaya uyan kimlikler listesinde mi. Arama Türkçe harf kuralıyla önce bu listeyi süzüyor, harita yalnızca listeyi okuyor. Okuyabildik; kod yazmadık.
 
 Filtreden sonra harita bomboş kalırsa ne olur? Çoğu zaman ifadede bir yazım hatası vardır ve tarayıcı konsolunda kırmızı bir mesaj çıkar. Canlı derste o mesajı olduğu gibi kopyalayıp AI'a vereceğiz: hatanın tam metni, ne yaptık, ne bekliyorduk. 'Çalışmıyor' demek yerine bu üç bilgi, düzeltmeyi dakikalarca kısaltır.
 
@@ -340,7 +340,7 @@ Filtre de aynı mantıkla çalışır. Kullanıcı bir kategoriyi kapattığınd
 
 'Veriyi Supabase'den sayfalı çek, 50 satır.' Tablo bütün kayıtları bir kerede indirmez; her sayfada 50 satır gelir. Paket 2'deki karo mantığının tablodaki karşılığı bu: yalnızca gösterdiğin kadarını iste.
 
-'Sütun başlığına tıklayınca sıralasın.' Ada göre, kategoriye göre, tarihe göre. Masaüstü CBS'teki öznitelik tablosundan beklediğimiz davranış.
+'Sütun başlığına tıklayınca sıralasın.' Ada göre, kategoriye göre, açıklamaya göre. Masaüstü CBS'teki öznitelik tablosundan beklediğimiz davranış.
 
 'Haritadaki filtre tabloya da uygulansın.' K5'in tablo tarafı bu satır.
 
@@ -349,7 +349,7 @@ Planı onaylamadan önce iki soru sorun: tablo veriyi nereden alıyor, haritayla
 **Sahne 5 · [Eğitmen · Ekran: şema `paket-3-csv-bom`]**
 "Son olarak CSV. CSV, sütunları ayırıcıyla bölünmüş düz bir metin dosyasıdır; Excel onu tablo olarak açar. İki kuralımız var.
 
-Birincisi: CSV, ekrandaki sayfayı değil, filtrelenmiş **bütün** satırları içerir. Tablo sayfada 50 satır gösterse bile kullanıcı 120 kaydı süzdüyse dosyada 120 satır olmalı. K8'in 'satır sayısı filtreyle aynı' kısmı bu.
+Birincisi: CSV, ekrandaki sayfayı değil, filtrelenmiş **bütün** satırları içerir. Tablo sayfada 50 satır gösterse bile filtre 79 kaydın hepsini bırakıyorsa dosyada 79 satır olmalı. K8'in 'satır sayısı filtreyle aynı' kısmı bu.
 
 İkincisi: dosyanın başında küçük, görünmez bir işaret olmalı: UTF-8 BOM. Excel'e 'bu dosya UTF-8 kodlamasında, Türkçe karakterleri buna göre oku' der. Bu işaret yoksa Excel dosyayı başka bir kodlamayla açar ve 'Üsküdar' şemadaki gibi anlamsız işaretlere döner. Promptta 'dosyanın başına UTF-8 BOM ekle' satırı vakadaki o telefonu önlemek için var."
 
@@ -358,7 +358,7 @@ Birincisi: CSV, ekrandaki sayfayı değil, filtrelenmiş **bütün** satırları
 
 **[Asistan ekranı: tabloda satıra tıklama → harita uçuyor]** Bir satıra tıklıyor: harita o parka uçuyor ve nokta vurgulanıyor. **[Asistan ekranı: haritada başka noktaya tıklama → satır vurgusu]** Şimdi tersini yapıyor: haritada başka bir parka tıklıyor, tabloda o satır vurgulanıyor. K7 tamam.
 
-**[Asistan ekranı: kategori kutusunu kapatma]** Bir kategoriyi kapatıyor. Haritadaki noktalar azalıyor, tablonun altındaki satır sayısı da azalıyor. İki sayı birlikte değişti. K5 tamam.
+**[Asistan ekranı: kategori kutusunu kapatma]** Bir kategoriyi kapatıyor. Haritadaki noktalar azalıyor, tablo başlığındaki kayıt sayısı da azalıyor. İki sayı birlikte değişti. K5 tamam.
 
 **[Asistan ekranı: CSV düğmesi → Excel'de açma]** Şimdi CSV. Düğmeye basıyor, dosya iniyor. Excel'de açıyor. Türkçe harflere bakın: ğ, ş, ı, İ, ö, ü, ç yerli yerinde. Satır sayısı ekrandaki filtreyle aynı. K8 tamam. Bir not: Türkçe bölge ayarlı bazı bilgisayarlarda Excel, ayırıcı farklı olduğu için bütün sütunları tek sütunda toplayabilir. Görürseniz teknik asistana söyleyin; bu Türkçe karakter sorunundan farklı bir sorundur ve aynı şekilde son kullanıcının bilgisayarında denenerek yakalanır.
 

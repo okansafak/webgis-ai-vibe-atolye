@@ -170,7 +170,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <tr><td class="b">K2</td><td>Büyüklük filtresi KPI'ları ve grafiği birlikte değiştiriyor</td><td>En küçük büyüklüğü artır: sayılar azalıyor</td></tr>
 <tr><td class="b">K3</td><td>Aylara göre dağılım çubuk grafikte</td><td>Aylar sırayla; çubukların toplamı kartla tutarlı</td></tr>
 <tr><td class="b">K4–K5</td><td>"Analiz" ile nokta seçiliyor, mesafe metre; buffer yarı saydam ve ölçekle tutarlı</td><td>Kutuda 500 yazıyor; 500 m birkaç sokak kadar, ilçeyi kaplamıyor</td></tr>
-<tr><td class="b">K6–K7</td><td>Buffer içindeki depremler sayılıp vurgulanıyor; "Temizle" sadece analizi kaldırıyor</td><td>Sayı zoom'la değişmiyor; Temizle sonrası depremler duruyor</td></tr>
+<tr><td class="b">K6–K7</td><td>Buffer içindeki depremler sayılıp vurgulanıyor; "Temizle" sadece analizi kaldırıyor</td><td>Sayı zoom'la değişmiyor; Temizle sonrası yeşil alanlar ve KPI'lar yerinde</td></tr>
 <tr><td class="b">K8</td><td>Turf ve PostGIS sonucu yan yana</td><td>İki sayı aynı ya da fark açıklanabiliyor</td></tr>
 </table>
 <img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
@@ -256,7 +256,7 @@ table.k td{font-size:22px;padding:10px 20px}
 </div>
 <table class="k">
 <tr><th>Gösterge</th><th>Tanım</th><th>Birim</th></tr>
-<tr><td class="b">Toplam deprem</td><td>Seçili en küçük büyüklüğün üstündeki deprem sayısı</td><td>adet</td></tr>
+<tr><td class="b">Toplam deprem</td><td>Seçili en küçük büyüklük ve üstündeki deprem sayısı</td><td>adet</td></tr>
 <tr><td class="b">En büyük büyüklük</td><td>Bu depremler içindeki en büyük büyüklük</td><td>büyüklük (magnitude)</td></tr>
 <tr><td class="b">Son 30 gün</td><td>Son 30 günde olan deprem sayısı</td><td>adet</td></tr>
 <tr><td class="b">Buffer mesafesi</td><td>Seçilen noktadan yarıçap</td><td><b>metre</b> (varsayılan 500)</td></tr>
@@ -302,7 +302,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <div class="ck"><p><b>K2</b> Büyüklüğü artır: kartlar ve grafik birlikte azalıyor</p></div>
 <div class="ck"><p><b>K3</b> Aylar sırayla; çubukların toplamı kartla tutuyor</p></div>
 <div class="ck"><p><b>K4–K5</b> Kutuda 500; daire birkaç sokak kadar, ilçeyi kaplamıyor</p></div>
-<div class="ck"><p><b>K6–K7</b> Sayı zoom'la değişmiyor; Temizle sonrası depremler yerinde</p></div>
+<div class="ck"><p><b>K6–K7</b> Sayı zoom'la değişmiyor; Temizle sonrası yeşil alanlar ve KPI'lar yerinde</p></div>
 <div class="ck"><p><b>K8</b> Turf ve PostGIS yan yana; fark açıklanabiliyor</p></div>
 </div>
 <div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
@@ -316,7 +316,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
 <p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 4</p>
 <p class="pg">12</p>
-<aside>Sol sütunu bir gönüllünün ekranında kod okumadan birlikte yürütün; AI'ın "neyi değiştirdin" cevabında kapsam dışı bir şey olmadığına da bakın. Sağ sütunu teknik asistan kendi ekranında kontrol eder ve sonucu bir cümleyle söyler.</aside>
+<aside>Sol sütunu bir gönüllünün ekranında kod okumadan birlikte yürütün; AI'ın "neyi değiştirdin" cevabında kapsam dışı bir şey olmadığına da bakın. K6: depremler denizde olduğu için Kadıköy'de 500 m içinde sayı 0 çıkar, bu doğrudur; vurguyu görmek için mesafeyi 25 000 m yaptırın. Sağ sütunu teknik asistan kendi ekranında kontrol eder ve sonucu bir cümleyle söyler.</aside>
 </section>
 
 <section id="gorevler" class="cream" data-transition="fade">
@@ -340,7 +340,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <tr><td class="b">Buffer tüm İstanbul'u kaplıyor</td><td>units verilmemiş</td><td>{ units: 'meters' }</td><td>🎤 → 🛠️</td></tr>
 <tr><td class="b">Canvas is already in use</td><td>Grafik yok edilmeden yaratılıyor</td><td>chart.destroy() ya da güncelleme</td><td>🛠️</td></tr>
 <tr><td class="b">KPI'lar filtreyle değişmiyor</td><td>Filtre parametresi gönderilmiyor</td><td>RPC'ye min_mag ekle</td><td>🎤 → 🛠️</td></tr>
-<tr><td class="b">Sayım zoom'a göre değişiyor</td><td>Sadece yüklü tile'lar sayılıyor</td><td>PostGIS fonksiyonunu kullan</td><td>🎤 → 🛠️</td></tr>
+<tr><td class="b">Sayım zoom'a göre değişiyor</td><td>Sadece yüklü tile'lar sayılıyor</td><td>Depremleri Supabase'den tümüyle al ya da PostGIS fonksiyonu</td><td>🎤 → 🛠️</td></tr>
 <tr><td class="b">Çubukların toplamı kartla tutmuyor</td><td>Grafik ve kart farklı filtreyle çağrılıyor</td><td>AI'a iki sayıyı verip "aynı filtreyi kullansın" deyin</td><td>🎤</td></tr>
 <tr><td class="b">AI izin hatası için SECURITY DEFINER öneriyor</td><td>RLS'i aşmak en kısa yol gibi görünüyor</td><td>Reddedin, hatayı teknik asistana gösterin</td><td>🎤 / 🛠️</td></tr>
 </table>

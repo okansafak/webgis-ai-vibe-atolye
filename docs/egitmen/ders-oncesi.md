@@ -6,8 +6,8 @@
 
 | Biçim | Dakika | Ne gösterilir |
 |---|---|---|
-| **Slayt** | 00–20 ve 80–90 | Gündem, sahadan vaka, videoların 4 fikirlik özeti, bugünün çıkışı, ödev ([sunumlar](../sunumlar/index.html)) |
-| **Canlı** | 20–80 | Kullanıcı hikâyesi → plan → kod → sonuç denetimi; AI asistanı + VS Code + tarayıcı; katılımcılar aynı adımları kendi ekranında yapar |
+| **Slayt** | Açılış (~15–20 dk) ve kapanış (~5–10 dk) | Gündem, sahadan vaka, videoların 4 fikirlik özeti, bugünün çıkışı, ödev ([sunumlar](../sunumlar/index.html)) |
+| **Canlı** | Arada 60–70 dk | Kullanıcı hikâyesi → plan → kod → sonuç denetimi; AI asistanı + VS Code + tarayıcı; katılımcılar aynı adımları kendi ekranında yapar |
 | **Kontrol noktası** | Her adımın sonu | "Haritayı görenler ✅, göremeyenler ❌ yazsın." |
 
 ## Her dersten önce

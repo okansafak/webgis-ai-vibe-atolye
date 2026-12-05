@@ -44,8 +44,8 @@ Bugün **Sprint 0**: proje ortamının kurulması. Henüz harita yok, kod yok. B
 
 > Sahadan vaka için hoş geldiniz bölümü 5 dakikaya indirildi; takımların ayrıntılı tanışması 110–120 bölümündeki takım çalışmasına kayabilir.
 
-!!! warning "Starter deposu hazır ama henüz gizli"
-    Depo hazır: [`okansafak/web-gis-vibe-starter`](https://github.com/okansafak/web-gis-vibe-starter) (`main` + bütün `lesson-N-step-K`, `lesson-N-done`, `week-N` dalları). 4 Aralık 2026 itibarıyla depo **gizli**; katılımcılar fork'layamaz. Eğitmen dönem başında depoyu herkese açar (GitHub → Settings → General → Danger Zone → Change visibility → Public), sonra bu uyarıyı kaldırır. Bkz. [Starter deposu](../egitmen/starter-deposu.md).
+!!! info "Starter deposu herkese açık"
+    Depo: [`okansafak/web-gis-vibe-starter`](https://github.com/okansafak/web-gis-vibe-starter) (`main` + bütün `lesson-N-step-K`, `lesson-N-done`, `week-N` dalları). Depo ve dalları herkese açıktır; katılımcılar doğrudan fork'layabilir. Bkz. [Starter deposu](../egitmen/starter-deposu.md).
 
 ## 🏗️ Sahadan vaka (5 dk)
 
@@ -56,6 +56,17 @@ Bugün **Sprint 0**: proje ortamının kurulması. Henüz harita yok, kod yok. B
     **Ders:** Ortam hazırlığı da bir teslimattır: bir kontrol listesi, bir sahibi ve bir son tarihi olur. Bugünkü kontrol listesi tam bu yüzden var ve bu yüzden Salı dersine kurulumu bitmemiş kimse girmiyor.
 
 > Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+
+## 🎬 Paket 0 videoları (adımlarla eşleşme)
+
+Paket 0 kurulum gününden önce izlenir; derste tekrar anlatılmaz, takılan katılımcı ilgili videoya yönlendirilir.
+
+| Canlı adım | Video | Kriter |
+|---|---|---|
+| Kontrol listesi (10–50) | 0.1 Node.js ve Git · 0.2 VS Code ve AI asistanı | K1, K2 |
+| İlk commit ve push (50–80) | 0.3 GitHub hesabı ve ilk push | K3 |
+| — (isteğe bağlı) | 0.4 Docker Desktop | — |
+| Supabase ve MCP (80–110) | 0.5 Supabase ve Cloudflare hesapları · 0.6 MCP bağlantıları | K4, K5, K6 |
 
 ## 🧾 MCP test sorusu
 
@@ -113,7 +124,15 @@ Katılımcı listesi [Başlarken](../katilimci/baslarken.md) sayfasıdır. Ment�
 | AI ya da bir rehber service role key istiyor | Tam yetkili anahtar gereksiz yere isteniyor | Reddedin; MCP OAuth ile bağlanır, anahtar paylaşılmaz | Eğitmen |
 | MCP'nin bağlandığı proje, paneldeki geliştirme projesi değil | Bağlantı adresinde başka bir proje seçilmiş | Bağlantıyı kesin, geliştirme projesiyle yeniden kurun | Eğitmen fark eder / mentör düzeltir |
 
-Kurulumu bitmeyenler için Pazartesi akşamı nöbetçi mentörle 30 dakikalık ek oturum açılır. **Salı dersine kurulumu bitmemiş kimse girmemelidir.**
+**B planı:** Kurulumu bitmeyenler için Pazartesi akşamı nöbetçi mentörle 30 dakikalık ek oturum açılır. **Salı dersine kurulumu bitmemiş kimse girmemelidir.**
+
+## 📝 Salı'ya hazırlık
+
+1. Kontrol listesinde eksik varsa Pazartesi akşamı nöbetçi mentörle tamamla
+2. Paket 1 videolarını izle: Vibe Coding, prompt, Git, React + Vite
+3. Takımının temasını ve sorununu bir cümleyle söyleyebilecek hâle getir
+
+_Salı 20:30 · Ders 1: Proje iskeleti ve ilk harita_
 
 ---
 

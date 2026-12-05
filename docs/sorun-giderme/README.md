@@ -39,7 +39,7 @@ Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi
 | Build hatası: `"default" is not exported by maplibre-gl` | MapLibre 6'da varsayılan dışa aktarım yok; AI eski `import maplibregl from 'maplibre-gl'` kalıbını yazmış | `import * as maplibregl from 'maplibre-gl'` | 🛠️ asistan |
 | Harita gri kalıyor, konsolda `Worker failed to load. Check that the worker URL is correct.` | MapLibre 6'nın worker dosyası Vite'ın bağımlılık önbelleğinden yüklenemiyor | Önerilen: `npm install maplibre-gl@5`, sonra geliştirme sunucusunu durdurup `node_modules/.vite` klasörünü silin ve yeniden başlatın. 6'da kalınacaksa haritadan önce: `import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'` ve `maplibregl.setWorkerUrl(workerUrl)`; `vite.config.ts`'e `worker: { format: 'es' }` | 🛠️ asistan |
 | Geliştirmede iki harita | Temizlik fonksiyonu yok | `return () => map.remove()` | 🛠️ asistan |
-| Noktalar Afrika açıklarında | Enlem/boylam ters | Sıra her zaman boylam, enlem | 🎤 eğitmen fark eder · 🛠️ asistan |
+| Noktalar Kadıköy yerine Suudi Arabistan'da | Enlem/boylam ters | Sıra her zaman boylam, enlem | 🎤 eğitmen fark eder · 🛠️ asistan |
 | Hover çalışmıyor | Feature id yok | Kaynakta `promoteId: 'id'` (uuid MVT feature id'si olamaz) | 🛠️ asistan |
 
 ## Supabase ve MVT
@@ -69,7 +69,7 @@ Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi
 | Belirti | Neden | Çözüm | Kim çözer? |
 |---|---|---|---|
 | RLS sonrası harita boş | Okuma politikası yok | `select` politikası | 🛠️ asistan |
-| Kullanıcı kendini admin yapıyor | Güncelleme politikası `role`'ü kapsıyor | `role` güncellemesini admine aç | 🎤 eğitmen fark eder · 🛠️ asistan |
-| Canlıda harita boş | Build'de `VITE_` değişkenleri yok | Cloudflare build ayarlarına ekle, yeniden build | 🛠️ asistan · 🧑‍🏫 mentör |
-| Giriş sonrası localhost | Canlı adres Supabase yönlendirme listesinde yok | Authentication → URL Configuration | 🛠️ asistan · 🧑‍🏫 mentör |
+| Kullanıcı kendini admin yapıyor | `profiles` tablosunda UPDATE izni ya da politikası var | `profiles` için UPDATE iznini ve politikasını kaldır; roller Supabase panelinden atanır | 🎤 eğitmen fark eder · 🛠️ asistan |
+| Canlıda sayfa bembeyaz, konsolda Supabase adresi/anahtarı hatası | Build'de `VITE_` değişkenleri yok | Cloudflare build ayarlarına ekle, yeniden build | 🛠️ asistan · 🧑‍🏫 mentör |
+| Onay e-postası ya da Google girişi localhost'a dönüyor | Site URL hâlâ localhost, canlı adres yönlendirme listesinde yok | Authentication → URL Configuration: Site URL ve Redirect URLs | 🛠️ asistan · 🧑‍🏫 mentör |
 | Yenilemede 404 | SPA ayarı eksik | `not_found_handling: "single-page-application"` | 🛠️ asistan |

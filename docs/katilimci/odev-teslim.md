@@ -53,7 +53,7 @@ GitHub'da **Compare & pull request** düğmesine bas. PR açıklaması depodaki 
 
 | Hafta | Ödev |
 |---|---|
-| 1 | Kendi tema verini MCP ile Supabase'e yükle; en az iki katman ve bir kategorik filtre |
+| 1 | Kendi tema verini MCP ile Supabase'e yükle; en az iki katman (katman panelinden açılıp kapanan) ve kategoriye göre renklendirme |
 | 2 | En az üç KPI, bir grafik ve kullanıcının belirlediği mesafeyle buffer analizi |
 | 3 | Kendi temanla en az üç adımlı Story Map; en az bir adımda zaman filtresi ya da animasyon |
 | 4 | Kimlik doğrulama, RLS ve canlı deploy; README'de canlı adres, promptlar ve bir hata-çözüm notu |

@@ -286,7 +286,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
 <div class="head"><p class="eyebrow">Migration'ı onaylamadan önce · MCP</p><h2>Proje yöneticisi soruları</h2></div>
 <div class="checklist">
-<div class="ck"><p><b>Proje ve tablolar:</b> geliştirme projesi mi? Yalnızca profiles ve locations mı değişiyor?</p></div>
+<div class="ck"><p><b>Proje ve tablolar:</b> geliştirme projesi mi? Yalnızca profiles ve locations (bir de events okuma politikası) mı değişiyor?</p></div>
 <div class="ck"><p><b>Silme:</b> DROP ya da DELETE var mı? Tablo ya da veri silen satır normal değil.</p></div>
 <div class="ck"><p><b>SECURITY DEFINER:</b> varsa gerekçesini sorun; MVT fonksiyonlarında olmamalı.</p></div>
 <div class="ck"><p><b>Service role key</b> istiyor ya da kullanıyor mu? Evet ise durun, reddedin.</p></div>
@@ -346,7 +346,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
 <tr><td class="b">RLS sonrası harita boş</td><td>Okuma politikası yok</td><td>select için okuma politikası</td><td>🛠️</td></tr>
 <tr><td class="b">Yeni kayıt eklenemiyor</td><td>owner_id gönderilmiyor</td><td>default auth.uid()</td><td>🛠️</td></tr>
-<tr><td class="b">Kullanıcı kendini admin yapıyor</td><td>Güncelleme politikası role'ü kapsıyor</td><td>role güncellemesini admine aç</td><td>🛠️</td></tr>
+<tr><td class="b">Kullanıcı kendini admin yapıyor</td><td>Güncelleme politikası role'ü kapsıyor</td><td>profiles güncelleme iznini kaldır; roller panelden atanır</td><td>🛠️</td></tr>
 <tr><td class="b">AI bir fonksiyona SECURITY DEFINER önerdi</td><td>Kolay yol: RLS'i atlamak</td><td>Onaylamayın, gerekçe sorun; MVT fonksiyonları INVOKER kalır</td><td>🎤</td></tr>
 <tr><td class="b">AI service role key istedi</td><td>Yetki sorununu tam yetkili anahtarla geçiştirme</td><td>Reddedin; tarayıcıda yalnızca anon key</td><td>🎤</td></tr>
 <tr><td class="b">Düğme gizli ama B yine de sildi</td><td>Kural sadece arayüzde</td><td>K4'ü ❌ işaretleyin, RLS'i yeniden isteyin</td><td>🎤 / 🛠️</td></tr>

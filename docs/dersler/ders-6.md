@@ -168,7 +168,7 @@ Kod okumadan, ekrana bakarak:
 | Belirti | Neden | Çözüm | Kim |
 |---|---|---|---|
 | Dağlar çukur ya da diken | encoding eksik | encoding: 'terrarium' | Asistan |
-| Arazi çok yavaş | AWS karoları tarayıcıdan yavaş | Exaggeration ve maxzoom'u düşür | Asistan |
+| Arazi çok yavaş | AWS karoları tarayıcıdan yavaş | maxzoom'u düşür (ör. 12), gerekirse hillshade'i kapat | Asistan |
 | Binalar düz | height boş, varsayılan yok | coalesce ifadesi | Asistan |
 | Kamera zıplıyor | Birden fazla bölüm tetikleniyor | Eşik ve rootMargin ayarı | Asistan |
 | Bütün binalar aynı boyda ya da bazıları gerçek dışı yüksek | Yükseklik verisi çoğu binada boş, hep varsayılan kullanılmış ya da kat sayısı hatalı | Bildiğin bir binayla karşılaştır; varsayımı README'ye yaz, gerekirse asistana sor | Eğitmen / mentör |

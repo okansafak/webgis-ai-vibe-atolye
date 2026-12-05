@@ -26,7 +26,7 @@ GitHub'a her push yayına çıkar, giriş canlıda da çalışır, hatalar MCP i
 | # | Kriter | Nasıl kontrol edilir? |
 |---|---|---|
 | K1 | Canlı adres telefonda açılıyor, harita ve veriler görünüyor | Linki telefondan aç: Kadıköy haritası ve katmanlar ekranda |
-| K2 | Canlıda giriş çalışıyor, giriş sonrası localhost'a dönmüyor | Canlı adreste giriş yap: adres çubuğu yine canlı adresi gösteriyor |
+| K2 | Canlıda kayıt ve giriş çalışıyor, doğrulama bağlantısı localhost'a dönmüyor | Canlı adreste yeni bir e-postayla kayıt ol, doğrulama bağlantısına tıkla: adres çubuğu canlı adresi gösteriyor, giriş yapılmış |
 | K3 | Alt sayfa yenilenince hata vermiyor | `/story` sayfasını açıp yenile: 404 yok |
 | K4 | GitHub'a her push otomatik yayına çıkıyor | Küçük bir metin değişikliğini push et, birkaç dakika sonra canlı adreste gör |
 | K5 | Repoda gizli anahtar ve `.env` yok | GitHub'daki depo sayfasında dosya listesine bak: `.env` yok; AI'ın taraması "gizli anahtar yok" diyor |
@@ -97,14 +97,14 @@ wrangler.jsonc: assets.directory './dist', not_found_handling 'single-page-appli
 - **Gizli anahtar bulundu mu?** AI kaynak kodda bir anahtar bulduysa deploy durur; önce o anahtar koddan çıkarılır.
 - **Service role key geçiyor mu?** Ortam değişkenleri listesinde `SERVICE`, `SECRET` gibi bir ad varsa, özellikle `VITE_` ile başlıyorsa, durun. Tarayıcıda yalnızca anon key bulunur.
 - **Hangi proje, hangi hesap?** `VITE_SUPABASE_URL` doğru Supabase projesini mi gösteriyor? Deploy edilen Cloudflare hesabı sizin hesabınız mı?
-- **Kapsam dışı değişiklik var mı?** Bu adımda değişmesi beklenen tek dosya `wrangler.jsonc`. Başka dosyaya dokunuyorsa nedenini sorun.
+- **Kapsam dışı değişiklik var mı?** Bu adımda değişebilecek tek dosya `wrangler.jsonc`; starter'da hazır geldiği için çoğu zaman hiçbir dosya değişmez. Başka dosyaya dokunuyorsa nedenini sorun.
 - **Silme var mı?** AI bir dosyayı, dalı ya da Cloudflare'deki bir uygulamayı silmeyi öneriyorsa onaylamadan önce nedenini sorun.
 
 ### Adım 2 · İlk deploy
 
 ```text
-Depoya wrangler.jsonc ekle: assets.directory './dist', not_found_handling 'single-page-application'.   ← K3
-Sonra wrangler ile deploy et.                                                                          ← K1
+Depodaki wrangler.jsonc'yi kontrol et: assets.directory './dist', not_found_handling 'single-page-application'; eksikse ekle.   ← K3
+Sonra npm run build ve wrangler deploy ile yayınla.                                                                     ← K1
 ```
 
 ### Adım 3 · Otomatik yayın
@@ -112,7 +112,7 @@ Sonra wrangler ile deploy et.                                                   
 ```text
 GitHub deposunu Cloudflare Workers Builds ile bağlayıp her push'ta otomatik yayın kuracağım.   ← K4
 Adım adım hangi ekranda ne yapacağımı listele:
-- Build komutu npm run build, yayın klasörü ./dist (wrangler.jsonc ile aynı).                ← K1, K3
+- Build komutu npm run build, deploy komutu npx wrangler deploy (klasör ./dist, wrangler.jsonc'den). ← K1, K3
 - Build değişkenleri yalnızca VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY;
   değerleri .env'den değil, Cloudflare build ayarlarından gelsin.                              ← K1, K5, K6
 - Supabase Auth → URL Configuration: Site URL canlı adres olsun,
@@ -121,15 +121,17 @@ Adım adım hangi ekranda ne yapacağımı listele:
 Şimdilik ayar değiştirme ve KOD YAZMA, önce listeyi göster.
 ```
 
-**Planı onaylamadan önce sor:** Build değişkenleri listesinde iki `VITE_` değişkeninden başka bir şey var mı? `SERVICE`, `SECRET` geçen bir ad görürseniz durun. `VITE_SUPABASE_URL` canlıda kullanılacak doğru projeyi mi gösteriyor (K6)? `.env` dosyasını commit etmeyi öneriyor mu? (Reddedin.) Kontrol: küçük bir metin değişikliğini push edin, birkaç dakika sonra canlı adreste görün (K4); canlıda giriş yapın, adres çubuğu yine canlı adreste kalsın (K2).
+**Planı onaylamadan önce sor:** Build değişkenleri listesinde iki `VITE_` değişkeninden başka bir şey var mı? `SERVICE`, `SECRET` geçen bir ad görürseniz durun. `VITE_SUPABASE_URL` canlıda kullanılacak doğru projeyi mi gösteriyor (K6)? `.env` dosyasını commit etmeyi öneriyor mu? (Reddedin.) Kontrol: küçük bir metin değişikliğini push edin, birkaç dakika sonra canlı adreste görün (K4); canlıda yeni bir e-postayla kayıt olun, doğrulama bağlantısı canlı adrese dönsün (K2).
 
 ### Adım 4 · MCP ile kontrol
 
 ```text
 Cloudflare Builds MCP ile son build'in durumunu getir. Başarısızsa logdaki hatayı açıkla.   ← K4
-Observability MCP ile canlı uygulamadaki son hataları getir.                                 ← K1
+Observability MCP ile canlı Worker'ın son isteklerini ve hatalarını getir.                    ← K1
 Supabase MCP ile son 10 dakikadaki hatalı API isteklerini getir.                             ← K2, K6
 ```
+
+> Uygulama yalnızca statik dosya sunduğu için Observability çoğunlukla boş döner; bu bir hata değildir. Tarayıcıdaki JavaScript hataları Cloudflare'e gitmez, konsolda (F12) görülür.
 
 > Bu adım yalnızca **okuma** adımıdır. AI bu sırada yeniden deploy etmeyi, ayar değiştirmeyi ya da SQL çalıştırmayı önerirse durun ve teknik asistana sorun.
 
@@ -163,7 +165,7 @@ SUNUM TASLAĞI · 3 dakika · Canlı adres: <https://...>
 Kod okumadan, telefona ve tarayıcıya bakarak:
 
 - [ ] **K1** Canlı adres telefonda açılıyor, harita ve veriler görünüyor
-- [ ] **K2** Canlıda giriş sonrası adres çubuğu yine canlı adreste
+- [ ] **K2** Canlıda kayıt doğrulama bağlantısı canlı adrese dönüyor, giriş çalışıyor
 - [ ] **K3** `/story` sayfası yenilenince 404 yok
 - [ ] **K4** Son push birkaç dakika içinde canlıda görünüyor
 - [ ] **K5** GitHub'daki dosya listesinde `.env` yok, AI'ın taraması temiz
@@ -191,7 +193,7 @@ Kod okumadan, telefona ve tarayıcıya bakarak:
 | Belirti | Neden | Çözüm | Kim |
 |---|---|---|---|
 | Canlıda harita boş | Build sırasında VITE_ değişkenleri yok | Build ayarlarına ekle, yeniden build | Asistan |
-| Giriş sonrası localhost | Canlı adres yönlendirme listesinde yok | URL Configuration'a ekle | Asistan |
+| Doğrulama bağlantısı ya da Google girişi localhost'a dönüyor | Site URL hâlâ localhost, canlı adres yönlendirme listesinde yok | URL Configuration'da Site URL'i canlı adres yap, listeye ekle | Asistan |
 | Yenilemede 404 | SPA ayarı eksik | not_found_handling | Asistan |
 | wrangler login açılmıyor | Tarayıcı izni ya da kurumsal ağ | API token ile giriş | Asistan / mentör |
 | AI service role key'i Cloudflare'e ya da bir `VITE_` değişkenine eklemeyi önerdi | "Canlıda izin hatası" kolay yoldan çözülmeye çalışılıyor | Reddedin; tarayıcıda yalnızca anon key bulunur, yetkiyi RLS verir | Eğitmen |

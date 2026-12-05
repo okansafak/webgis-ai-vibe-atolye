@@ -74,6 +74,6 @@ create policy "events: herkes okur" on public.events for select using (true);
 
 -- Yetkisiz erişim avı (Ders 7, tarayıcı konsolu)
 -- 1. Giriş yapmadan:   await supabase.from('locations').update({ name: 'x' }).eq('id', '<başkasının id>')
--- 2. Kendi hesabınla:  await supabase.from('locations').delete().eq('id', '<arkadaşının id>')
+-- 2. Kendi hesabınla:  await supabase.from('locations').delete().eq('id', '<arkadaşının id>').select()
 -- 3. Kendini admin yap: await supabase.from('profiles').update({ role: 'admin' }).eq('id', '<kendi id>')
 -- Beklenen: 1 ve 3 izin hatası (42501, GRANT yok); 2 boş dizi (GRANT var, RLS satırı gizler). Kayıt değişmemeli.

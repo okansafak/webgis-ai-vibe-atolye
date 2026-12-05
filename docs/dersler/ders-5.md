@@ -88,7 +88,7 @@ Zaman animasyonu ekle:
 
 > `←` ile başlayan açıklamaları promptu yapıştırırken silebilirsiniz; AI için zararsızdır.
 
-> React DevTools 'Highlight updates' ile gösterin: doğru kodda animasyonda yalnızca kaydırıcı yeniden çiziliyor.
+> React DevTools 'Highlight updates' ile gösterin: doğru kodda animasyonda yalnızca kaydırıcının bulunduğu zaman paneli yeniden çiziliyor; harita ve diğer paneller çizilmiyor.
 
 **Planı onaylamadan önce sor:** AI migration'ı ya da planını gösterdiğinde: Tarih alanı UTC olarak mı kalıyor, ekranda yerel saat mi gösterilecek? Plan her kabul kriterini karşılıyor mu? Kapsam dışı bir şey (yeni tablo, ek paket, veriyi yeniden yükleme) var mı? Varsa AI'a "bunu plandan çıkar" deyin.
 

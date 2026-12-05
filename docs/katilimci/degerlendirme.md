@@ -20,7 +20,7 @@ Bu atölyede bir proje ekibi gibi çalışıyoruz: gereksinimi sen yazarsın, ko
 | Dashboard ve mekânsal analiz | 15 | KPI'lar filtreyle birlikte değişiyor, grafik doğru, buffer mesafesi ve sonucu mantıklı |
 | Zaman serisi, 3D ve Story Map | 15 | En az üç adımlı hikâye, kod değişmeden düzenlenebilir; zaman ya da 3D kullanılmış |
 | Kimlik doğrulama ve güvenlik | 15 | Giriş çalışıyor, yetkisiz erişim testi yapılmış ve sonucu gösterilmiş, güvenlik uyarı listesi boş *(teknik kontrol mentörle birlikte yapılabilir)* |
-| Deploy ve çalışan uygulama | 10 | Canlı adres çalışıyor, girişte localhost'a dönmüyor, alt sayfalar yenilenince açılıyor |
+| Deploy ve çalışan uygulama | 10 | Canlı adres çalışıyor, onay e-postası ya da Google girişi localhost'a dönmüyor, alt sayfalar yenilenince açılıyor |
 | **Süreç** | | |
 | Gereksinim kalitesi | 10 | Her hafta bir kullanıcı hikâyesi issue'su; hikâye kim / ne / neden sorularını cevaplıyor; kabul kriterleri ekranda kontrol edilebilir; kapsam dışı ve veri varsayımları yazılmış |
 | Sonuç denetimi | 10 | PR'larda kriter kriter ✅ / ❌, ekran görüntüsü ya da GIF, dört sorunun cevabı; "AI neyi değiştirdi?" özeti; takım arkadaşlarının PR'larına yapılan denetim yorumları |

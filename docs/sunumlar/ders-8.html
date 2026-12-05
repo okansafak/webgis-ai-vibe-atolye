@@ -167,7 +167,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <table class="k">
 <tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
 <tr><td class="b">K1</td><td>Canlı adres telefonda açılıyor, veriler görünüyor</td><td>Linki telefondan aç: harita ve katmanlar ekranda</td></tr>
-<tr><td class="b">K2</td><td>Canlıda giriş çalışıyor, localhost'a dönmüyor</td><td>Giriş yap: adres çubuğu yine canlı adreste</td></tr>
+<tr><td class="b">K2</td><td>Canlıda kayıt ve giriş çalışıyor, localhost'a dönmüyor</td><td>Kayıt ol, doğrulama bağlantısına tıkla: adres çubuğu canlı adreste</td></tr>
 <tr><td class="b">K3</td><td>Alt sayfa yenilenince hata vermiyor</td><td>/story sayfasını yenile: 404 yok</td></tr>
 <tr><td class="b">K4</td><td>Her push otomatik yayına çıkıyor</td><td>Küçük bir değişikliği push et, canlıda gör</td></tr>
 <tr><td class="b">K5</td><td>Repoda gizli anahtar ve .env yok</td><td>GitHub dosya listesinde .env yok, AI taraması temiz</td></tr>
@@ -251,11 +251,11 @@ table.k td{font-size:22px;padding:10px 20px}
 <div class="head"><p class="eyebrow">Adım 2 ve Adım 4 · promptlar</p><h2>Deploy et, sonra logları oku</h2></div>
 <div class="prompt">
 <p class="c">Adım 2 · İlk deploy</p>
-<p>Depoya wrangler.jsonc ekle: assets.directory './dist', not_found_handling 'single-page-application'. <span class="kk">← K3</span></p>
-<p>Sonra wrangler ile deploy et. <span class="kk">← K1</span></p>
+<p>Depodaki wrangler.jsonc'yi kontrol et: assets.directory './dist', not_found_handling 'single-page-application'; eksikse ekle. <span class="kk">← K3</span></p>
+<p>Sonra npm run build ve wrangler deploy ile yayınla. <span class="kk">← K1</span></p>
 <p class="c">Adım 4 · MCP ile kontrol</p>
 <p>Cloudflare Builds MCP ile son build'in durumunu getir. Başarısızsa logdaki hatayı açıkla. <span class="kk">← K4</span></p>
-<p>Observability MCP ile canlı uygulamadaki son hataları getir. <span class="kk">← K1</span></p>
+<p>Observability MCP ile canlı Worker'ın son isteklerini ve hatalarını getir. <span class="kk">← K1</span></p>
 <p>Supabase MCP ile son 10 dakikadaki hatalı API isteklerini getir. <span class="kk">← K2, K6</span></p>
 </div>
 <div class="callout"><p>Adım 4 yalnızca okuma adımıdır. AI yeniden deploy, ayar değişikliği ya da SQL önerirse durun ve teknik asistana sorun.</p></div>
@@ -272,7 +272,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <div class="ck"><p><b>Gizli anahtar bulundu mu?</b> Bulunduysa deploy durur; önce anahtar koddan çıkarılır.</p></div>
 <div class="ck"><p><b>Service role key geçiyor mu?</b> SERVICE, SECRET gibi bir ad, özellikle VITE_ ile, görürseniz durun.</p></div>
 <div class="ck"><p><b>Hangi proje, hangi hesap?</b> VITE_SUPABASE_URL doğru projede mi, Cloudflare hesabı sizin mi?</p></div>
-<div class="ck"><p><b>Kapsam dışı değişiklik var mı?</b> Değişmesi beklenen tek dosya wrangler.jsonc.</p></div>
+<div class="ck"><p><b>Kapsam dışı değişiklik var mı?</b> Değişebilecek tek dosya wrangler.jsonc (çoğu zaman hiçbiri).</p></div>
 <div class="ck"><p><b>Silme var mı?</b> Dosya, dal ya da Cloudflare uygulaması silinecekse önce nedenini sorun.</p></div>
 </div>
 <div class="callout"><p>Tarayıcıda yalnızca anon key bulunur. Teknik asistan "tamam" demeden deploy edilmez.</p></div>
@@ -288,7 +288,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <div class="cols">
 <div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
 <div class="ck"><p><b>K1</b> Canlı adres telefonda açılıyor, veriler görünüyor</p></div>
-<div class="ck"><p><b>K2–K3</b> Giriş sonrası canlı adreste; /story yenilenince 404 yok</p></div>
+<div class="ck"><p><b>K2–K3</b> Doğrulama bağlantısı canlı adrese dönüyor; /story yenilenince 404 yok</p></div>
 <div class="ck"><p><b>K4</b> Son push birkaç dakikada canlıda</p></div>
 <div class="ck"><p><b>K5</b> GitHub'da .env yok, AI taraması temiz</p></div>
 <div class="ck"><p><b>K6</b> Canlıdan eklenen kayıt doğru projede</p></div>
@@ -327,7 +327,7 @@ table.k td{font-size:22px;padding:10px 20px}
 <table class="k">
 <tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
 <tr><td class="b">Canlıda harita boş</td><td>Build sırasında VITE_ değişkenleri yok</td><td>Build ayarlarına ekle, yeniden build</td><td>🛠️</td></tr>
-<tr><td class="b">Giriş sonrası localhost</td><td>Canlı adres yönlendirme listesinde yok</td><td>URL Configuration'a ekle</td><td>🛠️</td></tr>
+<tr><td class="b">Doğrulama ya da Google girişi localhost'a dönüyor</td><td>Site URL localhost, canlı adres listede yok</td><td>URL Configuration: Site URL ve listeye canlı adres</td><td>🛠️</td></tr>
 <tr><td class="b">Yenilemede 404</td><td>SPA ayarı eksik</td><td>not_found_handling</td><td>🛠️</td></tr>
 <tr><td class="b">wrangler login açılmıyor</td><td>Tarayıcı izni ya da kurumsal ağ</td><td>API token ile giriş</td><td>🛠️ / 🧑‍🏫</td></tr>
 <tr><td class="b">AI service role key'i Cloudflare'e ya da VITE_ değişkenine eklemek istedi</td><td>Canlıdaki izin hatası kolay yoldan çözülmeye çalışılıyor</td><td>Reddedin: tarayıcıda yalnızca anon key, yetkiyi RLS verir</td><td>🎤</td></tr>

@@ -143,7 +143,7 @@ Kod okumadan, ekrana bakarak:
 
 ## 🔍 Teknik kontrol · teknik asistan
 
-- [ ] Popup içeriği setText ya da React bileşeniyle mi yazılıyor?
+- [ ] Popup içeriği setText, textContent'li DOM düğümü (setDOMContent) ya da React bileşeniyle mi yazılıyor? (setHTML / innerHTML yok)
 - [ ] Olay dinleyicileri temizleniyor mu?
 - [ ] Seçim tek bir state'te mi tutuluyor?
 - [ ] Arama her tuşta sorgu atıyor mu?

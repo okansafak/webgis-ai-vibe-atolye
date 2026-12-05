@@ -12,12 +12,12 @@
 - [ ] **Supabase:** Yalnızca geliştirme projesi (MCP de buna bağlı). `events` tablosu dolu (Marmara, son 5 yıl, M ≥ 2,5). `.env` dosyası ve Project Settings → API ekranı kayıtta hiç açılmaz; görünürse kurguda bulanıklaştırılır ve anahtar yenilenir
 - [ ] Referans SQL: `sablonlar/sql/02_mvt_fonksiyonlari.sql` içindeki `event_stats`, `events_by_month`, `events_within` geliştirme projesinde kurulu
 - [ ] **Excalidraw şemaları** (yalnızca ad ve içerik; çizimi eğitmen ya da asistan hazırlar):
-    - `docs/assets/semalar/paket-4-kpi-akisi.excalidraw`: Filtre kutusu → aynı `min_mag` değeri üç yere gider: harita, KPI kartları, grafik. Yanında "tek filtre, tek gerçek" notu
+    - `docs/assets/semalar/paket-4-kpi-akisi.excalidraw`: Filtre kutusu → aynı `min_mag` değeri iki yere gider: KPI kartları ve grafik (deprem katmanı haritaya Ders 5'te gelir; kesikli üçüncü ok). Yanında "tek filtre, tek gerçek" notu
     - `docs/assets/semalar/paket-4-saymak-nerede.excalidraw`: Solda "10.000 satırı indir, tarayıcıda say" (kalın ok), sağda "veritabanında say, 3 sayı gönder" (ince ok)
     - `docs/assets/semalar/paket-4-gruplama.excalidraw`: Deprem listesi → `date_trunc('month')` huni → "ay + sayı" tablosu → çubuk grafik
     - `docs/assets/semalar/paket-4-buffer-birim.excalidraw`: Aynı nokta etrafında iki daire: "500 m = birkaç sokak" ve "500 km = Ankara'yı bile içine alır"; ortada `units: 'meters'`
     - `docs/assets/semalar/paket-4-analiz-katmani.excalidraw`: Altta pafta (gerçek veri: `events`), üstte aydınger (analiz kaynağı: buffer + vurgular), yanında "Temizle = aydıngeri at"
-    - `docs/assets/semalar/paket-4-turf-postgis.excalidraw`: İki sütun: Turf (tarayıcı, yüklü karolar, anında) ve PostGIS (veritabanı, bütün veri, `ST_DWithin` + `geography`)
+    - `docs/assets/semalar/paket-4-turf-postgis.excalidraw`: İki sütun: Turf (tarayıcı, tarayıcıya indirilen veri, anında, daire = çokgen) ve PostGIS (veritabanı, bütün veri, `ST_DWithin` + `geography`)
 - [ ] **Eğitmen–asistan 20 dk ön prova:** Her videonun demo sahnesi bir kez baştan sona; hangi dalda başlanacağı, eğitmenin "şimdi neye bakıyoruz" cümleleri ve olası hata (ör. grafik iki kez çizilmesi) konuşulur
 
 ---
@@ -62,7 +62,7 @@
 
 **Sahne 3 · [Eğitmen]**
 
-"Neden böyle bir tabloya ihtiyacımız var? Haritamızda şu anda binlerce deprem noktası var. Bir uzman için bu çok değerli, ama toplantıya on dakika ayırabilen bir yönetici için o noktalar bilgi değil, gürültü. Yönetici şunu sorar: kaç tane, en büyüğü ne kadar, son dönemde artış var mı? KPI kartı tam bu soruların cevabıdır.
+"Neden böyle bir tabloya ihtiyacımız var? Veritabanımızda yüzlerce deprem kaydı var. Bir uzman için bu çok değerli, ama toplantıya on dakika ayırabilen bir yönetici için o noktalar bilgi değil, gürültü. Yönetici şunu sorar: kaç tane, en büyüğü ne kadar, son dönemde artış var mı? KPI kartı tam bu soruların cevabıdır.
 
 Sahadan bir örnek vereyim. Kent göstergeleri raporu hazırladığımız bir projede tutanakta tek bir satır vardı: 'Mahalle bazında kişi başına yeşil alan hesaplanacak.' İki birim aynı göstergeyi ayrı ayrı hesapladı. Biri sadece parkları saydı, sonucu metrekare verdi. Diğeri refüjleri de kattı, sonucu hektar yazdı. Rapor meclise iki çelişen tabloyla gitti, karar ertelendi. Sorun hesapta değildi, tanımdaydı. O yüzden bugün her göstergeyi tanımı, kapsamı ve birimiyle yazıyoruz. Yapay zekâ da o iki birimden farksızdır: tanımı vermezseniz kendi tanımını uydurur."
 
@@ -72,7 +72,7 @@ Sahadan bir örnek vereyim. Kent göstergeleri raporu hazırladığımız bir pr
 
 Bunu veritabanında küçük bir fonksiyonla yapıyoruz. Adı `event_stats`. Uygulama bu fonksiyonu çağırır, buna teknik dilde RPC denir: 'uzaktaki bir işi çağırmak'. Sizin bilmeniz gereken şu kadar: kartın arkasında veritabanında hazır duran, sadece okuyan bir soru var.
 
-**[Eğitmen · Ekran: `paket-4-kpi-akisi` şeması]** İkinci fikir: **tek filtre, tek gerçek.** Uygulamada bir büyüklük filtresi var. Kullanıcı 'sadece 3'ün üstündeki depremleri göster' dediğinde harita değişiyor. Kartlar değişmezse ne olur? Yönetici haritada otuz nokta görür, kartta 'toplam 2.400' okur. Hangisine inanacak? İkisi de 'doğru' ama farklı soruların cevabı. Bu yüzden şemadaki gibi filtre değeri, teknik adıyla `min_mag`, aynı anda üç yere gider: haritaya, kartlara ve birazdan göreceğimiz grafiğe. K2 kabul kriteri bunu söylüyor: en küçük büyüklüğü artırınca kartlar ve grafik birlikte azalmalı.
+**[Eğitmen · Ekran: `paket-4-kpi-akisi` şeması]** İkinci fikir: **tek filtre, tek gerçek.** Uygulamada bir büyüklük filtresi var. Kullanıcı 'sadece 3 ve üstündeki depremleri göster' dediğinde ekrandaki her şey buna göre değişmeli. Kartlar değişmezse ne olur? Yönetici grafikte birkaç çubuk görür, kartta 'toplam 679' okur. Hangisine inanacak? İkisi de 'doğru' ama farklı soruların cevabı. Bu yüzden şemadaki gibi filtre değeri, teknik adıyla `min_mag`, aynı anda kartlara ve birazdan göreceğimiz grafiğe gider. Depremler Ders 5'te haritaya katman olarak geldiğinde aynı kural onlar için de geçerli olacak. K2 kabul kriteri bunu söylüyor: en küçük büyüklüğü artırınca kartlar ve grafik birlikte azalmalı.
 
 **[Eğitmen · Ekran: Prompt 4 slaytı]** Promptumuza bakalım. Birinci satır `event_stats` fonksiyonunu istiyor; yanında K1 ve K2 yazıyor. İkinci satır aylık dağılımı istiyor; onu bir sonraki videoda konuşacağız. Sonra iki kelime var: `SECURITY INVOKER` ve `STABLE`. `SECURITY INVOKER` şu demek: fonksiyon, onu çağıran kullanıcının yetkisiyle çalışır; tablonun güvenlik kuralları fonksiyonun içinde de geçerli kalır. `STABLE` ise 'bu fonksiyon sadece okur, hiçbir şeyi değiştirmez' sözüdür.
 
@@ -88,7 +88,7 @@ AI SQL'i gösterdiğinde onaylamadan önce dört soruyu sesli soruyoruz. Bir: i�
 
 **[Asistan ekranı: KPI kartı bileşeni]** Arayüz tarafında kart bileşeni veritabanından bu fonksiyonu filtre değeriyle çağırıyor; asistan `min_mag` parametresinin gönderildiği satırı gösteriyor. K2'nin teknik karşılığı bu satır.
 
-**[Asistan ekranı: tarayıcı, büyüklük filtresi 2,5 → 4]** Ve uygulamada: filtreyi kaydırıyoruz. Harita seyreliyor, üç kart da aynı anda değişiyor. Kod okumadan K1 ve K2'yi denetledik."
+**[Asistan ekranı: tarayıcı, büyüklük filtresi 2,5 → 4]** Ve uygulamada: 'En küçük büyüklük' kutusunda değeri 2,5'ten 4'e çeviriyoruz. Üç kart da aynı anda değişiyor. Kod okumadan K1 ve K2'yi denetledik."
 
 **Sahne 6 · [Eğitmen]**
 
@@ -166,7 +166,7 @@ Peki tarayıcıda gruplasak ne olurdu? Yine bütün satırları indirmek zorunda
 
 **Sahne 5 · [Asistan ekranı: SQL Editor, `select * from public.events_by_month(2.5);` · Eğitmen anlatır]**
 
-"Asistanın ekranında `lesson-4-step-2` dalı. Önce veritabanının ürettiği tabloya bakalım: solda ay, sağda sayı. Aylar sıralı geliyor; fonksiyon kendisi sıralıyor. Burada bir CBS gözüyle bir şeye daha bakıyoruz: hiç deprem olmayan bir ay olsaydı bu listede hiç görünmezdi. Grafikte o ay 'sıfır' olarak değil, 'yok' olarak kalır. Bizim verimizde Marmara'da her ay deprem olduğu için sorun çıkmıyor, ama kendi verinizle çalışırken bunu AI'a sormaya değer.
+"Asistanın ekranında `lesson-4-step-2` dalı. Önce veritabanının ürettiği tabloya bakalım: solda ay, sağda sayı. Aylar sıralı geliyor; fonksiyon kendisi sıralıyor. Burada bir CBS gözüyle bir şeye daha bakıyoruz: hiç deprem olmayan bir ay bu listede hiç görünmez. Filtre 2,5'teyken her ayda deprem var, ama 3,5'e çıkınca boş aylar oluşuyor. Grafik bunu düzeltmezse o aylar 'sıfır' olarak değil, 'yok' olarak kalır ve eksen atlar. Bizim grafik bileşenimiz boş ayları sıfır olarak ekliyor; kendi verinizle çalışırken bunu AI'a sormaya değer.
 
 **[Asistan ekranı: VS Code, grafik bileşeni]** Asistan grafik bileşenini açıyor. Okuyacağımız üç yer var: grafiğin bir kez oluşturulduğu yer, filtre değişince sadece verinin yenilenip grafiğe 'güncelle' dendiği yer ve bileşen kapanırken grafiğin yok edildiği satır. Üçü de yerinde.
 
@@ -247,17 +247,17 @@ Bu hatayı kod okumadan nasıl yakalarsınız? Çok basit, CBS gözüyle: ölçe
 
 **[Eğitmen · Ekran: Prompt 5 slaytı]** Promptumuzu satır satır kriterlerle eşleştirelim. Birinci satır: 'Analiz düğmesiyle kullanıcı haritada bir nokta seçsin' — K4. İkinci satır: 'Mesafe metre cinsinden girilsin, varsayılan 500' — yine K4. Üçüncü satır: 'turf.buffer'da units: meters kullan' — K5. Gördüğünüz gibi birimi iki kez yazdık: bir kez kullanıcı için, bir kez Turf için. Fazla değil, bilinçli. Dördüncü satır: 'Buffer'ı ayrı bir GeoJSON kaynağında yarı saydam göster' — K5 ve K7; bunun neden önemli olduğunu bir sonraki videoda konuşacağız. Beşinci satır: 'İçindeki depremleri bul, say ve vurgula' — K6. Altıncı satır: 'Temizle düğmesi analiz katmanını boşaltsın' — K7. Son satır da düzen kuralı: analiz fonksiyonları `src/analysis` klasöründe ayrı dosyalarda dursun.
 
-Altın kuralı unutmuyoruz: promptun sonuna 'Şimdilik KOD YAZMA, önce planı açıkla' ekliyoruz. Plan gelince dört soru soruyoruz. Plan K4'ten K7'ye her kriteri karşılıyor mu? Mesafenin birimi planda açıkça 'metre' diye geçiyor mu? Analiz gerçek veri tablosuna bir şey yazıyor mu? Yazmamalı. Yeni bir paket ekleniyorsa hangisi ve neden? Turf zaten beklenen paket; başka bir şey geliyorsa sebebini soruyoruz.
+Altın kuralı unutmuyoruz: promptun sonuna 'Şimdilik KOD YAZMA, önce planı açıkla' ekliyoruz. Plan gelince dört soru soruyoruz. Plan K4'ten K7'ye her kriteri karşılıyor mu? Mesafenin birimi planda açıkça 'metre' diye geçiyor mu? Analiz gerçek veri tablosuna bir şey yazıyor mu? Yazmamalı. Yeni bir paket ekleniyorsa hangisi ve neden? Turf zaten beklenen paket (modüler parçaları: `@turf/buffer`, `@turf/helpers`, `@turf/boolean-point-in-polygon`); başka bir şey geliyorsa sebebini soruyoruz.
 
 Bir soru daha bırakıyorum, cevabını bir sonraki videoda vereceğim: buffer içindeki depremleri nereden saydık? Haritada yüklü olan karolardan mı, yoksa bütün veriden mi?"
 
 **Sahne 5 · [Asistan ekranı: VS Code, `src/analysis/` klasörü · Eğitmen anlatır]**
 
-"Asistanın ekranında `lesson-4-step-3` dalı. `src/analysis` klasöründe analiz dosyaları ayrı duruyor; promptun son satırı yerine gelmiş. Asistan buffer dosyasını açıyor. Aradığımız tek satır: `turf.buffer` çağrısı ve yanında `units: 'meters'`. Orada. Teknik kontrol listesinin ilk maddesi tamam.
+"Asistanın ekranında `lesson-4-step-3` dalı. `src/analysis` klasöründe analiz dosyaları ayrı duruyor; promptun son satırı yerine gelmiş. Asistan buffer dosyasını açıyor. Aradığımız tek satır: `@turf/buffer` paketinden gelen `buffer(...)` çağrısı ve yanında `units: 'meters'`. Orada. Teknik kontrol listesinin ilk maddesi tamam.
 
-**[Asistan ekranı: tarayıcı, Analiz düğmesi → Moda'da bir noktaya tıklama, mesafe kutusu 500]** Uygulamada 'Analiz' düğmesine basıyoruz, Moda'da bir noktaya tıklıyoruz. Mesafe kutusunda varsayılan 500 yazıyor; K4 tamam. Yarı saydam bir daire çizildi. Şimdi CBS sorusu: ölçekle tutarlı mı? Daire birkaç sokak kadar, sahilden içeri doğru birkaç yüz metre. Evet, K5 tamam. Dairenin içindeki depremler vurgulandı ve sayısı panelde yazıyor; K6'nın ilk yarısı.
+**[Asistan ekranı: tarayıcı, Analiz düğmesi → Moda'da bir noktaya tıklama, mesafe kutusu 500]** Uygulamada 'Analiz' düğmesine basıyoruz, Moda'da bir noktaya tıklıyoruz. Mesafe kutusunda varsayılan 500 yazıyor; K4 tamam. Yarı saydam bir daire çizildi. Şimdi CBS sorusu: ölçekle tutarlı mı? Daire birkaç sokak kadar, sahilden içeri doğru birkaç yüz metre. Evet, K5 tamam. Panelde sayı 0: Marmara depremlerinin merkez üssü denizde, Kadıköy'ün 500 metre çevresinde deprem yok. Sıfır da doğru bir sonuçtur.
 
-**[Asistan ekranı: mesafe 2000]** Mesafeyi 2000 metreye çıkarıyoruz: daire büyüdü, sayı arttı. Mantıklı.
+**[Asistan ekranı: mesafe 25000]** Mesafeyi 25 000 metreye çıkarıyoruz: daire Adalar'ın ötesine, denize uzanıyor; içindeki depremler vurgulanıyor ve sayısı panelde yazıyor (yirmi küsur). K6'nın ilk yarısı tamam.
 
 **[Asistan ekranı: hazır ekran görüntüsü, units olmadan buffer]** Ve şimdi provada aldığımız bir görüntü: aynı kod, sadece `units` satırı silinmiş. 500 yazdık ve daire bütün Marmara'yı, Bursa'yı, Edirne'yi kaplıyor. Kod okumayı bilmeyen biri bile bu ekrana bakıp 'bu 500 metre olamaz' der. Ders sayfasındaki sık hataların ilk satırı bu: belirtisi 'buffer tüm İstanbul'u kaplıyor', nedeni 'birim verilmemiş'. Eğitmen fark eder, asistan düzeltir."
 
@@ -293,7 +293,7 @@ MapLibre GL JS: https://maplibre.org/maplibre-gl-js/docs/
 
 - [ ] Dal: `lesson-4-done` (Turf ve PostGIS sonucu yan yana)
 - [ ] Alan ve çevre satırı için: Analiz panelinde buffer'ın alanını (ha) ve çevresini (km) gösteren satır ders dallarında yoksa, asistan provada bunu ayrı bir kayıt dalına (ör. `video-4-4`) ekler; canlı ders dallarına karışmaz
-- [ ] Ekranda açık: tarayıcıda uygulama, VS Code'da analiz kaynağının tanımlandığı dosya ve Temizle fonksiyonu, Supabase SQL Editor'da `select public.events_within(29.03, 40.99, 500);`
+- [ ] Ekranda açık: tarayıcıda uygulama, VS Code'da analiz kaynağının tanımlandığı dosya ve Temizle fonksiyonu, Supabase SQL Editor'da `select public.events_within(29.03, 40.99, 25000);`
 - [ ] Şemalar: `paket-4-analiz-katmani`, `paket-4-turf-postgis`
 - [ ] Gösterilecek prompt: Ders 4 · Adım 4 metni ve "SQL'i onaylamadan önce sor" ek sorusu ("mesafe parametresi gerçekten metre mi?")
 
@@ -320,7 +320,7 @@ MapLibre GL JS: https://maplibre.org/maplibre-gl-js/docs/
 
 **Sahne 3 · [Eğitmen]**
 
-"Kağıt pafta döneminden gelenler hatırlar: paftanın üstüne aydınger koyardık. Analizi, taslağı, 'şurası olabilir mi' çizimlerini aydıngere yapardık. İş bitince aydıngeri kaldırırdık, pafta tertemiz kalırdı. Kimse paftanın kendisine kurşun kalemle tampon çizmezdi.
+"Kâğıt pafta döneminden gelenler hatırlar: paftanın üstüne aydınger koyardık. Analizi, taslağı, 'şurası olabilir mi' çizimlerini aydıngere yapardık. İş bitince aydıngeri kaldırırdık, pafta tertemiz kalırdı. Kimse paftanın kendisine kurşun kalemle tampon çizmezdi.
 
 Dijitalde bu disiplin bazen kayboluyor. Bir projede kullanıcıların analiz için çizdiği poligonlar, kolaylık olsun diye asıl parsel katmanına kaydedilmişti. Birkaç ay sonra o katmandan resmî bir rapor alındığında içinde 'deneme', 'tampon 2', 'sil bunu' adlı poligonlar vardı. Temizlemek haftalar sürdü. Bugünkü kural bu yüzden var: **analiz ayrı katmanda.**"
 
@@ -330,13 +330,13 @@ Dijitalde bu disiplin bazen kayboluyor. Bir projede kullanıcıların analiz iç
 
 Şimdi ölçümlere geçelim. Turf yalnızca buffer yapmaz; alan ve uzunluk da ölçer. Kural buffer'daki kuralın aynısı: **birimi yazın ve sonucu sağlayın.** Bir CBS uzmanı olarak sağlamanın en kolay yolu, sonucu bildiğiniz bir şekille karşılaştırmaktır. 500 metre yarıçaplı bir dairenin alanı pi çarpı yarıçapın karesidir: yaklaşık 785 bin metrekare, yani yaklaşık 78,5 hektar. Çevresi iki pi r: yaklaşık 3,14 kilometre. Ekranda buffer'ın alanı 78 hektar civarında çıkıyorsa her şey yolunda. 78 bin hektar ya da 0,08 çıkıyorsa birim karışmıştır. Alan için Turf'ün varsayılanı metrekaredir; uzunluk için varsayılanı yine kilometredir. Bu yüzden ekrandaki her sayının yanında birimi yazmalı. Ders sayfasındaki ileri görevin başarı ölçütü de bu: 'birimi ekranda yazıyor'.
 
-**[Eğitmen · Ekran: `paket-4-turf-postgis` şeması]** Ve son kavram: Turf ile PostGIS. Önceki videoda bir soru bırakmıştım: buffer içindeki depremleri nereden saydık? Turf tarayıcıda çalışır, yani sadece tarayıcının elindeki veriyi görebilir. Haritadaki depremler karolar hâlinde geldiği için tarayıcının elinde sadece yüklü karolar var. Uzaklaştığınızda ya da dairenin bir kısmı ekranın dışında kaldığında bazı depremler 'görünmez' olabilir. Sayı zoom'a göre değişir. Sık hatalar tablosunda bu satır var: 'Sayım zoom'a göre değişiyor; neden: sadece yüklü karolar sayılıyor; çözüm: PostGIS fonksiyonunu kullan.'
+**[Eğitmen · Ekran: `paket-4-turf-postgis` şeması]** Ve son kavram: Turf ile PostGIS. Önceki videoda bir soru bırakmıştım: buffer içindeki depremleri nereden saydık? Turf tarayıcıda çalışır, yani sadece tarayıcının elindeki veriyi görebilir. AI depremleri haritada yüklü karolardan sayarsa, uzaklaştığınızda ya da dairenin bir kısmı ekranın dışında kaldığında bazı depremler 'görünmez' olur ve sayı zoom'a göre değişir. Sık hatalar tablosunda bu satır var: 'Sayım zoom'a göre değişiyor; neden: sadece yüklü karolar sayılıyor.' Bizim uygulamamızda analiz için depremlerin tamamı Supabase'den bir kez indiriliyor; 679 kayıtta bu sorun değil ve K6'nın 'zoom'la değişmiyor' kısmı böyle karşılanıyor.
 
 Şemanın sağ sütunu PostGIS. Veritabanına aynı soruyu soruyoruz: 'bu noktanın 500 metre çevresinde kaç deprem var?' Fonksiyonun adı `events_within`. İçinde `ST_DWithin` kullanılıyor ve koordinatlar `geography` tipine çevriliyor. Kod bilmeyen için hatırlatma: `geography` gördüğünüz yerde mesafe metredir. Veritabanı bütün tabloya bakar; sonuç zoom'dan bağımsızdır.
 
 **[Eğitmen · Ekran: Adım 4 promptu]** Adım 4 promptu bu fonksiyonu istiyor ve uygulamada iki sayıyı yan yana gösteriyor. SQL geldiğinde 4.1'deki dört soru aynen geçerli: `DROP` ve `DELETE` yok, `SECURITY DEFINER` yok, sadece `events` okunuyor, migration kaydı var. Beşinci soru: mesafe parametresi gerçekten metre mi? İçinde `geography` geçiyorsa evet.
 
-İki sayı farklı çıkarsa paniğe gerek yok; K8 'fark açıklanabiliyor' diyor. Olası üç neden var. Bir: Turf sadece yüklü karoları saydı. İki: Turf'ün dairesi aslında çok kenarlı bir çokgendir, kenarına çok yakın bir deprem birinde içeride, diğerinde dışarıda kalabilir. Üç: tam sınırda duran noktalar. Bu farkı açıklayabilen ekip, yöneticinin güvenini kazanır. Hangi sayıyı rapora yazacağız? Bütün veriye dayanan PostGIS sayısını."
+İki sayı farklı çıkarsa paniğe gerek yok; K8 'fark açıklanabiliyor' diyor. Olası üç neden var. Bir: Turf bütün veriyi değil, sadece yüklü karoları saydı (bizim uygulamada bu yok, ama AI'ın kodunda olabilir). İki: Turf'ün dairesi aslında çok kenarlı bir çokgendir, kenarına çok yakın bir deprem birinde içeride, diğerinde dışarıda kalabilir. Üç: tam sınırda duran noktalar. Bu farkı açıklayabilen ekip, yöneticinin güvenini kazanır. Hangi sayıyı rapora yazacağız? Bütün veriye dayanan PostGIS sayısını."
 
 **Sahne 5 · [Asistan ekranı: VS Code, analiz kaynağının tanımı · Eğitmen anlatır]**
 
@@ -344,11 +344,11 @@ Dijitalde bu disiplin bazen kayboluyor. Bir projede kullanıcıların analiz iç
 
 **[Asistan ekranı: tarayıcı, Analiz → nokta → 500 m, panelde alan ve çevre]** Uygulamada Moda'da 500 metrelik bir buffer çiziyoruz. Panelde alan yaklaşık 78 hektar, çevre yaklaşık 3,1 kilometre. Hesapladığımız sağlamayla tutuyor. Ufak fark, dairenin çokgen olmasından.
 
-**[Asistan ekranı: yakınlaştır, uzaklaştır]** Şimdi K6'nın ikinci yarısı. Asistan yakınlaştırıyor, uzaklaştırıyor. Turf sayısı ve PostGIS sayısı panelde yan yana. PostGIS sayısı kıpırdamıyor. Turf sayısı çok uzaklaşınca değişebilir; işte az önce konuştuğumuz karo etkisi.
+**[Asistan ekranı: mesafe 25000, yakınlaştır, uzaklaştır]** Şimdi K6'nın ikinci yarısı. İçinde deprem olsun diye mesafeyi 25 000 metreye çıkarıyoruz. Asistan yakınlaştırıyor, uzaklaştırıyor. Turf sayısı ve PostGIS sayısı panelde yan yana; ikisi de kıpırdamıyor, çünkü ikisi de bütün veriyi sayıyor. İki sayı farklıysa nedeni az önce konuştuğumuz çokgen kenarı.
 
-**[Asistan ekranı: SQL Editor, `select public.events_within(29.03, 40.99, 500);`]** Aynı soruyu doğrudan veritabanına soruyoruz, Kadıköy merkezinden 500 metre. Tek bir sayı dönüyor. Uygulamadaki PostGIS sayısı da aynı kaynaktan geliyor.
+**[Asistan ekranı: SQL Editor, `select public.events_within(29.03, 40.99, 25000);`]** Aynı soruyu doğrudan veritabanına soruyoruz, Kadıköy merkezinden 25 kilometre. Tek bir sayı dönüyor. Uygulamadaki PostGIS sayısı da aynı kaynaktan geliyor.
 
-**[Asistan ekranı: tarayıcı, Temizle]** Ve son olarak K7: Temizle'ye basıyoruz. Daire gitti, vurgular gitti; depremler yerinde duruyor. Pafta sağlam, aydınger boş."
+**[Asistan ekranı: tarayıcı, Temizle]** Ve son olarak K7: Temizle'ye basıyoruz. Daire gitti, vurgular gitti; yeşil alanlar, KPI kartları ve tablo yerinde duruyor. Pafta sağlam, aydınger boş."
 
 **Sahne 6 · [Eğitmen]**
 

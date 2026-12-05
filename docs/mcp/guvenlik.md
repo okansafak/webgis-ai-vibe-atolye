@@ -4,7 +4,7 @@ Bu kurallar videolarda, canlı derslerde ve Pazar oturumlarında tekrar edilir.
 
 1. **Yalnızca geliştirme projesi.** Supabase MCP geliştirme ve test içindir; gerçek ya da kişisel veri içeren bir projeye bağlanmaz. Her katılımcı atölye için ayrı bir geliştirme projesi açar.
 2. **Tek projeye kısıtla.** Bağlantı adresinde `project_ref` mutlaka bulunur.
-3. **Salt okunur varsayılan.** Supabase salt okunur modu varsayılan olarak önerir. Atölyede tablo oluşturmak için yazma gerektiğinden geliştirme projesinde yazma açıktır; yayındaki projeye bağlanırken `read_only=true` kullanılır.
+3. **Salt okunur varsayılan.** Supabase salt okunur modu varsayılan olarak önerir. Atölyede tablo oluşturmak için yazma gerektiğinden geliştirme projesinde yazma açıktır. Yazma gerektirmeyen işlerde (ör. Ders 8'de log okuma) `read_only=true` tercih edilir; gerçek veri içeren bir projeye ise salt okunur modda bile bağlanılmaz (madde 1).
 4. **Otomatik onay kapalı.** AI'ın çalıştıracağı her SQL ve komut okunmadan onaylanmaz.
 5. **Prompt injection'a dikkat.** Veritabanındaki ya da bir web sayfasındaki metin AI'a talimat gibi görünebilir. Salt okunur modda bile birinci risk budur. Veriden gelen "şunu yap" cümlelerine göre işlem yapılmaz.
 6. **Service role key yok.** MCP ya da AI sohbeti üzerinden service role key paylaşılmaz; AI önerse bile reddedilir.

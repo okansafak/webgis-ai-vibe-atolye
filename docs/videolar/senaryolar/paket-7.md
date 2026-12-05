@@ -222,7 +222,7 @@ Kaynaklar: Supabase Auth https://supabase.com/docs/guides/auth · Yönlendirme a
 ### 🎬 Hazırlık
 
 - [ ] Branch: `lesson-7-step-2`; VS Code'da `supabase/migrations/` altındaki RLS migration'ı (referans: `sablonlar/sql/03_auth_rls.sql`) açık
-- [ ] AI sohbetinde Prompt 8'in daha önce alınmış çıktısı (5 maddelik mimari açıklaması ve gösterilen migration) hazır; MCP geliştirme projesine bağlı, otomatik onay kapalı
+- [ ] AI sohbetinde Prompt 8'in daha önce alınmış çıktısı (7 maddelik mimari açıklaması ve gösterilen migration) hazır; MCP geliştirme projesine bağlı, otomatik onay kapalı
 - [ ] Supabase panelinde Authentication → Policies (ya da Database → Policies) sayfası açık
 - [ ] Şemalar: `paket-7-rls.excalidraw`, `paket-7-yetki-matrisi.excalidraw`
 - [ ] AI sohbetinde hazır sorular: *"Bu migration'da SECURITY DEFINER geçen her fonksiyonu listele ve her biri için neden gerekli olduğunu sade Türkçeyle açıkla."* · *"Bir kullanıcının profiles tablosundaki kendi role sütununu değiştirmesine izin veren bir politika var mı?"*
@@ -289,8 +289,8 @@ Birincisi, **yeni kullanıcıya profil açan tetikleyici.** Yeni kullanıcı kay
 
 Bu iki fonksiyonun ortak özellikleri: tek ve dar bir iş yaparlar, dışarıdan parametre almazlar ve hangi şemada çalışacakları sabitlenmiştir, teknik adıyla 'search_path'. Bunların dışında, özellikle MVT ve istatistik fonksiyonlarında, SECURITY DEFINER görürseniz reddedersiniz. Prompt 8'in altıncı satırı bunu açıkça söylüyor: MVT fonksiyonları SECURITY INVOKER kalsın."
 
-**Sahne 5 · [Asistan ekranı: AI sohbeti, Prompt 8 ve AI'ın 5 maddelik mimari açıklaması]**
-"Canlı derste yapacağımızın kısa bir provası. Prompt 8'de AI'dan önce mimariyi beş maddede açıklamasını, sonra migration'ı hazırlayıp **göstermesini** istiyoruz; onay vermeden uygulamıyor. Beş maddeyi okuyoruz: profiller tablosu, tetikleyici, sahip sütunu, politikalar, rolün meta veriden okunmaması. Promptla eşleşiyor.
+**Sahne 5 · [Asistan ekranı: AI sohbeti, Prompt 8 ve AI'ın 7 maddelik mimari açıklaması]**
+"Canlı derste yapacağımızın kısa bir provası. Prompt 8'de AI'dan önce mimariyi yedi maddede açıklamasını, sonra migration'ı hazırlayıp **göstermesini** istiyoruz; onay vermeden uygulamıyor. Yedi maddeyi okuyoruz: profiller tablosu, tetikleyici, sahip sütunu, politikalar, rolün meta veriden okunmaması, MVT fonksiyonlarının SECURITY INVOKER kalması ve izinler (GRANT). Promptla eşleşiyor.
 
 **[Asistan ekranı: gösterilen migration, VS Code'da aynı dosya]**
 Şimdi ders sayfasındaki onay sorularını tek tek soruyoruz. Hangi proje? Geliştirme projesi. Hangi tablolar? Yalnızca profiles ve locations, bir de deprem olaylarının okuma politikası. Silme var mı? Asistan gösteriyor: yalnızca 'drop trigger if exists' var; bu tetikleyiciyi yeniden kurmak için, tablo ya da veri silmiyor. Normal. Service role key istiyor mu? Hayır. Rol nereden okunuyor? Profiles'tan; 'raw_user_meta_data' hiçbir politikada geçmiyor.

@@ -2,7 +2,7 @@
 
 > Katılımcılar, mentörler ve eğitmenler için atölye el kitabı
 
-Bu depo, OpenGIS Türkiye'nin 4 haftalık **Açık Kaynak Web GIS + AI Vibe Coding Atölyesi**'nin bütün eğitim materyalini bir arada tutar: program, rol rehberleri, 8 dersin planları ve sunumları, video senaryoları, MCP kurulumu, prompt kütüphanesi, veri setleri ve şablonlar.
+Bu depo, OpenGIS Türkiye'nin 4 haftalık **Açık Kaynak Web GIS + AI Vibe Coding Atölyesi**'nin bütün eğitim materyalini bir arada tutar: program, rol rehberleri, kurulum günü ve 8 dersin planları ve sunumları, video senaryoları, MCP kurulumu, prompt kütüphanesi, veri setleri ve şablonlar.
 
 ---
 
@@ -54,7 +54,7 @@ Bu depo, OpenGIS Türkiye'nin 4 haftalık **Açık Kaynak Web GIS + AI Vibe Codi
 ## 📁 Depo yapısı
 
 ```
-opengis-webgis-atolye/
+webgis-ai-vibe-atolye/
 ├── README.md                  # Bu dosya
 ├── mkdocs.yml                 # El kitabını web sitesi olarak yayınlamak için
 ├── CONTRIBUTING.md            # Katkı rehberi
@@ -67,8 +67,9 @@ opengis-webgis-atolye/
 │   ├── mentor/                # Mentör rehberi
 │   ├── egitmen/               # Eğitmen rehberi
 │   ├── dersler/               # 8 dersin planı + kurulum günü
-│   ├── sunumlar/              # 8 dersin HTML sunumu (tarayıcıda açılır)
+│   ├── sunumlar/              # Ders 0–8 HTML sunumları (tarayıcıda açılır)
 │   ├── videolar/              # Video üretim planı ve senaryolar
+│   ├── araclar/               # OpenCode (terminal AI asistanı) kurulumu
 │   ├── mcp/                   # Supabase ve Cloudflare MCP kurulumu ve güvenlik
 │   ├── promptlar/             # Prompt kütüphanesi
 │   ├── veri/                  # Veri setleri ve lisansları
@@ -84,7 +85,7 @@ opengis-webgis-atolye/
 
 ## 🖥️ Sunumlar
 
-8 dersin sunumları `docs/sunumlar/` klasöründe tek dosyalık HTML olarak durur. Dosyayı tarayıcıda açmanız yeterli:
+Kurulum günü (Ders 0) ve 8 dersin sunumları `docs/sunumlar/` klasöründe tek dosyalık HTML olarak durur. Dosyayı tarayıcıda açmanız yeterli:
 
 - **← →** slaytlar arasında gezinir, **N** konuşma notlarını, **F** tam ekranı açar
 - **P** ile sunumu PDF olarak kaydedebilirsiniz
@@ -104,7 +105,7 @@ pip install mkdocs-material
 mkdocs serve          # http://127.0.0.1:8000
 ```
 
-GitHub'a gönderdiğinizde `.github/workflows/docs.yml` siteyi otomatik olarak GitHub Pages'e yayınlar. Pages kaynağı **Settings → Pages → Source: `gh-pages` branch** olarak ayarlıdır; `main` dalına her push birkaç saniye içinde siteye yansır.
+GitHub'a gönderdiğinizde `.github/workflows/docs.yml` siteyi otomatik olarak GitHub Pages'e yayınlar. Pages kaynağı **Settings → Pages → Source: `gh-pages` branch** olarak ayarlıdır; `main` dalına her push, iş akışı bitince (genellikle 1–2 dakika) siteye yansır.
 
 ---
 

@@ -18,7 +18,7 @@ Kabul kriteri, işin bitip bitmediğine karar vermeni sağlayan, ekranda kontrol
 - **Gözlemlenebilir olsun:** "Harita güzel olsun" değil, "Harita açıldığında Kadıköy ekranın ortasında".
 - **Tek şey söylesin:** Her kriter tek bir kontrol. Gerekirse ikiye böl.
 - **Nasıl kontrol edileceği belli olsun:** "Tarayıcıyı daralt, harita kaybolmuyor."
-- **Veriyi de kapsasın:** "Moda Sahili doğru konumda", "Toplam park sayısı 42" gibi CBS bilginle kontrol edebileceğin bir kriter ekle.
+- **Veriyi de kapsasın:** "Moda Sahili doğru konumda", "Toplam yeşil alan sayısı 79" gibi CBS bilginle kontrol edebileceğin bir kriter ekle.
 - **Kapsam dışını da yaz:** "Henüz giriş ekranı yok" da bir kriterdir; AI'ın fazlasını yapmasını engeller.
 
 Kalıp: `K1 · <ne olmalı> · Nasıl kontrol edilir: <ne yapınca ne görürüm>`. Örnekler için ders sayfalarındaki **Gereksinim** bölümlerine bak (ör. [Ders 1](../dersler/ders-1.md)). Kriterlerini [Kullanıcı hikâyesi issue şablonu](odev-teslim.md#1-kullanici-hikayesi-issuesu) ile yaz.

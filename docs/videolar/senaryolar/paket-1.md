@@ -159,7 +159,7 @@ AI kod yazmadı, bir plan verdi: klasör yapısı ve bileşen listesi. Şimdi pl
 
 Peki listede istemediğimiz bir şey var mı? Bu örnek çalıştırmada AI 'ileride lazım olur' diyerek bir veritabanı bağlantı dosyası önermiş. Kurguda bu satırı vurguluyoruz. Kısıtta açıkça yazmıştık; asistan sohbete 'Bunu plandan çıkar, kapsam dışı' yazıyor ve AI planı güncelliyor. *(Sizin ekranınızda AI farklı bir plan üretebilir; önemli olan kriterlerle karşılaştırmaktır.)*
 
-Plan onaylanınca ikinci prompt geliyor, Prompt 1b: 'Planı onaylıyorum, şimdi Vite projesini oluşturacak komutları ve başlangıç bileşenlerini yaz.' Altında iki satır daha var: haritanın nasıl oluşturulup temizleneceği ve bir CSS dosyasının unutulmaması. Bunlara önleyici gereksinim diyoruz: teknik asistanın deneyimiyle eklenmiş, bilinen iki hatayı baştan engelleyen satırlar. Gerçek projelerde geçmiş projelerin dersleri şartnameye böyle girer. Bu promptu salı günü canlıda çalıştıracağız."
+Plan onaylanınca ikinci prompt geliyor, Prompt 1b: 'Planı onaylıyorum, şimdi Vite projesini oluşturacak komutları ve başlangıç bileşenlerini yaz.' Altında birkaç satır daha var: haritanın nasıl oluşturulup temizleneceği, bir CSS dosyasının unutulmaması ve MapLibre'nin hangi sürümünün kurulacağı. Bunlara önleyici gereksinim diyoruz: teknik asistanın deneyimiyle eklenmiş, bilinen üç hatayı baştan engelleyen satırlar. Gerçek projelerde geçmiş projelerin dersleri şartnameye böyle girer. Bu promptu salı günü canlıda çalıştıracağız."
 
 **Sahne 5 · [Eğitmen · Ekran: hata kalıbı slaytı, ardından `prompts.md`]**
 "Hata aldığınızda da bir prompt yazıyorsunuz ve onun da bir kalıbı var. 'Çalışmıyor' yazmak yerine dört satır: 'Bu hatayı alıyorum' ve hatanın tam metni; 'ne yaptım'; 'ne bekliyordum'; ve 'sadece hatanın nedenini açıkla ve en küçük düzeltmeyi öner.' Son satır önemli; yoksa AI bir hatayı düzeltirken üç dosyayı baştan yazabilir.
@@ -279,7 +279,7 @@ Kaynaklar: https://git-scm.com/doc · https://docs.github.com · https://code.vi
 ### 🎬 Hazırlık
 
 - [ ] Şema: `paket-1-react-bilesenler.excalidraw`
-- [ ] Asistan ekranında `lesson-1-done` dalı; VS Code'da dosya ağacı açık; harita bileşeni (`MapView.tsx`) sekmede hazır. Referans: el kitabındaki `sablonlar/frontend/MapView.tsx` (Ders 2'ye ait katman satırları bu dalda yoktur)
+- [ ] Asistan ekranında `lesson-1-done` dalı; VS Code'da dosya ağacı açık; harita bileşeni (`src/components/MapView.tsx`) sekmede hazır. Referans: el kitabındaki `sablonlar/frontend/MapView.tsx` (Ders 2'ye ait katman satırları bu dalda yoktur)
 - [ ] Terminalde `npm run dev` çalışır; tarayıcıda localhost ve Kadıköy haritası
 - [ ] `npm create vite@latest` komutu kayıttan önce boş bir klasörde çalıştırılmış ve kaydedilmiş (react-ts şablonu); videoda bu kayıt hızlandırılarak gösterilir
 - [ ] Temizlik fonksiyonunun etkisini göstermek için ayrı bir deneme dalı (yalnızca kayıt için, sonra silinir)

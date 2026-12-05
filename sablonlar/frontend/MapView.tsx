@@ -1,4 +1,4 @@
-// Ders 1–2 · Harita bileşeni iskeleti (referans)
+// Ders 1–3 · Harita bileşeni iskeleti (referans)
 // Kontrol: useRef, tek seferlik useEffect, temizlikte map.remove(), CSS importu, kabın yüksekliği
 import { useEffect, useRef } from 'react';
 // MapLibre 6'da varsayılan (default) dışa aktarım yok; ad alanı importu 5 ve 6'da çalışır.

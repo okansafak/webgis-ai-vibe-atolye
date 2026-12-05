@@ -146,8 +146,8 @@ Sonra iki tablodaki kayıt sayısını ve geometri SRID'ini salt okunur bir sorg
 
 ```text
 React + MapLibre uygulamamda Supabase'deki locations_mvt fonksiyonunu vektör katmanı olarak göster.
-- maplibregl.addProtocol ile 'supabase-mvt://{z}/{x}/{y}' biçiminde özel bir protokol tanımla.
-- Tile'ı fetch ile /rest/v1/rpc/locations_mvt adresinden al; apikey ve Authorization başlıklarını ekle,
+- maplibregl.addProtocol ile 'supabase-mvt://locations_mvt/{z}/{x}/{y}' biçiminde özel bir protokol tanımla.
+- Tile'ı fetch ile /rest/v1/rpc/locations_mvt adresinden al; apikey başlığını ekle (Authorization yalnızca giriş yapmış kullanıcının JWT'siyle, Ders 7'de),
   'Accept: application/json' iste; dönen hex metnini (\x1a...) ArrayBuffer'a çevir; boş yanıtta boş karo döndür.
 - URL ve anon key'i import.meta.env.VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY'den oku.
 - Katmanı kategoriye göre renklendirilmiş circle katmanı olarak ekle.                               ← K5
@@ -210,7 +210,7 @@ Kod okumadan, ekrana ve Supabase paneline bakarak:
 | Katman boş, istek 406 (PGRST107) | PostgREST bytea RPC'de `application/octet-stream` kabul etmiyor | `Accept: application/json`; hex yanıtı ArrayBuffer'a çevir | Asistan |
 | Katman boş, istekler 200 | Hex yanıt çözülmeden MapLibre'ye verilmiş | `\x` önekini atıp hex'i ArrayBuffer'a çevir (`supabaseMvt.ts`) | Asistan |
 | 401 / 403 | apikey başlığı eksik | Başlıkları kontrol et | Asistan |
-| Noktalar Afrika açıklarında | Enlem/boylam ters | Seed'de boylam, enlem sırası | Eğitmen fark eder / asistan düzeltir |
+| Noktalar Kadıköy yerine Suudi Arabistan'da | Enlem/boylam ters | Seed'de boylam, enlem sırası | Eğitmen fark eder / asistan düzeltir |
 | MCP araçları görünmüyor | Bağlantı onaylanmamış | MCP'yi yeniden yetkilendir | Asistan / mentör |
 | AI service role key istiyor | İzin hatasını en kestirme yoldan çözmeye çalışıyor | Reddedin; anon key ve tablo kuralları yeterli | Eğitmen |
 | AI SQL'i göstermeden uyguladı | Prompttaki "UYGULAMADAN ÖNCE GÖSTER" satırı silinmiş ya da göz ardı edilmiş | "Dur, önce SQL'i göster" deyin; uygulananı `supabase/migrations` ile kontrol ettirin | Eğitmen |
@@ -222,7 +222,7 @@ Kod okumadan, ekrana ve Supabase paneline bakarak:
 **Kendi tema verin haritada**
 
 1. Verini MCP ile Supabase'e yükle
-2. En az iki katman ve bir kategorik filtre
+2. En az iki katman (katman panelinden açılıp kapanan) ve kategoriye göre renklendirme
 3. Takım arkadaşının PR'ını incele
 
 > İpucu: Verini yüklemeden önce koordinat sistemini (SRID) öğren ve kullanıcı hikâyene yaz. Bugünkü sahadan vakayı hatırlayın.

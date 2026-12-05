@@ -110,7 +110,7 @@ Service role key frontend'de kesinlikle kullanılmasın.                        
 
 **Planı onaylamadan önce sor:** Eğitmen bu soruları AI'ın gösterdiği migration üzerinde sesli okur, teknik asistan "tamam" demeden onay verilmez. Bkz. [MCP güvenliği](../mcp/guvenlik.md).
 
-- **Hangi proje, hangi tablolar?** Bağlı olunan proje atölyenin geliştirme projesi mi? Değişen tablolar yalnızca `profiles` ve `locations` mı?
+- **Hangi proje, hangi tablolar?** Bağlı olunan proje atölyenin geliştirme projesi mi? Değişen tablolar yalnızca `profiles` ve `locations` mı (bir de `events` için okuma politikası)?
 - **Silme var mı?** `DROP` ya da `DELETE` geçiyor mu? Geçiyorsa neyi sildiğini AI'a sorun. (Tetikleyiciyi yeniden kurmak için `drop trigger if exists` normaldir; tablo ya da veri silen bir satır normal değildir.)
 - **`SECURITY DEFINER` var mı?** Varsa gerekçesini sorun. Yeni kullanıcıda profil açan tetikleyicide ve admin kontrolünde bilinçli olabilir; MVT fonksiyonlarında **olmamalı**.
 - **Service role key istiyor ya da kullanıyor mu?** Evet ise durun, reddedin.
@@ -221,7 +221,7 @@ Kod okumadan, ekrana ve iki tarayıcı penceresine bakarak:
 |---|---|---|---|
 | RLS sonrası harita boş | Okuma politikası yok | select için okuma politikası | Asistan |
 | Yeni kayıt eklenemiyor | owner_id gönderilmiyor | default auth.uid() | Asistan |
-| Kullanıcı kendini admin yapıyor | Güncelleme politikası role'ü kapsıyor | role güncellemesini admine aç | Asistan |
+| Kullanıcı kendini admin yapıyor | Güncelleme politikası role'ü kapsıyor | profiles'taki kullanıcı güncelleme politikasını ve UPDATE iznini kaldır; roller yalnızca Supabase panelinden atanır | Asistan |
 | Profil satırı oluşmuyor | Trigger hatalı | MCP ile loglara bak | Asistan |
 | AI "izin hatasını çözmek için" bir fonksiyona `SECURITY DEFINER` önerdi | Kolay yol: RLS'i atlamak | Onaylamayın, gerekçe sorun; MVT fonksiyonları `SECURITY INVOKER` kalır | Eğitmen |
 | AI service role key istedi ya da frontend'e koymayı önerdi | Yetki sorununu tam yetkili anahtarla geçiştirme | Reddedin; tarayıcıda yalnızca anon key bulunur | Eğitmen |

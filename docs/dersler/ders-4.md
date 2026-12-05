@@ -25,7 +25,7 @@ Bugün Sprint 2'nin ikinci günü: **yönetici için dashboard ve analiz.** Spri
 
 | Gösterge | Tanım | Birim |
 |---|---|---|
-| Toplam deprem | Seçili en küçük büyüklüğün üstündeki deprem sayısı | adet |
+| Toplam deprem | Seçili en küçük büyüklük ve üstündeki deprem sayısı | adet |
 | En büyük büyüklük | Bu depremler içindeki en büyük büyüklük | büyüklük (magnitude) |
 | Son 30 gün | Son 30 günde olan deprem sayısı | adet |
 | Buffer mesafesi | Seçilen noktadan yarıçap | **metre** (varsayılan 500) |
@@ -40,7 +40,7 @@ Bugün Sprint 2'nin ikinci günü: **yönetici için dashboard ve analiz.** Spri
 | K4 | "Analiz" düğmesiyle haritada nokta seçiliyor, mesafe metre olarak giriliyor | Kutuda varsayılan 500 yazıyor |
 | K5 | Buffer yarı saydam ve yarıçapı ölçekle tutarlı | 500 m birkaç sokak kadar; ilçeyi ya da İstanbul'u kaplamıyor |
 | K6 | Buffer içindeki depremler sayılıyor ve vurgulanıyor | Sayı ekranda; yakınlaşıp uzaklaşınca değişmiyor |
-| K7 | "Temizle" düğmesi analizi kaldırıyor, gerçek veri yerinde kalıyor | Temizle'ye bas: daire gider, depremler durur |
+| K7 | "Temizle" düğmesi analizi kaldırıyor, gerçek veri yerinde kalıyor | Temizle'ye bas: daire ve vurgular gider; yeşil alanlar, KPI'lar ve tablo yerinde |
 | K8 | Turf ve PostGIS sonucu yan yana | İki sayı aynı ya da fark açıklanabiliyor |
 
 ## ⏱️ Ders akışı
@@ -136,6 +136,10 @@ Chart.js ile depremlerin aylara göre dağılımını gösteren bir çubuk grafi
 
 **Planı onaylamadan önce sor:** Veri `events_by_month` fonksiyonundan mı geliyor, yoksa bütün depremler tarayıcıya indirilip orada mı sayılıyor? (İkincisi olmamalı.) Filtre değişince grafik yeniden mi yaratılıyor, güncelleniyor mu? Chart.js dışında yeni bir paket ekleniyor mu? Kontrol: çubukların toplamı "Toplam deprem" kartıyla aynı olmalı.
 
+### Adım 3 · Buffer
+
+Bu adımın promptu yukarıdaki [Ana prompt · Prompt 5](#ana-prompt-prompt-5). Önce planı isteyin, plan sorularını sorun, sonra kodu onaylayın.
+
 ### Adım 4 · PostGIS ile karşılaştırma
 
 ```text
@@ -162,8 +166,8 @@ Kod okumadan, ekrana bakarak:
 - [ ] **K3** Aylar sırayla; çubukların kabaca toplamı "Toplam deprem" kartıyla tutuyor
 - [ ] **K4** "Analiz" ile bir nokta seçiliyor, mesafe kutusunda 500 yazıyor
 - [ ] **K5** Buffer yarıçapı ölçekle tutarlı mı? 500 m birkaç sokak kadardır; daire bütün ilçeyi ya da İstanbul'u kaplıyorsa birim yanlış
-- [ ] **K6** Buffer içindeki deprem sayısı ekranda; yakınlaşıp uzaklaşınca **değişmiyor**
-- [ ] **K7** "Temizle" sonrası daire gidiyor, depremler yerinde
+- [ ] **K6** Buffer içindeki deprem sayısı ekranda; yakınlaşıp uzaklaşınca **değişmiyor**. Not: depremler denizde olduğu için Kadıköy'de 500 m içinde sayı 0 çıkar, bu doğru bir sonuçtur; vurguyu görmek için mesafeyi 25 000 m yapın
+- [ ] **K7** "Temizle" sonrası daire ve vurgular gidiyor; yeşil alanlar, KPI'lar ve tablo yerinde
 - [ ] **K8** Turf ve PostGIS sayıları yan yana; fark varsa nedeni söylenebiliyor
 - [ ] AI'ın "neyi değiştirdin" cevabında kapsam dışı bir şey yok
 
@@ -190,7 +194,7 @@ Kod okumadan, ekrana bakarak:
 | Buffer tüm İstanbul'u kaplıyor (sanki metre değil kilometre ya da derece) | units verilmemiş | { units: 'meters' } | Eğitmen fark eder, asistan çözer |
 | Canvas is already in use | Grafik yok edilmeden yaratılıyor | chart.destroy() ya da güncelleme | Asistan |
 | KPI'lar filtreyle değişmiyor | Filtre parametresi gönderilmiyor | RPC'ye min_mag ekle | Eğitmen fark eder, asistan çözer |
-| Sayım zoom'a göre değişiyor | Sadece yüklü tile'lar sayılıyor | PostGIS fonksiyonunu kullan | Eğitmen fark eder, asistan çözer |
+| Sayım zoom'a göre değişiyor | Sadece yüklü tile'lar sayılıyor | Depremleri Supabase'den tümüyle al ya da PostGIS fonksiyonunu kullan | Eğitmen fark eder, asistan çözer |
 | Grafikteki çubukların toplamı "Toplam deprem" kartıyla tutmuyor | Grafik ve kart farklı filtre değeriyle çağrılıyor | AI'a iki sayıyı ve ekran görüntüsünü verip "ikisi aynı filtreyi kullansın" deyin | Eğitmen |
 | AI izin hatası için `SECURITY DEFINER` öneriyor | RLS'i aşmak en kısa yol gibi görünüyor | Reddedin, hatayı teknik asistana gösterin | Eğitmen / asistan |
 

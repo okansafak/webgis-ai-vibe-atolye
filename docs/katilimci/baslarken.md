@@ -37,10 +37,10 @@ Grup karışık: kimimiz kod yazıyor, kimimiz hiç yazmadı. Bu yüzden her der
 
 | Araç | Kontrol komutu | Beklenen |
 |---|---|---|
-| [Node.js LTS](https://nodejs.org) | `node -v` | v20 veya üzeri |
+| [Node.js LTS](https://nodejs.org) | `node -v` | v22 veya üzeri (en az 20.19; Vite 8 bunu ister) |
 | npm | `npm -v` | sürüm numarası |
 | [Git](https://git-scm.com) | `git --version` | sürüm numarası |
-| [VS Code](https://code.visualstudio.com) | — | ESLint, Prettier, GitLens eklentileri |
+| [VS Code](https://code.visualstudio.com) | — | Oxc (oxlint), Prettier, GitLens eklentileri |
 | [OpenCode](../araclar/opencode.md) *(terminal AI asistanı)* | `opencode` | Tam ekran arayüz açılıyor |
 | Docker Desktop *(isteğe bağlı)* | `docker run hello-world` | "Hello from Docker!" |
 
