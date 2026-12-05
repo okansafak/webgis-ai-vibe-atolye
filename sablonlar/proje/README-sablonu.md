@@ -8,6 +8,8 @@
 
 ![Ekran görüntüsü](docs/ekran.png)
 
+<!-- Ders 1'den sonra uygulamanın ekran görüntüsünü docs/ekran.png olarak ekleyin. Dosya henüz yoksa README'de kırık resim görünür; bu satırı o zaman silebilirsiniz. -->
+
 ## Problem
 
 <Kim, hangi sorunu yaşıyor? Bu uygulama olmadan bugün nasıl çözülüyor? 2–3 cümle.>

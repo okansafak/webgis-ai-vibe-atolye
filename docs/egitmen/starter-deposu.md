@@ -4,9 +4,9 @@ Katılımcıların fork'layacağı başlangıç deposu. Bu el kitabından ayrı 
 
 ## Yayın kontrolü (her dönem başı)
 
-> **Durum (4 Aralık 2026):** depo [`okansafak/web-gis-vibe-starter`](https://github.com/okansafak/web-gis-vibe-starter) olarak oluşturuldu, **gizli**. Herkese açınca Ders 0'daki uyarıyı kaldırın.
+> **Durum (5 Aralık 2026):** depo [`okansafak/web-gis-vibe-starter`](https://github.com/okansafak/web-gis-vibe-starter) **herkese açık**; `main` dalı anonim olarak klonlanabiliyor, fork açık. Atölye katılımı açık, sertifika yalnızca atölyeyi başarıyla bitirenlere verilir.
 
-- [ ] Depo herkese açık ve `main` dalı klonlanabiliyor *(şu an gizli: Settings → General → Danger Zone → Change visibility → Public)*
+- [x] Depo herkese açık ve `main` dalı klonlanabiliyor *(5 Aralık 2026: public; anonim klon ve fork doğrulandı)*
 - [x] `lesson-N-step-K`, `lesson-N-done` ve `week-1` – `week-4` dalları listeleniyor (47 dal)
 - [x] `data/seed.sql` temiz bir yerel Supabase'de hatasız çalışıyor (79 yeşil alan, 679 deprem)
 - [x] `data/locations.geojson`, `data/events.geojson`, `public/data/moda_buildings.geojson` yerinde
