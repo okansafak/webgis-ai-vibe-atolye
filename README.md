@@ -95,12 +95,16 @@ opengis-webgis-atolye/
 
 ## 🌐 El kitabını web sitesi olarak açmak
 
+**Canlı site:** https://okansafak.github.io/webgis-ai-vibe-atolye/
+
+Yerelde çalıştırmak için:
+
 ```bash
 pip install mkdocs-material
 mkdocs serve          # http://127.0.0.1:8000
 ```
 
-GitHub'a gönderdiğinizde `.github/workflows/docs.yml` siteyi otomatik olarak GitHub Pages'e yayınlar. Depo ayarlarında **Settings → Pages → Source: `gh-pages` branch** seçilmelidir.
+GitHub'a gönderdiğinizde `.github/workflows/docs.yml` siteyi otomatik olarak GitHub Pages'e yayınlar. Pages kaynağı **Settings → Pages → Source: `gh-pages` branch** olarak ayarlıdır; `main` dalına her push birkaç saniye içinde siteye yansır.
 
 ---
 
