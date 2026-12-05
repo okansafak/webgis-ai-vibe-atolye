@@ -1,6 +1,6 @@
-# 🧭 Kod bilmeyen eğitmen için rehber
+# 🧭 Eğitmen rehberi: dersi proje yöneticisi olarak yürütmek
 
-> Bu atölyenin ana eğitmeni kod yazmak zorunda değildir. Eğitmenin işi, yıllarca CBS projelerinde zaten yaptığı iştir: **ne istendiğini netleştirmek, işi parçalara bölmek ve teslim edileni denetlemek.** Kodu AI yazar, teknik asistan yanınızdadır.
+> Bu atölyede ana eğitmen dersi **proje yöneticisi ve ürün sahibi** olarak yürütür. İşi, yıllarca CBS projelerinde zaten yaptığı iştir: **ne istendiğini netleştirmek, işi parçalara bölmek ve teslim edileni denetlemek.** Kodu AI yazar, teknik tarafı teknik asistan yürütür; eğitmenin kod yazması gerekmez.
 
 ---
 
@@ -55,7 +55,7 @@ Her ders sayfasında ana promptun yanında **kullanıcı hikâyesi ve kabul krit
 3. Promptu gösterin ve hangi satırın hangi kritere karşılık geldiğini işaret edin.
 4. Ancak bundan sonra çalıştırın.
 
-> **Altın kural:** Önce plan, sonra kod. Her büyük adımın ilk promptu *"Şimdilik KOD YAZMA, önce planı açıkla"* ile biter. Planı okuyup onaylamak tam bir proje yöneticisi işidir; kod bilmeyi gerektirmez.
+> **Altın kural:** Önce plan, sonra kod. Her büyük adımın ilk promptu *"Şimdilik KOD YAZMA, önce planı açıkla"* ile biter. Planı okuyup onaylamak tam bir proje yöneticisi işidir; kod yazmayı gerektirmez.
 
 ---
 
@@ -72,7 +72,7 @@ Dördü de olumluysa adım kabul edilir ve commit edilir. Ders sayfalarındaki *
 
 ---
 
-## Kod bilmeden fark edilen kırmızı bayraklar
+## Kod okumadan fark edilen kırmızı bayraklar { #kirmizi-bayraklar }
 
 AI'ın cevabında bunlardan birini görürseniz durun ve teknik asistana sorun:
 

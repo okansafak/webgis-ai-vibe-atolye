@@ -113,7 +113,7 @@ Kaynaklar: https://maplibre.org · https://supabase.com/docs
 - [ ] Şema: `paket-1-prompt-5-parca.excalidraw`
 - [ ] Asistan ekranında `main` dalı açık, AI sohbeti boş
 - [ ] Gösterilecek promptlar: Prompt 1a (ders sayfasından aynen), plan çıktısı alındıktan sonra Prompt 1b metni yalnızca gösterilir, çalıştırılmaz
-- [ ] Hata kalıbı slaytı (kod bilmeyen eğitmen rehberindeki "Bu hatayı alıyorum…" bloğu)
+- [ ] Hata kalıbı slaytı (eğitmen rehberindeki "Bu hatayı alıyorum…" bloğu)
 - [ ] Starter deposundaki `prompts.md` dosyası
 
 ### 🗺️ Sahne akışı

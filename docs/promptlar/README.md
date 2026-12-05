@@ -5,7 +5,7 @@
 
 ## Prompt = gereksinim belgesi
 
-İyi bir promptun beş parçası, proje yönetiminde zaten yazdığınız belgelerin karşılığıdır. Ayrıntılar: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+İyi bir promptun beş parçası, proje yönetiminde zaten yazdığınız belgelerin karşılığıdır. Ayrıntılar: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 | Promptun parçası | Proje dilinde | Örnek |
 |---|---|---|
@@ -130,7 +130,7 @@ RLS'i olmayan tablo, setHTML ile basılan kullanıcı verisi.
 
 ## Kod okumadan denetim kalıpları
 
-Kod bilmeyenler için yazıldı. Hepsi [sonuç denetiminin dört sorusuna](../egitmen/kod-bilmeyen-egitmen.md#kod-okumadan-denetim-dort-soru) hizmet eder ve hiçbiri kod değiştirtmez.
+Kod bilmeyenler için yazıldı. Hepsi [sonuç denetiminin dört sorusuna](../egitmen/egitmen-rehberi.md#kod-okumadan-denetim-dort-soru) hizmet eder ve hiçbiri kod değiştirtmez.
 
 **Planı kabul kriterleriyle karşılaştır** *(plan onayından önce)*
 
@@ -169,7 +169,7 @@ Bu SQL'i çalıştırmadan önce açıkla:
 4. Güvenliği etkiliyor mu? (RLS, SECURITY DEFINER, yetkiler)
 ```
 
-> Cevapta `DROP`, `DELETE`, `SECURITY DEFINER` ya da "geri alınamaz" geçiyorsa onaylamadan önce teknik asistana sorun. Bkz. [Kod bilmeyen eğitmen için: kırmızı bayraklar](../egitmen/kod-bilmeyen-egitmen.md).
+> Cevapta `DROP`, `DELETE`, `SECURITY DEFINER` ya da "geri alınamaz" geçiyorsa onaylamadan önce teknik asistana sorun. Bkz. [Eğitmen rehberi: kırmızı bayraklar](../egitmen/egitmen-rehberi.md#kirmizi-bayraklar).
 
 **Sonuç denetimini benimle yap**
 

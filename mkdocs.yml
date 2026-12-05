@@ -3,6 +3,10 @@ site_description: Katılımcılar, mentörler ve eğitmenler için atölye el ki
 repo_url: https://github.com/okansafak/webgis-ai-vibe-atolye
 docs_dir: docs
 strict: true
+validation:
+  anchors: warn
+hooks:
+  - hooks/turkce_slug.py
 theme:
   name: material
   language: tr
@@ -52,7 +56,7 @@ nav:
       - Kod inceleme: mentor/kod-inceleme.md
       - Tanınma: mentor/taninma.md
   - Eğitmen:
-      - Kod bilmeyen eğitmen için: egitmen/kod-bilmeyen-egitmen.md
+      - Eğitmen rehberi: egitmen/egitmen-rehberi.md
       - Ders öncesi: egitmen/ders-oncesi.md
       - Starter deposu: egitmen/starter-deposu.md
   - Dersler:

@@ -13,7 +13,7 @@ Her zaman **önce sonuç denetimi** yapılır. Kabul kriterleri ekranda karşıl
 
 ## ✅ 1. Sonuç denetimi (ekran üzerinden)
 
-PR açıklamasındaki kullanıcı hikâyesini ve kabul kriterlerini aç, uygulamayı çalıştır ya da önizleme adresine git. [Dört soru](../egitmen/kod-bilmeyen-egitmen.md#kod-okumadan-denetim-dort-soru):
+PR açıklamasındaki kullanıcı hikâyesini ve kabul kriterlerini aç, uygulamayı çalıştır ya da önizleme adresine git. [Dört soru](../egitmen/egitmen-rehberi.md#kod-okumadan-denetim-dort-soru):
 
 - [ ] **Ne istedik?** PR açıklamasında kullanıcı hikâyesi ve kabul kriterleri (K1, K2, …) yazılı
 - [ ] **Ne görüyoruz?** Her kriter tarayıcıda denendi: tıklandı, filtrelendi, yakınlaştırıldı; karşılanmayan kriter not edildi

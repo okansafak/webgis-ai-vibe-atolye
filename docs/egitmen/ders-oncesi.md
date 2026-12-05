@@ -1,6 +1,6 @@
 # 🎤 Eğitmen rehberi: ders öncesi ve ders içi
 
-> Ana eğitmen kod yazmak zorunda değildir. Dersi proje yöneticisi rolündeki eğitmen ile **teknik asistan** birlikte yürütür. Rolleri ve kod okumadan denetimi anlatan rehber: [Kod bilmeyen eğitmen için](kod-bilmeyen-egitmen.md)
+> Ana eğitmen kod yazmak zorunda değildir. Dersi proje yöneticisi rolündeki eğitmen ile **teknik asistan** birlikte yürütür. Rolleri ve kod okumadan denetimi anlatan rehber: [Eğitmen rehberi](egitmen-rehberi.md)
 
 ## Dersin yapısı
 
@@ -17,7 +17,7 @@
 - [ ] Starter deposunda her adımın hazır hali var: `lesson-N-step-K` ve `lesson-N-done`
 - [ ] Ders dosyasındaki promptlar kopyalanmaya hazır, sunum açık
 - [ ] Kullanıcı hikâyesi ve kabul kriterleri (K1, K2, …) slaytta ya da ayrı bir sekmede okunmaya hazır
-- [ ] Sahadan vaka metni hazır ([şablon](kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu))
+- [ ] Sahadan vaka metni hazır ([şablon](egitmen-rehberi.md#sahadan-vaka-kutusu))
 - [ ] Ekran: yazı boyutu büyük, bildirimler kapalı, anahtar görünebilecek sekmeler kapalı
 - [ ] Mentör yardımcıları sohbette, yardım kanalı açık
 
@@ -58,7 +58,7 @@ Canlı demo **3 dakikadan uzun** takılırsa hatayı çözmeye uğraşma: `git c
 **İlkeler**
 
 - Promptu **sesli oku**, sonra çalıştır. Önce plan, sonra kod.
-- AI'ın önerdiği SQL'i ve planı **onaylamadan önce birlikte oku**. Bu, dersin asıl öğrettiği beceri. Kod okumak gerekmiyorsa bile kırmızı bayraklara bak ([Kod bilmeyen eğitmen için](kod-bilmeyen-egitmen.md) sayfasındaki liste).
+- AI'ın önerdiği SQL'i ve planı **onaylamadan önce birlikte oku**. Bu, dersin asıl öğrettiği beceri. Kod okumak gerekmiyorsa bile kırmızı bayraklara bak ([Eğitmen rehberi](egitmen-rehberi.md) sayfasındaki liste).
 - Her adımın sonunda AI'a *"Bu adımda hangi dosyalara dokundun?"* diye sor; teknik asistan diff'e kısa bir bakış atar.
 - Bir hata çıktığında hatayı AI'a nasıl verdiğini göster: hata metni + ne yaptın + ne bekliyordun.
 - Adım, kabul kriterleri ekranda karşılanınca commit edilir.

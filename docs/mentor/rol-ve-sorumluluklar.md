@@ -4,7 +4,7 @@ Mentörler önceki OpenGIS Türkiye atölyelerinin mezunlarıdır. Her 15–20 k
 
 > Örnek: 40 katılımcı → 2 grup → 2 grup mentörü + 4 yardımcı
 
-> **Ana eğitmen kod yazmayabilir.** Canlı dersleri, 10 yılı aşkın CBS proje deneyimi olan bir proje yöneticisi yürütür: gereksinimi netleştirir, AI'ın planını onaylar, sonucu dört soruyla denetler. Kodun teknik tarafı teknik asistan ve mentörlerdedir. Mentörlerin görevi eğitmenin yerine geçmek değil, bu iş bölümünü tamamlamaktır: eğitmen "ne istedik, ne görüyoruz?" diye sorar, mentör "teknik olarak sağlam mı?" diye bakar. Ayrıntı: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> **Ana eğitmen kod yazmayabilir.** Canlı dersleri, 10 yılı aşkın CBS proje deneyimi olan bir proje yöneticisi yürütür: gereksinimi netleştirir, AI'ın planını onaylar, sonucu dört soruyla denetler. Kodun teknik tarafı teknik asistan ve mentörlerdedir. Mentörlerin görevi eğitmenin yerine geçmek değil, bu iş bölümünü tamamlamaktır: eğitmen "ne istedik, ne görüyoruz?" diye sorar, mentör "teknik olarak sağlam mı?" diye bakar. Ayrıntı: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ## Roller
 
@@ -12,7 +12,7 @@ Mentörler önceki OpenGIS Türkiye atölyelerinin mezunlarıdır. Her 15–20 k
 |---|---|---|---|---|
 | **Grup mentörü** | Önceki atölyede Teknik Lider veya Veritabanı & Kod rolünü üstlenmiş, İleri seviye mezunlar | Grup başına 1 | Pazar oturumunu yönetir, ödevleri onaylar, final jürisinde yer alır | 1,5 sa oturum + 1,5 sa inceleme |
 | **Mentör yardımcısı** | Web Harita, Kartografik Tasarım, Veri Temizleme gibi rollerdeki Orta seviye mezunlar | Grup başına 2 | Canlı derste sohbetten destek verir, PR'lara ilk yorumu yazar, Pazar kliniğini yürütür | 3 sa canlı + 1,5 sa |
-| **Teknik asistan** | Teknik prova ekibinden ya da grup mentörlerinden, canlı derste sakin kalabilen İleri seviye bir mezun | Her canlı derste 1 | Ana eğitmenin yanında canlı derste teknik kısmı yürütür: hataları okur, gerektiğinde ekran paylaşımını devralır, B planı dalına geçer. Ayrıntı: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md) | 1,5 sa canlı + 30 dk prova |
+| **Teknik asistan** | Teknik prova ekibinden ya da grup mentörlerinden, canlı derste sakin kalabilen İleri seviye bir mezun | Her canlı derste 1 | Ana eğitmenin yanında canlı derste teknik kısmı yürütür: hataları okur, gerektiğinde ekran paylaşımını devralır, B planı dalına geçer. Ayrıntı: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md) | 1,5 sa canlı + 30 dk prova |
 | **Vitrin konuğu** | Projesini tamamlamış herhangi bir mezun | Her Pazar 1 | 10 dakikada gerçek bir proje ve çözdüğü bir sorunu anlatır | Tek seferlik ~2 sa |
 | **Teknik prova ekibi** | İleri seviye 2–3 mezun | 2–3 | Her canlı dersi bir hafta önce adım adım dener, starter deposunun branch'lerini test eder | 2 sa |
 | **Prompt küratörü** | Dokümantasyon rolündeki bir mezun | 1 | Katılımcı promptlarını toplar, etiketler, [prompt kütüphanesine](../promptlar/README.md) ekler | 1 sa |

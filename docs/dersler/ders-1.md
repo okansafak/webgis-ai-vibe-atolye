@@ -1,7 +1,7 @@
 # Ders 1 · Proje iskeleti ve ilk harita
 
 > Hafta 1 · Salı · 20:30–22:00 · Video ön hazırlık: [Paket 1](../videolar/README.md) · Sunum: [ders-1.html](../sunumlar/ders-1.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -53,7 +53,7 @@ Katman paneli, arama alanı ve detay paneli şimdilik boş. GitHub'da ilk commit
     **Ne oldu?** Yüklenici üç ay sonra masaüstü bir görüntüleyici teslim etti. Belediye ise vatandaşın telefondan kullanacağı bir uygulama bekliyordu. Kabul toplantısı ikinci bir ihaleyle sonuçlandı.
     **Ders:** Belirsiz gereksinim, AI ile çalışırken de aynı sonucu verir: AI boşlukları kendi tahminiyle doldurur. Bugünkü promptta "responsive" ve "henüz veritabanı bağlama" satırları tam bu yüzden var.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 

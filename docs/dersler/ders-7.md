@@ -1,7 +1,7 @@
 # Ders 7 · Auth, RLS ve yetkisiz erişim avı
 
 > Hafta 4 · Salı · 20:30–22:00 · Video ön hazırlık: [Paket 7](../videolar/README.md) · Sunum: [ders-7.html](../sunumlar/ders-7.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -70,7 +70,7 @@ Google ile girişi eğitmen kendi demo projesinde önceden kurar ve sadece göst
     **Ne oldu?** Giriş vardı ama yetki yoktu: giriş yapan her kullanıcı her kaydı düzenleyip silebiliyordu. Bir stajyer test yaptığını sanarken bir mahallenin bütün verisini sildi. Yedekten dönmek iki gün sürdü, saha ekibi o mahalleyi yeniden dolaştı.
     **Ders:** Kimlik (giriş) ile yetki (ne yapabilir?) ayrı gereksinimlerdir. Yetki matrisini kodlamadan önce yazın ve sonucu en az iki farklı kullanıcıyla test edin. Bugünkü K4 ve yetkisiz erişim avı tam bu yüzden var.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 

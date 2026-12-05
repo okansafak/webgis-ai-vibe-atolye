@@ -30,7 +30,7 @@ Demo bir kabul testidir, sunum değil. Takım şu sırayı izler:
 3. **Veriyi doğrula:** Bildiğimiz bir yer doğru konumda mı, sayılar mantıklı mı, atıf görünüyor mu?
 4. **AI neyi değiştirdi?** PR'da kullanılan prompt ve değişen dosyaların kısa özeti.
 
-Bu adımlar [Sonuç denetiminin dört sorusudur](../egitmen/kod-bilmeyen-egitmen.md#kod-okumadan-denetim-dort-soru). Kod okumayı gerektirmez; kod bilmeyen takım üyesi de demoyu yürütebilir, hatta yürütmelidir.
+Bu adımlar [Sonuç denetiminin dört sorusudur](../egitmen/egitmen-rehberi.md#kod-okumadan-denetim-dort-soru). Kod okumayı gerektirmez; kod bilmeyen takım üyesi de demoyu yürütebilir, hatta yürütmelidir.
 
 ## Kabul kararı
 

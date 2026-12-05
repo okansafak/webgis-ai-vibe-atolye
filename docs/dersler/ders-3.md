@@ -1,7 +1,7 @@
 # Ders 3 · Etkileşim, filtre ve öznitelik tablosu
 
 > Hafta 2 · Salı · 20:30–22:00 · Video ön hazırlık: [Paket 3](../videolar/README.md) · Sunum: [ders-3.html](../sunumlar/ders-3.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -55,7 +55,7 @@ Popup ve detay paneli, hover vurgusu, kategori filtresi, sıralanabilir tablo ve
     **Ne oldu?** Kabul toplantısında düğmeye basıldı, dosya indi, madde onaylandı. Bir hafta sonra müdürlükten telefon geldi: Excel'de açılan dosyada "Şişli", "Üsküdar", "Ağaç" gibi bütün Türkçe karakterler anlamsız işaretlere dönmüştü. Kabul testini son kullanıcı değil, yüklenici ekip kendi bilgisayarında yapmıştı. Düzeltme yeni bir sürüm ve ek bir kabul turu demekti.
     **Ders:** "Dışa aktarılabilir" yetmez; kabul kriterine **"Excel'de Türkçe karakterlerle doğru açılıyor"** yazılır ve son kullanıcının bilgisayarında denenir. Bugünkü K8 ve Adım 4'teki "UTF-8 BOM" satırı tam bu yüzden var.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 

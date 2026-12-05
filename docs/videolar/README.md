@@ -4,7 +4,7 @@
 
 ## Kim neyi kaydeder? { #kim-neyi-kaydeder }
 
-Ana eğitmen kod yazmaz; videolarda da yazmaz. Videolar, canlı dersteki iş bölümünün aynısıyla hazırlanır ([Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)).
+Ana eğitmen kod yazmaz; videolarda da yazmaz. Videolar, canlı dersteki iş bölümünün aynısıyla hazırlanır ([Eğitmen rehberi](../egitmen/egitmen-rehberi.md)).
 
 | Bölüm | 🎤 Ana eğitmen | 🛠️ Teknik asistan |
 |---|---|---|

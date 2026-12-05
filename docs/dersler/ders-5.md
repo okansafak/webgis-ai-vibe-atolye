@@ -1,7 +1,7 @@
 # Ders 5 · Zaman filtresi ve animasyon
 
 > Hafta 3 · Salı · 20:30–22:00 · Video ön hazırlık: [Paket 5](../videolar/README.md) · Sunum: [ders-5.html](../sunumlar/ders-5.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -54,7 +54,7 @@ Veri yeniden indirilmeden filtrelenir, animasyon akıcıdır ve Pause'da tamamen
     **Ne oldu?** Kayıtların bir kısmı yerel saatle, bir kısmı UTC ile tutulmuştu. Gece yarısına yakın olaylar bir önceki ya da sonraki güne düştü; ay sonu raporundaki sayılar sahadaki ekiplerin bildikleriyle uyuşmadı. Rapor geri çekildi, veri baştan temizlendi.
     **Ders:** Zaman dilimini ve tarih biçimini gereksinime yazın ("veri UTC saklanır, ekranda Türkiye saati gösterilir"). Teslim alırken tarihini bildiğiniz bir olayı kontrol edin. Bugünkü K7 tam bu yüzden var.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 

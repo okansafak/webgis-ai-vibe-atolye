@@ -2,7 +2,7 @@
 
 Önceki atölye ağırlıklı olarak PostGIS, GeoServer ve OpenLayers üzerine kuruluydu. Bu atölyede React, Supabase, MapLibre ve MCP kullanılıyor. Hazırlık süreci bu farkı kapatmak için tasarlandı.
 
-Bir fark daha var: bu atölyenin **ana eğitmeni kod yazmayabilir.** Ders, bir proje ekibinin sprinti gibi yürür: eğitmen proje yöneticisidir, AI yazılım ekibidir, teknik asistan ve mentörler teknik liderliği üstlenir. Mentörlerin bu iş bölümünü baştan bilmesi gerekir. Önce okuyun: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+Bir fark daha var: bu atölyenin **ana eğitmeni kod yazmayabilir.** Ders, bir proje ekibinin sprinti gibi yürür: eğitmen proje yöneticisidir, AI yazılım ekibidir, teknik asistan ve mentörler teknik liderliği üstlenir. Mentörlerin bu iş bölümünü baştan bilmesi gerekir. Önce okuyun: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 | Ne zaman | Adım |
 |---|---|

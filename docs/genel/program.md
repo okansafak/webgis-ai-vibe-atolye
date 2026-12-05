@@ -14,7 +14,7 @@ Program, video ve canlı dersi birleştiren hibrit bir bootcamp modelini izler:
 
 Her hafta bir **sprinttir**: katılımcılar Kadıköy Kent Platformu'nu geliştiren bir proje ekibidir, Pazar oturumu **sprint demosu ve kabul toplantısıdır**. Ayrıntılar: [Proje modeli](proje-modeli.md)
 
-> **Canlı dersi kim yürütür?** Ana eğitmen, CBS projelerinde deneyimli bir proje yöneticisidir ve kod yazmaz: gereksinimi okur, AI'ın planını onaylar, sonucu denetler. Yanındaki **teknik asistan** terminali ve konsolu izler, kod sorunlarını canlı çözer. Bkz. [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> **Canlı dersi kim yürütür?** Ana eğitmen, CBS projelerinde deneyimli bir proje yöneticisidir ve kod yazmaz: gereksinimi okur, AI'ın planını onaylar, sonucu denetler. Yanındaki **teknik asistan** terminali ve konsolu izler, kod sorunlarını canlı çözer. Bkz. [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ## Süre dağılımı
 

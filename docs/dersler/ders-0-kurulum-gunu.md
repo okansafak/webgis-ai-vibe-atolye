@@ -1,7 +1,7 @@
 # Ders 0 · Kurulum günü
 
 > Hafta 0 · Pazar 20:30–22:30 · Yürüten: mentörler · Video: Paket 0 · Sunum: [ders-0.html](../sunumlar/ders-0.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -55,7 +55,7 @@ Bugün **Sprint 0**: proje ortamının kurulması. Henüz harita yok, kod yok. B
     **Ne oldu?** Sunucu hesapları, VPN erişimi ve veritabanı yetkileri üç ayrı birimin onayını bekledi. Kimse bunun sahibi değildi. Ekip ilk iki haftayı kurulum ve izin beklemekle geçirdi, ilk demo ertelendi ve proje takvimi baştan kaydı.
     **Ders:** Ortam hazırlığı da bir teslimattır: bir kontrol listesi, bir sahibi ve bir son tarihi olur. Bugünkü kontrol listesi tam bu yüzden var ve bu yüzden Salı dersine kurulumu bitmemiş kimse girmiyor.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 🎬 Paket 0 videoları (adımlarla eşleşme)
 

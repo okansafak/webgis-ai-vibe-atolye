@@ -12,7 +12,7 @@ Bu depo, OpenGIS Türkiye'nin 4 haftalık **Açık Kaynak Web GIS + AI Vibe Codi
 |---|---|---|
 | 🎓 **Katılımcı** | [Başlarken](docs/katilimci/baslarken.md) | [Haftalık akış](docs/katilimci/haftalik-akis.md) · [Ödev teslimi](docs/katilimci/odev-teslim.md) |
 | 🧑‍🏫 **Mentör / mentör yardımcısı** | [Rol ve sorumluluklar](docs/mentor/rol-ve-sorumluluklar.md) | [Pazar oturumu](docs/mentor/pazar-oturumu.md) · [Kod inceleme](docs/mentor/kod-inceleme.md) |
-| 🎤 **Ana eğitmen** | [Kod bilmeyen eğitmen için](docs/egitmen/kod-bilmeyen-egitmen.md) | [Ders öncesi kontrol](docs/egitmen/ders-oncesi.md) · [Dersler](docs/dersler/README.md) · [Sunumlar](docs/sunumlar/index.html) |
+| 🎤 **Ana eğitmen** | [Eğitmen rehberi](docs/egitmen/egitmen-rehberi.md) | [Ders öncesi kontrol](docs/egitmen/ders-oncesi.md) · [Dersler](docs/dersler/README.md) · [Sunumlar](docs/sunumlar/index.html) |
 
 ---
 

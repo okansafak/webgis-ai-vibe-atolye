@@ -1,7 +1,7 @@
 # 📚 Dersler
 
 > Her ders 90 dakikadır: açılış ve kapanışta toplam 20–30 dakika slayt, arada 60–70 dakika canlı gösterim ve birlikte kodlama (dersin dakika dakika akışı ders dosyasındadır). Konu anlatımı videodadır, canlı derste tekrarlanmaz.
-> Dersi **ana eğitmen** (proje yöneticisi rolünde) ve **teknik asistan** birlikte yürütür. Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Dersi **ana eğitmen** (proje yöneticisi rolünde) ve **teknik asistan** birlikte yürütür. Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ## Proje hikâyesi: Kadıköy Kent Platformu
 

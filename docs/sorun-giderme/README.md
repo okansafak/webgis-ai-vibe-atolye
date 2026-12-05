@@ -20,7 +20,7 @@ Hatayı sizin çözmeniz gerekmiyor; akışı yönetmeniz yeterli.
 
 3. **3 dakika kuralı.** Üç dakikada çözülmediyse B planını ilan edin: teknik asistan hazır dala geçer, hata Pazar kliniğine kalır.
 
-Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi doğru kişiye verin. Ayrıntı: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md), "Hata çıktığında" bölümü.
+Aşağıdaki tablolarda belirti tanıdıksa "Kim çözer?" sütununa bakıp işi doğru kişiye verin. Ayrıntı: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md), "Hata çıktığında" bölümü.
 
 ## Kurulum
 

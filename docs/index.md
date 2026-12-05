@@ -22,7 +22,7 @@ Katılımcılar, Kadıköy Belediyesi için **Kadıköy Kent Platformu**'nu geli
 |---|---|
 | 🎓 Katılımcı | [Başlarken](katilimci/baslarken.md) → [Haftalık akış](katilimci/haftalik-akis.md) |
 | 🧑‍🏫 Mentör | [Roller](mentor/rol-ve-sorumluluklar.md) → [Pazar oturumu](mentor/pazar-oturumu.md) |
-| 🎤 Eğitmen | [Kod bilmeyen eğitmen için](egitmen/kod-bilmeyen-egitmen.md) → [Ders öncesi](egitmen/ders-oncesi.md) → [Dersler](dersler/README.md) · [Sunumlar](sunumlar/index.html) |
+| 🎤 Eğitmen | [Eğitmen rehberi](egitmen/egitmen-rehberi.md) → [Ders öncesi](egitmen/ders-oncesi.md) → [Dersler](dersler/README.md) · [Sunumlar](sunumlar/index.html) |
 
 **Canlı oturumlar:** Salı ve Perşembe 20:30–22:00 · Pazar mentör oturumu 20:30–22:00
 **Model:** önce video, sonra canlı uygulama · ortak tema, bireysel proje

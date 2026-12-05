@@ -1,7 +1,7 @@
 # Ders 8 · Deploy ve final hazırlığı
 
 > Hafta 4 · Perşembe · 20:30–22:00 · Video ön hazırlık: [Paket 8](../videolar/README.md) · Sunum: [ders-8.html](../sunumlar/ders-8.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -54,7 +54,7 @@ GitHub'a her push yayına çıkar, giriş canlıda da çalışır, hatalar MCP i
     **Ne oldu?** Test ortamının adresi ve anahtarı uygulamanın içinde unutulmuştu. Canlı sistem ilk gün bütün başvuruları test veritabanına yazdı; aynı test veritabanı gece rutin olarak sıfırlanıyordu. Kayıtların bir kısmı vatandaşlara yeniden girdirildi.
     **Ders:** Canlıya geçiş bir kontrol listesiyle yapılır. Adres ve anahtarlar koda değil ortam değişkenlerine yazılır, gizli anahtar asla repoya girmez ve ilk iş canlıdan bir kayıt girip doğru yere düştüğü kontrol edilir. Bugünkü Prompt 9a ile K5 ve K6 tam bu yüzden var.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 

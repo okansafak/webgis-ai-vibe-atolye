@@ -1,7 +1,7 @@
 # Ders 6 · 3D ve Story Map
 
 > Hafta 3 · Perşembe · 20:30–22:00 · Video ön hazırlık: [Paket 6](../videolar/README.md) · Sunum: [ders-6.html](../sunumlar/ders-6.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -61,7 +61,7 @@ Starter deposunda `public/data/moda_buildings.geojson` (Overture'dan küçük bi
     **Ne oldu?** Eksik binalar için ekip "kat sayısı × 3 m" varsayımı yapmış ama bunu hiçbir yere yazmamıştı. Meclis sunumunda bir üye, bildiği bir binanın neden olduğundan alçak göründüğünü sordu. Salonda kimse yüksekliklerin nereden geldiğini açıklayamadı, modelin tamamına güven sarsıldı.
     **Ders:** Varsayımları ve veri kaynağını uygulamada ve README'de görünür yazın; hikâyede atıf verin. Bugünkü yükseklik ifadesi aynı varsayımı kullanıyor, fark şu: biz onu açıkça yazıyoruz.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 

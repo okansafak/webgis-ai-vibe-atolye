@@ -1,7 +1,7 @@
 # Ders 4 · Dashboard ve buffer analizi
 
 > Hafta 2 · Perşembe · 20:30–22:00 · Video ön hazırlık: [Paket 4](../videolar/README.md) · Sunum: [ders-4.html](../sunumlar/ders-4.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -64,7 +64,7 @@ Bugün Sprint 2'nin ikinci günü: **yönetici için dashboard ve analiz.** Spri
     **Ne oldu?** İki birim aynı göstergeyi ayrı ayrı hesapladı. Biri yalnızca parkları, mahalle nüfusuna bölüp m² verdi. Diğeri refüjleri de saydı, sonucu hektar olarak yazdı ve mahalle sınırına 500 birimlik bir tampon ekledi; birimin metre mi kilometre mi olduğu hiçbir yerde yazmıyordu. Rapor meclise iki çelişen tabloyla gitti, sayılar yeniden hesaplanana kadar karar ertelendi.
     **Ders:** Bir gösterge gereksinimde **tanımı, kapsamı ve birimiyle** yazılır: neyi sayıyoruz, neye bölüyoruz, sonuç hangi birimde? Mesafe varsa birimi (metre / km) açıkça söylenir. Bugünkü "Gösterge tanımları" tablosu ve Prompt 5'teki `units: 'meters'` satırı tam bu yüzden var.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 

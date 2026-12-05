@@ -1,7 +1,7 @@
 # Ders 2 · Supabase, MCP ve MVT katmanı
 
 > Hafta 1 · Perşembe · 20:30–22:00 · Video ön hazırlık: [Paket 2](../videolar/README.md) · Sunum: [ders-2.html](../sunumlar/ders-2.html)
-> Eğitmen rehberi: [Kod bilmeyen eğitmen için](../egitmen/kod-bilmeyen-egitmen.md)
+> Eğitmen rehberi: [Eğitmen rehberi](../egitmen/egitmen-rehberi.md)
 
 ---
 
@@ -59,7 +59,7 @@ Kurulum gününde herkesin Supabase geliştirme projesi açılmış ve MCP bağl
     **Ne oldu?** Veri eski bir yerel projeksiyondaydı, ama dosyadaki tanım eksikti ve WGS84 sanılarak yüklendi. Katmanlar altlık haritaya göre 100–200 metre kaymış göründü. İlk fark eden saha ekibi oldu; veri yeniden dönüştürüldü, iki hafta kaybedildi.
     **Ders:** Koordinat sistemi (SRID) bir gereksinimdir, şartnameye yazılır. Bugünkü promptta `geometry(Point, 4326)` satırı ve "SRID'i kontrol et" adımı tam bu yüzden var. MCP'nin önerdiği SQL'i onaylamadan önce geometri tipine ve SRID'e bakın, sonra bildiğiniz bir yerin haritada doğru konumda olduğunu doğrulayın.
 
-> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/kod-bilmeyen-egitmen.md#sahadan-vaka-kutusu)
+> Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: [Sahadan vaka kutusu](../egitmen/egitmen-rehberi.md#sahadan-vaka-kutusu)
 
 ## 💡 Videolardan dört fikir (özet slaytı)
 
