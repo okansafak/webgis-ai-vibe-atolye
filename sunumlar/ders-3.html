@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders 3 · Etkileşim, filtre ve öznitelik tablosu · OpenGIS Türkiye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1f1a17;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#deck section{position:absolute;inset:0;box-sizing:border-box;display:none;overflow:hidden}
+#deck section.active{display:flex}
+section aside{display:none}
+section{background:#FFFCFA;color:#2B2522;font-family:'Poppins',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px}
+section.cover{padding:128px;align-items:center;justify-content:center;gap:24px}
+section.orange{background:#F29100;color:#2A1A05;padding:128px;justify-content:center;gap:40px}
+section.cream{background:#FFF6E8}
+.arc{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.logo{position:absolute;right:96px;top:48px;width:128px;height:121px;object-fit:contain}
+.logo-big{width:244px;height:230px;object-fit:contain}
+.foot{position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#7A6F6A}
+.pg{position:absolute;right:44px;bottom:56px;width:80px;font-size:28px;font-weight:700;color:#2A1A05;text-align:right}
+.head{display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#A85700}
+.orange .eyebrow{color:#2A1A05;font-weight:700;letter-spacing:4px}
+.cover .eyebrow{text-align:center;letter-spacing:4px}
+h1{font-size:112px;font-weight:800;font-style:italic;line-height:1.05;text-align:center;color:#2B2522;margin:0}
+h2{font-size:64px;font-weight:700;line-height:1.1;color:#2B2522;margin:0}
+.orange h2{font-size:80px;font-weight:800;color:#2A1A05;max-width:1450px}
+h3{font-size:28px;font-weight:700;line-height:1.25;color:#2B2522;margin:0}
+p{font-size:24px;line-height:1.45;margin:0;color:#574D48}
+.subtitle{font-size:44px;font-weight:600;font-style:italic;text-align:center;color:#2B2522;max-width:1500px}
+.small{font-size:28px;text-align:center;color:#574D48}
+.orange p.lead{font-size:34px;color:#2A1A05;max-width:1300px}
+.row{display:flex;gap:20px;flex:1}
+.tcard{flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:28px 20px}
+.tcard h3{font-size:24px}
+.tcard .num{font-size:48px;font-weight:800;line-height:1;color:#CF7300}
+.tcard .min{font-size:22px;font-weight:700;color:#157A07}
+.tcard.live{border-top-color:#1EBE0A}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:1px solid #F1E2CC;border-radius:16px;padding:32px 36px}
+.card h3{font-size:32px}
+.card p{font-size:26px}
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:96px 1fr 220px;align-items:baseline;padding:16px 0;border-top:2px solid #F1E2CC}
+.step .n{font-size:44px;font-weight:800;color:#CF7300}
+.step .st{display:flex;flex-direction:column;gap:4px}
+.step .t{font-size:32px;font-weight:700;color:#2B2522}
+.step .d{font-size:24px;color:#574D48}
+.step .tag{font-size:22px;font-weight:700;color:#157A07;text-align:right}
+.prompt{background:#2B2522;border-radius:20px;padding:40px 48px;display:flex;flex-direction:column;gap:6px}
+.prompt p{font-family:ui-monospace,Consolas,monospace;font-size:24px;line-height:1.45;color:#FFF6E8}
+.prompt p.c{color:#F7A630}
+.note{font-size:26px;color:#3F3733}
+.checklist{display:flex;flex-direction:column;gap:16px}
+.ck{display:flex;gap:24px;align-items:baseline;border-left:6px solid #F29100;padding:8px 28px;background:#FFFFFF;border-radius:0 12px 12px 0}
+.ck p{font-size:28px;color:#2B2522}
+.ck.g{border-left-color:#1EBE0A}
+.callout{display:flex;gap:28px;align-items:center;background:#FFFFFF;border:2px solid #1EBE0A;border-radius:24px;padding:32px 44px}
+.callout p{font-size:32px;font-weight:600;line-height:1.35;color:#2B2522}
+table{border-collapse:collapse;width:100%;background:#FFFFFF;border-radius:16px}
+th{font-size:24px;font-weight:700;text-align:left;padding:16px 24px;background:#F29100;color:#2A1A05}
+td{font-size:24px;line-height:1.4;padding:16px 24px;border-bottom:1px solid #F1E2CC;color:#3F3733;vertical-align:top}
+td.b{font-weight:600;color:#2B2522}
+.hw{display:flex;flex-direction:column;gap:20px}
+.hwi{display:flex;gap:24px;align-items:baseline}
+.hwi .n{font-size:40px;font-weight:800;color:#CF7300;width:56px}
+.hwi p{font-size:34px;color:#2B2522}
+.meta{font-size:26px;font-weight:600;color:#157A07}
+
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
+#hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:none}
+  #deck{position:static;transform:none!important}
+  #deck section{display:flex!important;position:relative;width:1920px;height:1080px;page-break-after:always}
+  #notes,#hud{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="deck">
+<section id="cover" class="cover" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
+<img class="logo-big" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="eyebrow">Hafta 2 · Salı · 20:30–22:00 · Sprint 2</p>
+<h1>Ders 3</h1>
+<p class="subtitle">Etkileşim, filtre ve öznitelik tablosu</p>
+<p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
+<aside>Geçen hafta haritayı veriye bağladık. Bu akşam haritayla konuşmayı öğreniyoruz. Sprint 2 başlıyor: kullanıcı etkileşimi sprinti.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 2, ilk gün</p><h2>Kullanıcı etkileşimi</h2></div>
+<p class="note">İlk sprint kapandı: harita açılıyor, veri Supabase'den geliyor. Belediyenin ilk geri bildirimi net: <i>"Haritada noktaları görüyoruz ama üzerlerine tıklayınca hiçbir şey olmuyor."</i> Bugün kullanıcının veriyle konuşmasını sağlıyoruz: tıklamak, aramak, filtrelemek ve aynı veriyi tablo olarak görüp Excel'e almak.</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: gereksinimi yazar, planı onaylar, sonucu denetler</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: planı ve kodu üretir</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Teknik asistan</h3><p>Teknik lider: hataları okur, gerekirse ekranı devralır</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri ve test kullanıcıları: kendi deponuzda yürütür, ekranda denersiniz</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: tıklanan, aranan, süzülen bir harita ve onunla aynı seçimi paylaşan tablo.</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">02</p>
+<aside>Belediyenin geri bildirimini sesli okuyun: bu cümle Sprint 2'nin gereksinimi. "Bugün kullanıcının gözüyle test edeceğiz; kabul testini son kullanıcı yapar."</aside>
+</section>
+
+<section id="akis" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Bu akşam</p><h2>Dersin akışı</h2></div>
+<div class="row">
+<div class="tcard"><p class="num">01</p><p class="min">00–07 dk</p><h3>Hafta 1'den örnekler</h3><p class="who">🎤 İki kullanıcı hikâyesi · 🛠️ Kalan sorunları not eder</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">07–12 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard"><p class="num">03</p><p class="min">12–18 dk</p><h3>Paket 3 özeti</h3><p class="who">🎤 Dört fikir</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">18–35 dk</p><h3>Click, hover, popup</h3><p class="who">🎤 Planı okur, K1–K3 · 🛠️ Konsol</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">35–50 dk</p><h3>Arama ve filtre</h3><p class="who">🎤 Türkçe harfle arama, K4–K5 · 🛠️ Filtre hataları</p></div>
+<div class="tcard live"><p class="num">06</p><p class="min">50–70 dk</p><h3>Öznitelik tablosu</h3><p class="who">🎤 "Aynı şeyi mi gösteriyor?" K6–K7 · 🛠️ Sorgu ve seçim</p></div>
+<div class="tcard live"><p class="num">07</p><p class="min">70–80 dk</p><h3>CSV dışa aktarma</h3><p class="who">🎤 Excel'de açtırır, K8 · 🛠️ Bozuk karakter</p></div>
+<div class="tcard"><p class="num">08</p><p class="min">80–90 dk</p><h3>Perşembe'ye hazırlık</h3><p class="who">🎤 K1–K8 sayımı, ödev · 🛠️ Takılanlar mentörlere</p></div>
+</div>
+<p class="note">Turuncu: slayt · Yeşil: canlı uygulama · Mor: sahadan vaka. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. 🎤 sizin, 🛠️ teknik asistanın görevi. Bu derste her canlı adım belirli kabul kriterlerine bağlı; adım bitince o kriterleri hemen denetletin.</aside>
+</section>
+
+<section id="cikis" class="orange" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#FFF6E8" stroke-width="2"/><circle cx="1760" cy="980" r="250" fill="#F7A630"/></svg>
+<p class="eyebrow">Bugünün çıkışı</p>
+<h2>Tıkla, ara, filtrele; tablo ve harita aynı seçimi paylaşıyor.</h2>
+<p class="lead">Popup ve detay paneli, hover vurgusu, kategori filtresi, sıralanabilir tablo ve Excel'de doğru açılan CSV.</p>
+<aside>Dersin sonunda herkesin ekranında ne olacağını net söyleyin. Çıkış kriteri karşılanmadıysa Pazar kliniğine not düşülür.</aside>
+</section>
+
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir park ve bahçeler müdürlüğü çalışanı olarak</b>, haritada bir yeşil alana tıklayıp bilgilerini görmek, adına göre aramak, kategoriye göre süzmek ve aynı listeyi tablo olarak Excel'e alabilmek istiyorum, <b>böylece</b> vatandaş taleplerine ve aylık raporlara haritayla tablo arasında gidip gelmeden cevap verebilirim.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1–K3</td><td>Tıklayınca popup ve dolu detay paneli; hover vurgusu</td><td>Bildiğin bir parka tıkla: ad doğru, panel dolu</td></tr>
+<tr><td class="b">K4</td><td>Arama ada göre süzüyor, Türkçe harfte şaşırmıyor</td><td>"çamlık" ve "ÇAMLIK" aynı sonucu veriyor</td></tr>
+<tr><td class="b">K5</td><td>Kategori kutuları haritayı ve tabloyu birlikte süzüyor</td><td>Kategoriyi kapat: ikisinden de kayboluyor</td></tr>
+<tr><td class="b">K6</td><td>Tablo açılıp kapanıyor, sıralanıyor, sayfalı</td><td>Başlığa tıkla, sıra değişiyor; sayfada 50 satır</td></tr>
+<tr><td class="b">K7</td><td>Tablo ve harita aynı seçimi paylaşıyor</td><td>Satıra tıkla, harita oraya uçuyor; tersi de</td></tr>
+<tr><td class="b">K8</td><td>CSV Excel'de doğru açılıyor</td><td>ğ, ş, ı, İ bozulmamış; satır sayısı filtreyle aynı</td></tr>
+</table>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. Slaytta K1, K2 ve K3 tek satırda birleştirildi; ayrıntılar ders dokümanında. "Dersin sonunda neyi kontrol edeceğiz?" sorusunun cevabı bu tablo.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Tablo teslim edildi"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir büyükşehir belediyesi için envanter yönetim uygulaması (2010'ların sonu).</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>Şartnamede: "Öznitelik tablosu Excel'e aktarılabilmelidir."</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>Kabulde dosya indi, madde onaylandı. Bir hafta sonra müdürlük aradı: Excel'de "Şişli", "Üsküdar" gibi bütün Türkçe karakterler bozuktu. Testi son kullanıcı değil yüklenici yapmıştı.</p></div>
+<div class="card hl"><h3>Ders</h3><p>"Dışa aktarılabilir" yetmez; kritere "Excel'de Türkçe karakterlerle doğru açılıyor" yazılır ve son kullanıcının bilgisayarında denenir. K8 ve "UTF-8 BOM" satırı bu yüzden var.</p></div>
+</div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">06</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Sonunda bağlayın: "Bugün CSV'yi kendi Excel'inizde açacaksınız; kabul testini son kullanıcı yapar." Şablon: Eğitmen rehberi.</aside>
+</section>
+
+<section id="ozet" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Paket 3 · videolardan</p><h2>Dört fikir</h2></div>
+<div class="grid2">
+<div class="card"><h3>Harita ve tablo aynı seçimi paylaşır</h3><p>Seçili nesne tek bir yerde tutulur, ikisi de oradan okur; asla farklı şey göstermezler.</p></div>
+<div class="card"><h3>Veriden gelen metin kod gibi çalışmamalı</h3><p>Popup metni veritabanından gelir; içine gizlenmiş kod çalışmamalı. Teknik: setHTML değil setText.</p></div>
+<div class="card"><h3>Hover = feature-state <span class="tn">teknik not</span></h3><p>Katmanı yeniden çizmeden tek nesneyi vurgula.</p></div>
+<div class="card"><h3>Filtre ifadeleri <span class="tn">teknik not</span></h3><p>Bir operatör ve argümanları: match, in, all.</p></div>
+</div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">07</p>
+<aside>İlk iki kartı siz anlatın ve bir soruyla sınayın: "Tablo bir şey, harita başka şey gösterirse ne olur?" "Teknik not" kartlarını teknik asistan birer cümleyle açıklayabilir.</aside>
+</section>
+
+<section id="adimlar" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Canlı uygulama</p><h2>Bugün birlikte</h2></div>
+<div class="steps">
+<div class="step"><p class="n">1</p><div class="st"><p class="t">Click, hover, popup</p><p class="d">Önce plan, sonra kod. Popup setText ile, detay paneli dolu (K1–K3)</p></div><p class="tag">18–35 dk</p></div>
+<div class="step"><p class="n">2</p><div class="st"><p class="t">Arama ve filtre</p><p class="d">setFilter + 300 ms debounce (K4–K5)</p></div><p class="tag">35–50 dk</p></div>
+<div class="step"><p class="n">3</p><div class="st"><p class="t">Öznitelik tablosu</p><p class="d">Sayfalı, sıralanabilir, flyTo ile senkron (K6–K7)</p></div><p class="tag">50–70 dk</p></div>
+<div class="step"><p class="n">4</p><div class="st"><p class="t">CSV</p><p class="d">UTF-8 BOM ile Türkçe karakterler doğru (K8)</p></div><p class="tag">70–80 dk</p></div>
+</div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">08</p>
+<aside>Her adımdan sonra ✅/❌ kontrolü ve o adımın kriterleri. Her adımın sonunda AI'a "Hangi dosyaları değiştirdin? İstemediğim bir şey ekledin mi?" diye sorun. 3 dakikadan uzun takılırsanız teknik asistan lesson-3-step-K dalına geçer.</aside>
+</section>
+
+<section id="prompt" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Ana prompt · Adım 1</p><h2>Etkileşim</h2></div>
+<div class="prompt">
+<p>locations katmanına etkileşim ekle:</p>
+<p>- Tıklayınca ad ve kategoriyi gösteren bir popup aç. <span class="kk">← K1</span></p>
+<p>  İçeriği setHTML ile DEĞİL, setText ya da React bileşeniyle yaz.</p>
+<p>- Tıklanan nesnenin tüm alanlarını sağdaki detay panelinde göster. <span class="kk">← K2</span></p>
+<p>- Hover'da nesneyi feature-state ile vurgula; imleci pointer yap. <span class="kk">← K3</span></p>
+<p>- Olay dinleyicilerini bileşen kapanınca kaldır.</p>
+<p class="c">Altın kural: önce plan</p>
+<p>Şimdilik KOD YAZMA, önce planı açıkla.</p>
+</div>
+<p class="note">İşaretsiz satırlar teknik asistanın deneyimiyle eklenmiş önleyici gereksinimler (güvenlik ve bellek sızıntısı). Tartışma: filtre haritada mı, veritabanında mı? Az veride harita, büyük veride MVT fonksiyonu.</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">09</p>
+<aside>Her satırın hangi kabul kriterine karşılık geldiğini sesli eşleştirin. İşaretsiz iki satırı siz istemediniz ama teknik asistan ekledi: bunu "ekipteki uzmanın önleyici gereksinimi" diye anlatın. Tam metin ders dokümanında; katılımcılara sohbetten de gönderin.</aside>
+</section>
+
+<section id="prompt2" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Adım 2–4 · promptlar</p><h2>Filtre, tablo, CSV</h2></div>
+<div class="prompt">
+<p class="c">Adım 2 · Arama ve filtre</p>
+<p>Üstteki arama kutusu ada göre, katman panelindeki kutular kategoriye göre filtrelesin. <span class="kk">← K4, K5</span></p>
+<p>setFilter ile uygula ('match' ve 'in'). 300 ms debounce; Türkçe büyük/küçük harf farkı. <span class="kk">← K4</span></p>
+<p class="c">Adım 3 · Öznitelik tablosu</p>
+<p>Haritanın altına açılır kapanır tablo; Supabase'den sayfalı (50 satır) çek. <span class="kk">← K6</span></p>
+<p>Sütun başlığıyla sıralasın. Haritadaki filtre tabloya da uygulansın. <span class="kk">← K6, K5</span></p>
+<p>Seçili id tek bir state'te: satıra tıkla → flyTo; haritada tıkla → satır vurgulu. <span class="kk">← K7</span></p>
+<p class="c">Adım 4 · CSV</p>
+<p>Filtrelenmiş veriyi CSV indiren düğme; Türkçe karakterler için başına UTF-8 BOM ekle. <span class="kk">← K8</span></p>
+</div>
+<p class="note">Slaytta kısaltıldı; tam metin ders dokümanında.</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">10</p>
+<aside>Bu promptları katılımcılara ders dokümanından tam haliyle kopyalatın. Adım 3'teki "filtre tabloya da uygulansın" ve Adım 4'teki "UTF-8 BOM" satırları en sık atlanan iki satır; hatalar slaytındaki iki 🎤 satırı bunlardan çıkar.</aside>
+</section>
+
+<section id="onay" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Planı onaylamadan önce</p><h2>Proje yöneticisi soruları</h2></div>
+<div class="checklist">
+<div class="ck"><p>Promptun sonunda "Şimdilik KOD YAZMA, önce planı açıkla" var mı?</p></div>
+<div class="ck"><p>Plan K1–K3'ü karşılıyor mu? Hangi dosyalara dokunacak?</p></div>
+<div class="ck"><p>Kapsam dışı bir şey var mı: yeni paket, veritabanı değişikliği, düzenleme formu? Varsa "bunu plandan çıkar".</p></div>
+<div class="ck"><p>Adım 3: Tablo veriyi haritayla aynı kaynaktan mı alıyor? Filtre tabloya nasıl ulaşıyor?</p></div>
+<div class="ck"><p>Plan yeni tablo ya da sütun öneriyorsa durun: bu adımda veritabanına yazılmaz.</p></div>
+</div>
+<div class="callout"><p>Planı okuyup onaylamak kod bilmeyi gerektirmez.</p></div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">11</p>
+<aside>AI'ın planını ekranda sesli okuyun ve bu soruları sorun. Kod geldikten sonra her adımda: "Hangi dosyaları oluşturdun ya da değiştirdin? İstemediğim bir paket ya da özellik ekledin mi?" Teknik asistan planda teknik bir eksik görürse sohbete not geçer.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim</p><h2>Teslim edileni kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1–K3</b> Popup'ta ad doğru, panel dolu, hover vurguluyor</p></div>
+<div class="ck"><p><b>K4</b> Küçük/büyük harfle aynı sonuç; harita titremiyor</p></div>
+<div class="ck"><p><b>K5</b> Kategori kapanınca nokta ve satır sayısı birlikte azalıyor</p></div>
+<div class="ck"><p><b>K6–K7</b> Sıralama, sayfalar; satır ↔ harita seçimi</p></div>
+<div class="ck"><p><b>K8</b> CSV Excel'de: Türkçe doğru, satır sayısı aynı</p></div>
+<div class="ck"><p>"Neyi değiştirdin" cevabında kapsam dışı bir şey yok</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · teknik asistan</h3>
+<div class="ck g"><p>Popup içeriği setText, textContent ya da React bileşeniyle mi?</p></div>
+<div class="ck g"><p>Olay dinleyicileri temizleniyor mu?</p></div>
+<div class="ck g"><p>Seçim tek bir state'te mi tutuluyor?</p></div>
+<div class="ck g"><p>Arama her tuşta sorgu atıyor mu?</p></div>
+</div>
+</div>
+<div class="callout"><p>Tablodan bir satıra tıklayınca harita o parka uçuyor mu? ✅ / ❌</p></div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">12</p>
+<aside>Sol sütunu bir gönüllünün ekranında kod okumadan birlikte yürütün. K5'te sayılar filtreyle değişmiyorsa kriter karşılanmadı. Sağ sütunu teknik asistan kendi ekranında kontrol eder ve sonucu bir cümleyle söyler.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Dersteki dört adımı kendi deponda tamamla.</p><p class="meta">Başarı: K1–K8 karşılandı, CSV Excel'de doğru açılıyor</p></div>
+<div class="card hl"><h3>İleri</h3><p>Her kategori kutusunun yanında o kategorideki nesne sayısını göstermek için önce kullanıcı hikâyesini ve kabul kriterlerini yaz, sonra promptu ondan üret.</p><p class="meta">Başarı: hikâye + kriterler prompts.md'de; sayılar arama ve filtreyle değişiyor, tablodaki satır sayısıyla tutarlı</p></div>
+</div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">13</p>
+<aside>Temel görevi bitirenler ileri göreve geçer. İleri görevde asıl beceri kodu değil, gereksinimi yazmak: "sayılar tabloyla tutarlı" gibi kontrol edilebilir bir kriter yazdırın.</aside>
+</section>
+
+<section id="hatalar" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık hatalar</h2></div>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">Hover vurgusu çalışmıyor</td><td>MVT'de feature id yok</td><td>Kaynağa promoteId: 'id' ekle</td><td>🛠️</td></tr>
+<tr><td class="b">Popup'ta &lt;b&gt; etiketi görünüyor</td><td>setText kullanılıyor (doğru)</td><td>Biçim için React bileşeni</td><td>🛠️</td></tr>
+<tr><td class="b">Filtre sonrası harita boş</td><td>İfade sözdizimi hatalı</td><td>Konsoldaki hatayı AI'a aynen ver</td><td>🛠️</td></tr>
+<tr><td class="b">Her tuşta yeni sorgu</td><td>Debounce yok</td><td>300 ms debounce</td><td>🛠️</td></tr>
+<tr><td class="b">Haritada nokta azalıyor, tabloda satır sayısı aynı</td><td>Filtre tabloya uygulanmamış</td><td>"Haritadaki filtre tabloya da uygulansın" satırını hatayla tekrar ver</td><td>🎤 fark eder · 🛠️</td></tr>
+<tr><td class="b">CSV'de ş, ğ, İ yerine garip işaretler</td><td>UTF-8 BOM yok</td><td>Adım 4'ün ikinci satırını tekrar ver</td><td>🎤 fark eder · 🛠️</td></tr>
+</table>
+<p class="note">B planı: 3 dakikayı geçerse <b>lesson-3-step-K</b>, dersin sonu <b>lesson-3-done</b>. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">14</p>
+<aside>Bu tabloyu ders sırasında hata çıktığında açın. 🛠️ satırları teknik asistan çözer. Son iki satırı fark etmek sizin işiniz: sayıları karşılaştırın, CSV'yi Excel'de açın; çözümü teknik asistan yapar.</aside>
+</section>
+
+<section id="kapanis" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Perşembe'ye hazırlık</p><h2>Paket 4 videolarını izle</h2></div>
+<div class="hw">
+<div class="hwi"><p class="n">1</p><p>Dashboard ve Turf.js videolarını izle</p></div>
+<div class="hwi"><p class="n">2</p><p>Kendi temanda hangi üç sayının sorunu özetlediğini düşün</p></div>
+<div class="hwi"><p class="n">3</p><p>Bugünkü adımları commit et</p></div>
+</div>
+<p class="meta">Perşembe 20:30 · Ders 4: Dashboard ve buffer analizi</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 3</p>
+<p class="pg">15</p>
+<aside>Kapanış: K1–K8 için ✅ / ❌ sayımını yapın, soruları alın, ödevi ve bir sonraki buluşmayı hatırlatın. Teşekkürler.</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hud">← → gezin · N notlar · F tam ekran · P yazdır/PDF</div>
+<script>
+const S=[...document.querySelectorAll('#deck section')];let i=0;
+const deck=document.getElementById('deck'),notes=document.getElementById('notes');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('active',k===i));
+ const a=S[i].querySelector('aside');notes.textContent=a?a.textContent:'';location.hash=i+1;}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);
+ else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
+ else if(e.key.toLowerCase()==='n')notes.style.display=notes.style.display==='block'?'none':'block';
+ else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key.toLowerCase()==='p')window.print();});
+deck.addEventListener('click',e=>show(e.clientX>innerWidth/2?i+1:i-1));
+document.querySelectorAll('img').forEach(im=>{const h=()=>im.style.visibility='hidden';if(im.complete&&!im.naturalWidth)h();im.addEventListener('error',h);});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

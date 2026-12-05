@@ -1,0 +1,3440 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Katılımcılar, mentörler ve eğitmenler için atölye el kitabı">
+      
+      
+      
+      
+        <link rel="prev" href="../paket-6/">
+      
+      
+        <link rel="next" href="../paket-8/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/logo.jpg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Paket 7 - OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Poppins";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="orange" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#paket-7-auth-ve-rls" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../../.." title="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" class="md-header__button md-logo" aria-label="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Paket 7
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/okansafak/webgis-ai-vibe-atolye" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Sekmeler" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Ana sayfa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../genel/program/" class="md-tabs__link">
+          
+  
+  
+  Genel
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../katilimci/baslarken/" class="md-tabs__link">
+          
+  
+  
+  Katılımcı
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../mentor/rol-ve-sorumluluklar/" class="md-tabs__link">
+          
+  
+  
+  Mentör
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../egitmen/egitmen-rehberi/" class="md-tabs__link">
+          
+  
+  
+  Eğitmen
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../dersler/" class="md-tabs__link">
+          
+  
+  
+  Dersler
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Videolar
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../araclar/opencode/" class="md-tabs__link">
+          
+  
+  
+  Kaynaklar
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" class="md-nav__button md-logo" aria-label="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpg" alt="logo">
+
+    </a>
+    OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/okansafak/webgis-ai-vibe-atolye" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Genel
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/program/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Program
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/proje-modeli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proje modeli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/mimari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mimari
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/sozluk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sözlük
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Katılımcı
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Katılımcı
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/baslarken/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Başlarken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/haftalik-akis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Haftalık akış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/odev-teslim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ödev teslimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/degerlendirme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Değerlendirme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/final-sunumu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final sunumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/sss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mentör
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mentör
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/rol-ve-sorumluluklar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/hazirlik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hazırlık
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/pazar-oturumu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pazar oturumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/kod-inceleme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kod inceleme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/taninma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tanınma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eğitmen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Eğitmen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/egitmen-rehberi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eğitmen rehberi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/ders-oncesi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders öncesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/starter-deposu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starter deposu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dersler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dersler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel bakış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-0-kurulum-gunu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 0 · Kurulum günü
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 1 · Proje iskeleti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 2 · Supabase, MCP, MVT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 3 · Etkileşim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 4 · Dashboard ve buffer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 5 · Zaman serisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 6 · 3D ve Story Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 7 · Auth ve RLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 8 · Deploy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sunumlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sunumlar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Videolar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Videolar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Üretim planı
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Senaryolar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 7
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paket-hazirligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paket hazırlığı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#71-kimlik-dogrulama-ve-yetkilendirme-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Kimlik doğrulama ve yetkilendirme (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.1 Kimlik doğrulama ve yetkilendirme (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-supabase-auth-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Supabase Auth (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2 Supabase Auth (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-rls-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 RLS (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.3 RLS (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-yetkisiz-erisim-testi-ve-guvenlik-uyarilari-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Yetkisiz erişim testi ve güvenlik uyarıları (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.4 Yetkisiz erişim testi ve güvenlik uyarıları (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kaynaklar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kaynaklar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../araclar/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenCode kurulumu (CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mcp/kurulum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP kurulumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mcp/guvenlik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP güvenliği
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../promptlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt kütüphanesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../veri/veri-setleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veri setleri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sorun-giderme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sorun giderme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paket-hazirligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paket hazırlığı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#71-kimlik-dogrulama-ve-yetkilendirme-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Kimlik doğrulama ve yetkilendirme (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.1 Kimlik doğrulama ve yetkilendirme (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#72-supabase-auth-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Supabase Auth (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.2 Supabase Auth (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#73-rls-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 RLS (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.3 RLS (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#74-yetkisiz-erisim-testi-ve-guvenlik-uyarilari-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Yetkisiz erişim testi ve güvenlik uyarıları (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7.4 Yetkisiz erişim testi ve güvenlik uyarıları (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="paket-7-auth-ve-rls">🎬 Paket 7 · Auth ve RLS</h1>
+<blockquote>
+<p>Kaydeden: Anlatım ana eğitmen · Demo ekranı teknik asistan · Kayıt bitişi: Hafta 2 sonu · Yayın: Hafta 4 Pazartesi
+Canlı ders: <a href="../../../dersler/ders-7/">Ders 7</a>
+İşaretler: <strong>[Eğitmen]</strong> ana eğitmen anlatır (kamera ya da şema/slayt) · <strong>[Asistan ekranı: …]</strong> teknik asistan ekranı kullanır, eğitmen anlatır ya da sonradan seslendirir. Kod yazılmaz, okunur. Ayrıntı: <a href="../../#kim-neyi-kaydeder">Kim neyi kaydeder?</a> · Genel kurallar: <a href="../../">Video üretim planı</a></p>
+</blockquote>
+<h2 id="paket-hazirligi">Paket hazırlığı</h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kayıt ortamı: OBS 1920×1080 / 30 fps, MKV kayıt; VS Code yazı boyutu 18–20 pt; tarayıcı %125; işletim sistemi, e-posta ve sohbet bildirimleri kapalı</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Demo projesi: starter deposunun <code>lesson-7-step-1</code> (giriş ve çıkış), <code>lesson-7-step-2</code> (profiles ve RLS), <code>lesson-7-step-3</code> (güvenlik uyarıları) ve <code>lesson-7-done</code> branch'leri yerelde hazır, <code>npm run dev</code> ile çalışıyor</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Supabase: atölyenin <strong>geliştirme projesi</strong> (MCP bağlantısı <code>project_ref</code> ile bu projeye kısıtlı, otomatik onay kapalı). Gerçek ya da kişisel veri yok</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> İki test hesabı: <strong>A hesabı</strong> ve <strong>B hesabı</strong>, asistanın kendi test posta kutularıyla açılmış; e-posta adresleri ekranda görünürse kurguda bulanıklaştırılır. Ayrıca bir <strong>admin</strong> test hesabı (rolü Supabase panelinden atanmış)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> A hesabına ait en az bir <code>locations</code> kaydı var (ör. "Test parkı A")</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Anahtarlar: <code>.env</code> dosyası ekranda açılmaz. Project Settings → API ekranı gösterilecekse anahtarlar önceden bulanıklaştırılır; service role key hiçbir sahnede görünmez. Görünürse kurguda bulanıklaştırılır ve anahtar yenilenir</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Google ile giriş yalnızca eğitmenin demo projesinde önceden kurulu; client secret ekranda gösterilmez</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Excalidraw şemaları (yalnızca ad ve içerik):<ul>
+<li><code>docs/assets/semalar/paket-7-kimlik-yetki.excalidraw</code> — üç katlı bina: giriş kapısı (Auth: "Kimsin?"), her odanın kilidi (RLS: "Ne yapabilirsin?"), koridordaki tabelalar (arayüz: "Ne göstereyim?"); tabelaların kilit olmadığı notu</li>
+<li><code>docs/assets/semalar/paket-7-yetki-matrisi.excalidraw</code> — Ders 7'deki yetki matrisi (Anonim / Kullanıcı / Admin × Görüntüle / Ekle / Düzenle / Sil / Rol değiştir), her hücrenin yanında karşılık gelen politika adı</li>
+<li><code>docs/assets/semalar/paket-7-auth-akisi.excalidraw</code> — kayıt → doğrulama e-postası → izinli yönlendirme adresine dönüş → oturum → <code>auth.users</code> satırı → tetikleyici → <code>profiles</code> satırı (rol: user)</li>
+<li><code>docs/assets/semalar/paket-7-rls.excalidraw</code> — tablo satırları ve önlerinde kapı görevlisi; "RLS açık + politika yok = kimse geçemez"; USING (hangi mevcut satırlara dokunabilirsin) ve WITH CHECK (yeni ya da değişen satır hangi şartı sağlamalı) ayrımı; iki tuzak kırmızı ile</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Eğitmen–asistan 20 dk ön prova: dört videonun demo sahneleri birlikte geçildi; 7.4'teki üç av denemesi provada bir kez çalıştırılıp beklenen sonuçlar (izin hatası ya da "etkilenen satır 0") görüldü</li>
+</ul>
+<hr />
+<h2 id="71-kimlik-dogrulama-ve-yetkilendirme-10-dk">7.1 Kimlik doğrulama ve yetkilendirme (10 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>"Kimsin?" ile "Ne yapabilirsin?" sorularını ayırır, her birini hangi katmanın cevapladığını söyler ve bir yetki matrisini okuyabilirsiniz.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Giriş ekranı olan ama yetki kuralı olmayan bir sistemde herkes her şeyi değiştirebilir; yetki ayrı bir gereksinimdir ve kodlamadan önce yazılır.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 7 · açılıştaki yetki matrisi, Sahadan vaka ve K2 (giriş yapmamış biri haritayı görür, düğmeleri görmez)</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım: ana eğitmen · Demo ekranı: teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Branch: <code>lesson-7-done</code>; tarayıcıda iki pencere: normal pencerede A hesabıyla giriş yapılmış, gizli pencerede giriş yok</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ders 7 sayfası yetki matrisi bölümünde açık</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şemalar: <code>paket-7-kimlik-yetki.excalidraw</code>, <code>paket-7-yetki-matrisi.excalidraw</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> AI sohbetinde hazır soru: <em>"Bu projede 'düzenle' düğmesini gizlemek, giriş yapmamış birinin kayıt düzenlemesini engeller mi? Engellemiyorsa engelleyen ne? Kod yazma, sadece açıkla."</em></li>
+</ul>
+<h3 id="sahne-akisi">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış: son sprint, güvenlik toplantısı</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:30</td>
+<td>🎤 Eğitmen</td>
+<td>Slayt: kullanıcı hikâyesi</td>
+<td>Gereksinim</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1:30</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: sahadan vaka "Herkes her şeyi düzenleyebiliyordu"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3:30</td>
+<td>🎤 Eğitmen</td>
+<td>Şemalar <code>paket-7-kimlik-yetki</code>, <code>paket-7-yetki-matrisi</code></td>
+<td>Kavram: kimlik ≠ yetki, üç katman, yetki matrisi</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:00</td>
+<td>🛠️ Asistan ekranı, 🎤 eğitmen anlatır</td>
+<td>İki tarayıcı penceresi + AI sohbeti</td>
+<td>Demo: normal ve gizli pencere farkı, AI'a "düğme gizlemek güvenlik mi?" sorusu</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong>
+"Merhaba, son sprintimize hoş geldiniz. Kadıköy Kent Platformu'nun haritası, verisi, analizi ve hikâye sayfası hazır. Şimdi belediye bir soru soruyor: 'Bu sisteme kim veri girebilecek, kim neyi değiştirebilecek?' Bu hafta projenin güvenlik toplantısını yapıyoruz. Bu videonun sonunda iki farklı soruyu birbirinden ayırabileceksiniz: 'Kimsin?' ve 'Ne yapabilirsin?'. Her birini sistemin hangi parçasının cevapladığını da bileceksiniz."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: kullanıcı hikâyesi slaytı]</strong>
+"Bu sprintin kullanıcı hikâyesi: <em>Bir belediye CBS birimi yöneticisi olarak, herkesin haritayı görebilmesini ama yalnızca giriş yapmış çalışanların kendi kayıtlarını ekleyip değiştirebilmesini istiyorum; böylece bir kullanıcının hatası başka birinin verisini bozmasın.</em> Cümlede iki ayrı istek var: 'giriş yapmış' ve 'kendi kayıtları'. Birincisi kimlikle, ikincisi yetkiyle ilgili."</p>
+<p><strong>Sahne 3 · [Eğitmen]</strong>
+"Neden bu ayrımı bu kadar önemsiyoruz? Bir vaka anlatayım. Bir yerel yönetim için saha veri toplama uygulaması. İstek: saha ekipleri tabletten mahalle mahalle veri girsin. Şartnamede yetkiden hiç söz edilmiyor; 'kullanıcı girişi olsun' yazıyor, o kadar. Uygulama teslim ediliyor, girişi var. Ama yetki yok: giriş yapan her kullanıcı her kaydı düzenleyip silebiliyor. Bir gün bir stajyer test yaptığını sanırken bir mahallenin bütün verisini siliyor. Yedekten dönmek iki gün sürüyor, saha ekibi o mahalleyi yeniden dolaşıyor.</p>
+<p>Burada kimse kötü niyetli değildi. Eksik olan bir cümleydi: 'Kim neyi yapabilir?' Bu cümle şartnamede yoksa yazılımda da olmaz."</p>
+<p><strong>Sahne 4 · [Eğitmen · Ekran: <code>paket-7-kimlik-yetki</code> şeması]</strong>
+"Şemada üç katlı bir bina var. Bir binaya girerken önce kapıdaki görevli 'kimsin?' diye sorar, kimliğinize bakar. Bu <strong>kimlik doğrulama</strong>, İngilizcesiyle authentication. Bizim sistemde bu soruyu <strong>Supabase Auth</strong> cevaplıyor: e-posta ve şifreyle kayıt, giriş, çıkış.</p>
+<p>Ama binaya girdiniz diye her odaya giremezsiniz. Her odanın kendi kilidi var; anahtarınız hangi odaları açıyorsa oraya girersiniz. Bu <strong>yetkilendirme</strong>, authorization. Bizim sistemde bu soruyu <strong>veritabanı</strong> cevaplıyor: satır düzeyinde güvenlik, kısaca RLS. Kim hangi satırı görebilir, ekleyebilir, değiştirebilir, silebilir? Kararı veritabanı verir.</p>
+<p>Bir de koridordaki tabelalar var: 'Bu oda size kapalı' yazan tabelalar. Bunlar <strong>arayüz</strong>. Giriş yapmamış birine 'düzenle' düğmesini göstermemek kullanıcı için kolaylıktır ama bir kilit değildir. Tabelayı söküp atarsanız kapı yine kilitli mi? Kilit veritabanında değilse değildir. Bunu cümle olarak aklınızda tutun: <strong>düğmeyi gizlemek güvenlik değildir.</strong> Karar veritabanında verilir.</p>
+<p><strong>[Eğitmen · Ekran: <code>paket-7-yetki-matrisi</code> şeması]</strong>
+Peki kilitleri neye göre takacağız? Kodlamadan önce proje yöneticisinin yazdığı bir belgeye göre: <strong>yetki matrisi.</strong> Satırlarda roller, sütunlarda işlemler.</p>
+<p>Anonim, yani giriş yapmamış biri: haritayı görür; ekleyemez, düzenleyemez, silemez, rol değiştiremez.</p>
+<p>Kullanıcı: görür; kendi adına ekler; yalnızca kendi kaydını düzenler ve siler; kendi rolünü bile değiştiremez.</p>
+<p>Admin: görür; kendi adına ekler; her kaydı düzenleyebilir; ama sildiği yalnızca kendi kaydı. Admin'in başkasının kaydını silmesi bu sprintte kapsam dışı. Roller de tarayıcıdan değil, Supabase panelinden atanır.</p>
+<p>Bir de deprem olayları var: herkes okur, tarayıcıdan kimse yazamaz.</p>
+<p>Bu tabloyu ilk kez gören biri 'bu kadar ayrıntı gerekli mi?' diyebilir. Gerekli; çünkü AI bu tabloyu veritabanı kurallarına çevirecek ve biz çevirinin doğru olup olmadığını bu tabloya bakarak denetleyeceğiz. Tablo yoksa denetleyecek bir şey de yoktur.</p>
+<p>Bir proje yöneticisi olarak bu tabloyu zaten tanıyorsunuz. Bir kurumda kimin hangi katmanı düzenleyebileceğini, kimin yalnızca görüntüleyebileceğini konuştuğunuz toplantıların çıktısı budur. Tek fark, bu kez tablonun sonunda bir yazılım kuralı olacak ve onu iki farklı kullanıcıyla deneyerek kabul edeceğiz. Bir hücrede ne yazacağınızdan emin değilseniz, o hücre için kullanıcıya sorun; AI'a tahmin ettirmeyin."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: iki tarayıcı penceresi yan yana, <code>lesson-7-done</code>]</strong>
+"Bitmiş hâline bakalım. Solda normal pencere, A hesabıyla giriş yapılmış: harita var, 'ekle' ve 'düzenle' düğmeleri var. Sağda gizli pencere, giriş yapılmamış: harita aynı, düğmeler yok. Bu K2.</p>
+<p>Ama az önce ne dedik? Düğmenin gizlenmesi bir tabela. Gerçek soru şu: gizli penceredeki kişi düğme olmadan da bir kaydı değiştirmeye çalışırsa ne olur? Bunu 7.4'te bizzat deneyeceğiz.</p>
+<p><strong>[Asistan ekranı: AI sohbeti, hazır soru]</strong>
+Şimdilik AI'a soruyoruz: 'Düzenle düğmesini gizlemek, giriş yapmamış birinin kayıt düzenlemesini engeller mi? Engellemiyorsa engelleyen ne?' AI'ın cevabını okuyalım: düğmeyi gizlemenin yalnızca görünümü değiştirdiğini, tarayıcı konsolunu bilen birinin isteği doğrudan veritabanına gönderebileceğini, asıl engelin veritabanındaki RLS politikaları olduğunu söylüyor. Şemamızdaki tabela ve kilit ayrımıyla birebir aynı. Bu cevap yanlış olsaydı, örneğin AI 'düğme gizli, güvendesiniz' deseydi, bu bir kırmızı bayrak olurdu."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong>
+"Toparlayalım. 'Kimsin?' sorusunu Supabase Auth, 'Ne yapabilirsin?' sorusunu veritabanındaki RLS cevaplar. Arayüz sadece neyin gösterileceğine karar verir, güvenlik kararı vermez. Ve kuralları yazmadan önce yetki matrisini yazarız. Kontrol sorumuz: <strong>Hangi soruyu hangi katman cevaplar?</strong> Bir sonraki videoda kapıdaki görevliyi, yani Supabase Auth'u yakından tanıyoruz."</p>
+<h3 id="kontrol-sorusu">✅ Kontrol sorusu</h3>
+<p><strong>Hangi soruyu hangi katman cevaplar?</strong></p>
+<p><strong>Beklenen cevap:</strong> "Kimsin?" sorusunu Supabase Auth (kayıt, giriş, oturum) cevaplar. "Ne yapabilirsin?" sorusunu veritabanı, yani RLS politikaları ve <code>profiles</code> tablosundaki rol cevaplar. Arayüz yalnızca neyin gösterileceğine karar verir; düğmeyi gizlemek güvenlik değildir.</p>
+<h3 id="video-aciklamasi-youtube">📝 Video açıklaması (YouTube)</h3>
+<p>Kimlik doğrulama ile yetkilendirmeyi ayırıyoruz: Supabase Auth "kimsin?", RLS "ne yapabilirsin?" sorusunu cevaplar; arayüz yalnızca gösterir. Kadıköy Kent Platformu'nun yetki matrisini okuyoruz.
+Branch: <code>lesson-7-done</code> · İlgili bölüm: Ders 7 · Yetki matrisi
+Kaynaklar: Supabase Auth https://supabase.com/docs/guides/auth · Row Level Security https://supabase.com/docs/guides/database/postgres/row-level-security</p>
+<hr />
+<h2 id="72-supabase-auth-12-dk">7.2 Supabase Auth (12 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>Supabase Auth ile kayıt, giriş ve çıkışın nasıl işlediğini, yeni kullanıcıya profil satırının nasıl açıldığını ve yönlendirme adreslerinin neden önceden tanımlandığını açıklayabilirsiniz.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Kimlik kapısı doğru kurulmazsa ne yetki matrisi işler ne de canlı adreste giriş çalışır.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 7 · Adım 1 (Giriş) · K1 (kayıt, giriş, çıkış), K2 (girişsiz kullanıcı düğme görmüyor); Prompt 8'in 2. satırı (yeni kullanıcıda profiles satırı)</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım: ana eğitmen · Demo ekranı: teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_1">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Branch: <code>lesson-7-step-1</code> (giriş ekranı), profil tetikleyicisini göstermek için Supabase'te <code>lesson-7-step-2</code> migration'ı uygulanmış geliştirme projesi</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Supabase panelinde açık sekmeler: Authentication → Users, Authentication → URL Configuration, Table Editor → <code>profiles</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tarayıcıda uygulamanın giriş formu; test posta kutusu ayrı sekmede (adres bulanık)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şema: <code>paket-7-auth-akisi.excalidraw</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Gösterilecek prompt: Ders 7 · Adım 1 promptu</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> AI sohbetinde hazır soru: <em>"Bu projede oturum nasıl takip ediliyor? Kullanıcı çıkış yapınca arayüz bunu nereden anlıyor? Kod yazma, sadece açıkla."</em></li>
+</ul>
+<h3 id="sahne-akisi_1">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:30</td>
+<td>🎤 Eğitmen</td>
+<td>Slayt: K1–K2</td>
+<td>Gereksinim</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2:00</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: hazır kimlik servisi, sahadan örnek</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4:30</td>
+<td>🎤 Eğitmen</td>
+<td>Şema <code>paket-7-auth-akisi</code></td>
+<td>Kavram: kayıt, doğrulama, oturum, onAuthStateChange, auth.users ve profiles, yönlendirme adresleri</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:30</td>
+<td>🛠️ Asistan ekranı, 🎤 eğitmen anlatır</td>
+<td>Tarayıcı + Supabase paneli + AI sohbeti</td>
+<td>Demo: kayıt → kullanıcı listesi → profiles satırı; URL Configuration; çıkış</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_1">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong>
+"Merhaba. Önceki videoda kapıdaki görevliden söz ettik. Bu videoda o görevliyi yakından tanıyoruz: Supabase Auth. Bu videonun sonunda bir kullanıcının kayıt olup giriş yaptığında arka planda neler olduğunu, sisteme yeni biri katıldığında rolünün nereye yazıldığını ve yönlendirme adreslerinin neden önceden tanımlandığını açıklayabileceksiniz."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: K1 ve K2 slaytı]</strong>
+"Canlı dersteki ilk iki kriterimiz: K1, kayıt olunabiliyor, giriş ve çıkış çalışıyor; yeni bir e-postayla kayıt ol, çıkış yap, tekrar gir. K2, giriş yapmamış biri haritayı görüyor ama ekleme ve düzenleme düğmelerini görmüyor."</p>
+<p><strong>Sahne 3 · [Eğitmen]</strong>
+"Neden kendi giriş sistemimizi yazmıyoruz da hazır bir servis kullanıyoruz? Çünkü şifre saklamak, şifre sıfırlama e-postası göndermek, oturumu güvenle tutmak uzmanlık işidir. Hatası da sessizdir: sistem çalışıyor görünür, ta ki bir gün şifreler sızana kadar.</p>
+<p>Sahadan bir örnek. Kurum içi uygulamalarda eskiden sık rastlanan bir durum vardı: her proje kendi kullanıcı tablosunu yazar, şifreleri bazen düz metin olarak saklardı. Sonra bir denetimde ya da bir sızıntıda bu ortaya çıkar, bütün kullanıcılara şifre değiştirtmek gerekirdi. Bugün bunun yerine olgun bir kimlik servisi kullanıyoruz ve kendi işimize, yani yetki matrisine odaklanıyoruz. Supabase Auth şifreleri bizim yerimize güvenle saklıyor; biz şifreleri hiç görmüyoruz."</p>
+<p><strong>Sahne 4 · [Eğitmen · Ekran: <code>paket-7-auth-akisi</code> şeması]</strong>
+"Şemadaki akışı soldan sağa okuyalım.</p>
+<p>Birinci adım <strong>kayıt</strong>: kullanıcı e-posta ve şifresini girer. İkinci adım <strong>doğrulama</strong>: geliştirme projemizin ayarına göre Supabase bir doğrulama e-postası gönderebilir; kullanıcı bağlantıya tıklar, e-postanın gerçekten kendisine ait olduğu kanıtlanır.</p>
+<p>Üçüncü adım <strong>yönlendirme</strong>. Bağlantıya tıklayan kullanıcı bir yere geri gönderilmelidir: bizim uygulamamıza. İşte burada önemli bir güvenlik kuralı var. Supabase kullanıcıyı ancak önceden tanımladığımız adreslere geri gönderir. Panelde bunun için bir liste var: geliştirmede bilgisayarımızdaki localhost adresi, Ders 8'den sonra da Cloudflare'deki canlı adresimiz.</p>
+<p>Neden bu liste var? Kullanıcı geri gönderilirken oturum bilgisi de onunla birlikte gider. Eğer Supabase 'nereye istersen oraya gönderirim' deseydi, kötü niyetli biri sahte bir bağlantı hazırlayıp kullanıcının oturumunu kendi sitesine taşıtabilirdi. Liste, 'bu kartı yalnızca bu adreslere teslim et' talimatıdır. Pratik bir sonucu da var: canlıya çıktığınızda canlı adresi bu listeye eklemeyi unutursanız doğrulama bağlantısı kullanıcıyı localhost'a gönderir ve 'giriş çalışmıyor' şikâyeti gelir. Bunu Paket 8'de tekrar göreceğiz.</p>
+<p>Dördüncü adım <strong>oturum</strong>. Giriş yapan kullanıcıya bir oturum açılır; bunu bir ziyaretçi kartı gibi düşünün. Tarayıcı bundan sonra veritabanına her istekte bu kartı da gösterir. Veritabanı da kartta yazan kişiye göre karar verir. Önceki videodaki kilitler bu kartı okuyor.</p>
+<p>Uygulama kullanıcının giriş yaptığını ya da çıktığını nereden biliyor? Supabase'in bir haber verme mekanizması var: oturum her değiştiğinde 'oturum değişti' diye haber verir. Teknik adı <strong>onAuthStateChange</strong>. Arayüz bu haberi dinler; kullanıcı giriş yapınca düğmeleri gösterir, çıkınca gizler. K2 böyle sağlanıyor.</p>
+<p>Beşinci adım, şemanın alt kısmı: kullanıcılar Supabase'in kendi kullanıcı tablosunda, <code>auth.users</code>'ta tutulur. Ama bu tablo bizim değil, Supabase'in. Rolü oraya yazmıyoruz. Bunun yerine kendi tablomuz olan <strong>profiles</strong>'ı kullanıyoruz: her kullanıcı için bir satır, e-postası ve rolü. Yeni biri kayıt olduğunda bu satırı otomatik açan küçük bir <strong>tetikleyici</strong> var; yeni kullanıcı varsayılan olarak 'user' rolüyle başlar. Admin rolünü yalnızca Supabase panelinden biz atarız.</p>
+<p>Bu tetikleyicinin bir özelliği var, şimdiden not edin: 'SECURITY DEFINER' olarak çalışıyor. Bu, normalde kırmızı bayrak saydığımız bir ifade. Burada bilinçli bir istisna; nedenini bir sonraki videoda RLS'le birlikte açıklayacağız.</p>
+<p>Burada bir anahtar konusunu da hatırlatalım. Tarayıcıdaki uygulama Supabase'e anon key ile bağlanır; bu anahtar herkese açıktır ve tek başına hiçbir kapıyı açmaz. Kapıları açan, kullanıcının oturumu ve veritabanındaki kurallardır. Service role key ise bütün kuralları atlayan ana anahtardır; tarayıcıya, GitHub'a ve AI sohbetine asla girmez. AI giriş sorununu çözmek için service role key önerirse reddedin.</p>
+<p>Son olarak Google ile giriş: eğitmen demo projesinde bunu kurulu gösterecek. Akış aynı, sadece şifreyi Supabase yerine Google doğruluyor. Yönlendirme listesi kuralı onun için de geçerli. Katılımcılar için ödevde isteğe bağlı."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: Ders 7 · Adım 1 promptu]</strong>
+"Önce canlı derste kullanacağımız prompt: 'E-posta ve şifreyle kayıt, giriş ve çıkış ekle. Oturumu onAuthStateChange ile takip et' ← K1. 'Giriş yapmamış kullanıcı haritayı görebilsin ama düzenleme düğmelerini görmesin' ← K2.</p>
+<p><strong>[Asistan ekranı: tarayıcı, <code>lesson-7-step-1</code>, kayıt formu]</strong>
+Asistan yeni bir test hesabıyla kayıt oluyor. Adresi bulanık, gerçek kişi verisi yok. Doğrulama e-postası geldi, bağlantıya tıklıyor; uygulamaya geri döndü ve giriş yapılmış. Düğmeler göründü.</p>
+<p><strong>[Asistan ekranı: Supabase paneli, Authentication → Users]</strong>
+Supabase'in kullanıcı listesinde yeni hesap görünüyor. Şifre burada yok; Supabase bile bize şifreyi göstermiyor.</p>
+<p><strong>[Asistan ekranı: Table Editor → <code>profiles</code>]</strong>
+Şimdi bizim tablomuz. Tetikleyici çalışmış: yeni kullanıcı için bir satır açılmış, rolü 'user'. Kimse elle eklemedi. Profil satırı oluşmasaydı ders sayfasındaki sık hatalar tablosunda yazdığı gibi, asistan MCP ile loglara bakardı.</p>
+<p><strong>[Asistan ekranı: Authentication → URL Configuration]</strong>
+Bu da yönlendirme ayarları. Site adresi ve izinli yönlendirme adresleri listesi. Şu an yalnızca localhost var. Ders 8'de canlı adresi buraya ekleyeceğiz.</p>
+<p><strong>[Asistan ekranı: AI sohbeti, hazır soru]</strong>
+Kodu okumak yerine AI'a soruyoruz: 'Oturum nasıl takip ediliyor, çıkış yapınca arayüz bunu nereden anlıyor?' AI, onAuthStateChange ile oturum değişikliklerinin dinlendiğini, çıkışta bu haberin geldiğini ve düğmelerin gizlendiğini anlatıyor. Promptta istediğimizle aynı.</p>
+<p><strong>[Asistan ekranı: tarayıcı, çıkış]</strong>
+Asistan çıkış yapıyor: düğmeler kayboldu, harita duruyor. Tekrar giriyor: geri geldi. K1 ve K2 tamam."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong>
+"Özetle: Supabase Auth kayıt, doğrulama ve oturumu yönetir; şifreleri biz görmeyiz. Rol Supabase'in kullanıcı tablosunda değil, bizim profiles tablomuzda durur ve yeni kullanıcı 'user' olarak başlar. Kullanıcı yalnızca önceden tanımladığımız adreslere geri gönderilir. Kontrol sorumuz: <strong>Yönlendirme adresleri neden önceden tanımlanır?</strong> Bir sonraki videoda kilitlere geçiyoruz: RLS."</p>
+<h3 id="kontrol-sorusu_1">✅ Kontrol sorusu</h3>
+<p><strong>Yönlendirme adresleri neden önceden tanımlanır?</strong></p>
+<p><strong>Beklenen cevap:</strong> Doğrulama ya da Google girişinden sonra kullanıcı oturum bilgisiyle birlikte geri gönderilir; liste olmasaydı sahte bir bağlantı kullanıcıyı ve oturumunu kötü niyetli bir siteye yönlendirebilirdi. Supabase yalnızca izinli adreslere döner; bu yüzden localhost ve canlı adres önceden listeye eklenir (canlı adres unutulursa canlıda giriş bozulur).</p>
+<h3 id="video-aciklamasi-youtube_1">📝 Video açıklaması (YouTube)</h3>
+<p>Supabase Auth ile e-posta ve şifreyle kayıt, doğrulama, oturum ve çıkışı; onAuthStateChange ile arayüzün oturumu takip etmesini; yeni kullanıcıya profiles satırı açan tetikleyiciyi ve izinli yönlendirme adreslerini anlatıyoruz.
+Branch: <code>lesson-7-step-1</code> · İlgili prompt: Ders 7 · Adım 1 (Giriş) ve Prompt 8, madde 2
+Kaynaklar: Supabase Auth https://supabase.com/docs/guides/auth · Yönlendirme adresleri https://supabase.com/docs/guides/auth/redirect-urls</p>
+<hr />
+<h2 id="73-rls-12-dk">7.3 RLS (12 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>RLS'in nasıl karar verdiğini, yetki matrisinin politikalara nasıl çevrildiğini, iki klasik tuzağı ve <code>SECURITY DEFINER</code>'ın bu projedeki iki bilinçli istisnasını açıklayabilirsiniz.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Yetki matrisinin gerçekten uygulanıp uygulanmadığı RLS politikalarında belli olur; AI'ın hazırladığı migration'ı matrise bakarak onaylamak proje yöneticisinin işidir.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 7 · Adım 2 (Prompt 8, profiles ve RLS, MCP) · "Planı onaylamadan önce sor" soruları · K3, K4, K5</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım: ana eğitmen · Demo ekranı: teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_2">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Branch: <code>lesson-7-step-2</code>; VS Code'da <code>supabase/migrations/</code> altındaki RLS migration'ı (referans: <code>sablonlar/sql/03_auth_rls.sql</code>) açık</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> AI sohbetinde Prompt 8'in daha önce alınmış çıktısı (7 maddelik mimari açıklaması ve gösterilen migration) hazır; MCP geliştirme projesine bağlı, otomatik onay kapalı</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Supabase panelinde Authentication → Policies (ya da Database → Policies) sayfası açık</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şemalar: <code>paket-7-rls.excalidraw</code>, <code>paket-7-yetki-matrisi.excalidraw</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> AI sohbetinde hazır sorular: <em>"Bu migration'da SECURITY DEFINER geçen her fonksiyonu listele ve her biri için neden gerekli olduğunu sade Türkçeyle açıkla."</em> · <em>"Bir kullanıcının profiles tablosundaki kendi role sütununu değiştirmesine izin veren bir politika var mı?"</em></li>
+</ul>
+<h3 id="sahne-akisi_2">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:30</td>
+<td>🎤 Eğitmen</td>
+<td>Slayt: K3–K5, Prompt 8 RLS satırı</td>
+<td>Gereksinim</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1:30</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: kararın veritabanında verilmesi; sahadan örnek</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5:00</td>
+<td>🎤 Eğitmen</td>
+<td>Şemalar <code>paket-7-rls</code>, <code>paket-7-yetki-matrisi</code></td>
+<td>Kavram: RLS varsayılan "hayır", politika, USING / WITH CHECK, matris → politika, iki tuzak, SECURITY DEFINER istisnaları</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:30</td>
+<td>🛠️ Asistan ekranı, 🎤 eğitmen anlatır</td>
+<td>AI sohbeti + VS Code + Supabase paneli</td>
+<td>Demo: Prompt 8 eşleştirme, migration'ı onay sorularıyla okuma, AI'a SECURITY DEFINER gerekçesi sorma, politika listesi</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_2">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong>
+"Merhaba. Kapıyı kurduk; şimdi odaların kilitlerine geçiyoruz. Bu videonun sonunda veritabanının bir satırı kime gösterip kime göstermeyeceğine nasıl karar verdiğini, yetki matrisimizin bu kurallara nasıl çevrildiğini ve AI'ın hazırladığı bir güvenlik değişikliğini onaylamadan önce nelere bakacağınızı bileceksiniz."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: K3–K5 ve Prompt 8'in RLS satırı]</strong>
+"Kriterlerimiz: K3, giriş yapmış kullanıcı yeni kayıt ekleyebiliyor. K4, kullanıcı başka birinin kaydını düzenleyemiyor ve silemiyor. K5, kullanıcı kendini admin yapamıyor. Prompt 8'in dördüncü satırı yetki matrisinin kısaltılmış hâli: 'Herkes okur, kullanıcı kendi kaydını yazar, admin her kaydı günceller.' Bu satırı matrisle yan yana tutacağız."</p>
+<p><strong>Sahne 3 · [Eğitmen]</strong>
+"Neden kuralları uygulamanın içine değil de veritabanına yazıyoruz? Çünkü veriye ulaşmanın tek yolu bizim arayüzümüz değil. Tarayıcı konsolu var, başka bir uygulama olabilir, yarın bir mobil uygulama eklenebilir. Kural arayüzdeyse her yeni kapıda yeniden yazılması gerekir ve biri mutlaka unutulur. Kural veritabanındaysa hangi kapıdan gelirseniz gelin aynı kilitle karşılaşırsınız.</p>
+<p>Sahadan bir benzetme: büyük bir kurumun arşiv odası. Koridora 'yetkisiz girmez' yazmak bir şeydir, kapıya kilit takıp anahtarı yalnızca arşiv sorumlusuna vermek başka bir şey. Denetimde sorulan soru her zaman ikincisidir."</p>
+<p><strong>Sahne 4 · [Eğitmen · Ekran: <code>paket-7-rls</code> şeması]</strong>
+"Şemada her tablo satırının önünde bir kapı görevlisi var. RLS bir tabloda açıldığı anda bu görevli işe başlar ve ilk kuralı şudur: <strong>'Bana açıkça söylenmedikçe kimseyi geçirmem.'</strong> Yani RLS açık ama hiç politika yoksa kimse hiçbir satırı göremez, yazamaz. Canlı derste 'RLS sonrası harita boş' hatası tam olarak budur: kilit takılmış, ama 'herkes okuyabilir' diye bir izin yazılmamış.</p>
+<p><strong>Politika</strong>, görevliye verilen tek bir izin cümlesidir. 'Herkes okuyabilir.' 'Giriş yapan, kendi adına kayıt ekleyebilir.' Her politika tek bir işlem için yazılır: okuma, ekleme, güncelleme ya da silme.</p>
+<p>Politikaların iki parçası var; bunları kod okumadan da anlayabilirsiniz. Birincisi: 'Hangi mevcut satırlara dokunabilirsin?' Örneğin yalnızca sahibi olduğun satırlar. Teknik adı USING. İkincisi: 'Yazdığın ya da değiştirdiğin satır hangi şartı sağlamalı?' Örneğin sahip alanında senin kimliğin yazmalı. Teknik adı WITH CHECK. Birincisi kapıdan girişi, ikincisi odadan ne çıkardığınızı kontrol eder.</p>
+<p>'Sahibi' nereden biliniyor? Kayıtlarda bir sahip sütunu var: owner_id. Yeni kayıt eklenince varsayılan olarak o an giriş yapmış kullanıcının kimliği yazılır. Ders sayfasındaki 'yeni kayıt eklenemiyor' hatası çoğunlukla bu varsayılanın eksik olmasından gelir.</p>
+<p><strong>[Eğitmen · Ekran: <code>paket-7-yetki-matrisi</code> şeması, hücrelerin yanında politika adları]</strong>
+Şimdi matrisi politikalara çevirelim. Mekân kayıtları için beş politika var:
+'Herkes okur' — anonim dahil herkesin görüntüle hücresi.
+'Giriş yapan kendi kaydını ekler' — kullanıcı ve admin için 'kendi adına ekle'.
+'Sahibi günceller' — kullanıcının 'yalnızca kendi kaydını düzenle' hücresi.
+'Admin günceller' — admin'in 'her kaydı düzenle' hücresi.
+'Sahibi siler' — kullanıcı ve admin için 'yalnızca kendi kaydını sil'.
+Dikkat edin, 'admin her kaydı siler' diye bir politika yok; çünkü matriste öyle bir hücre yok. Deprem olayları için tek politika var: 'herkes okur'. Yazma politikası yok, yani görevli kimseyi yazmaya geçirmez. Profiller tablosunda da kullanıcı yalnızca kendi satırını okur; güncelleme politikası hiç yok.</p>
+<p>Her politika matriste bir hücreye, her hücre bir politikaya karşılık geliyor mu? Bu eşleştirmeyi siz yapabilirsiniz; kod bilmek gerekmez.</p>
+<p><strong>[Eğitmen · Ekran: <code>paket-7-rls</code> şeması, kırmızı tuzaklar]</strong>
+İki klasik tuzak var, ders sayfasında da yazıyor.</p>
+<p>Birinci tuzak: <strong>rolü yanlış yerden okumak.</strong> Supabase'te her kullanıcının bir 'meta veri' alanı var. AI bazen rolü buradan okumayı önerir. Sorun şu: bu alanı kullanıcı kendisi değiştirebilir. Rol oradaysa herkes kendini admin ilan eder. Bu yüzden rol, bizim kontrolümüzdeki profiles tablosunda durur. Migration'da 'raw_user_meta_data' ifadesini bir politikanın içinde görürseniz birinci tuzağa düşülmüştür.</p>
+<p>İkinci tuzak: <strong>kullanıcının kendi rol sütununu güncelleyebilmesi.</strong> 'Kullanıcı kendi profilini düzenleyebilsin' gibi masum görünen bir politika, rol sütununu da kapsıyorsa kullanıcı kendini admin yapar. Bizim çözümümüz basit: profiller tablosunda kullanıcıya hiç güncelleme izni yok. Rolleri yalnızca admin, Supabase panelinden atar.</p>
+<p><strong>[Eğitmen · Ekran: <code>paket-7-rls</code> şemasının köşesinde 'SECURITY DEFINER: iki istisna' kutusu]</strong>
+Son konu, atölye boyunca kırmızı bayrak dediğimiz ifade: <strong>SECURITY DEFINER.</strong> Normalde bir veritabanı fonksiyonu onu çağıran kişinin yetkisiyle çalışır, kilitler fonksiyonun içinde de geçerlidir; buna SECURITY INVOKER denir. MVT fonksiyonlarımız böyle. SECURITY DEFINER ise fonksiyonu yazanın, yani tam yetkili hesabın yetkisiyle çalışır ve kilitleri atlar. Bu yüzden genel kuralımız: gerekçe yoksa kabul edilmez.</p>
+<p>Bu migration'da yalnızca iki tane var ve ikisi de <strong>bilinçli istisna</strong>:</p>
+<p>Birincisi, <strong>yeni kullanıcıya profil açan tetikleyici.</strong> Yeni kullanıcı kaydolduğu anda profiller tablosuna onun satırı yazılmalı. Ama profiller tablosunda kimseye ekleme izni vermedik; versek herkes istediği rolle satır açabilirdi. Tetikleyicinin bu tek satırı yazabilmesi için tam yetkiyle çalışması gerekiyor. Ve tek yaptığı iş belli: kimlik ve e-postayla, varsayılan 'user' rolüyle bir satır açmak.</p>
+<p>İkincisi, <strong>admin kontrolü.</strong> 'Admin günceller' politikası 'bu kişi admin mi?' diye sormak için profiller tablosuna bakmalı. Ama profiller tablosunun da kendi kilidi var, kontrol kendi kilidinin içinde dönüp durabilir. Bu küçük fonksiyon döngüye girmeden sadece 'evet' ya da 'hayır' cevabı döndürür; başka hiçbir veriyi dışarı vermez.</p>
+<p>Bu iki fonksiyonun ortak özellikleri: tek ve dar bir iş yaparlar, dışarıdan parametre almazlar ve hangi şemada çalışacakları sabitlenmiştir, teknik adıyla 'search_path'. Bunların dışında, özellikle MVT ve istatistik fonksiyonlarında, SECURITY DEFINER görürseniz reddedersiniz. Prompt 8'in altıncı satırı bunu açıkça söylüyor: MVT fonksiyonları SECURITY INVOKER kalsın."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: AI sohbeti, Prompt 8 ve AI'ın 7 maddelik mimari açıklaması]</strong>
+"Canlı derste yapacağımızın kısa bir provası. Prompt 8'de AI'dan önce mimariyi yedi maddede açıklamasını, sonra migration'ı hazırlayıp <strong>göstermesini</strong> istiyoruz; onay vermeden uygulamıyor. Yedi maddeyi okuyoruz: profiller tablosu, tetikleyici, sahip sütunu, politikalar, rolün meta veriden okunmaması, MVT fonksiyonlarının SECURITY INVOKER kalması ve izinler (GRANT). Promptla eşleşiyor.</p>
+<p><strong>[Asistan ekranı: gösterilen migration, VS Code'da aynı dosya]</strong>
+Şimdi ders sayfasındaki onay sorularını tek tek soruyoruz. Hangi proje? Geliştirme projesi. Hangi tablolar? Yalnızca profiles ve locations, bir de deprem olaylarının okuma politikası. Silme var mı? Asistan gösteriyor: yalnızca 'drop trigger if exists' var; bu tetikleyiciyi yeniden kurmak için, tablo ya da veri silmiyor. Normal. Service role key istiyor mu? Hayır. Rol nereden okunuyor? Profiles'tan; 'raw_user_meta_data' hiçbir politikada geçmiyor.</p>
+<p><strong>[Asistan ekranı: AI sohbeti, SECURITY DEFINER sorusu]</strong>
+'SECURITY DEFINER geçen her fonksiyonu listele ve gerekçesini açıkla.' AI iki fonksiyon listeliyor: yeni kullanıcı tetikleyicisi ve admin kontrolü. Gerekçeleri az önce anlattıklarımızla aynı. MVT fonksiyonlarında yok. Asistan dosyada iki fonksiyonun da 'search_path' satırının sabitlendiğini gösteriyor. Üçüncü bir SECURITY DEFINER olsaydı burada dururduk.</p>
+<p><strong>[Asistan ekranı: AI sohbeti, rol sütunu sorusu]</strong>
+İkinci soru: 'Kullanıcının kendi role sütununu değiştirmesine izin veren bir politika var mı?' AI, profiller tablosunda güncelleme politikası olmadığını, dolayısıyla kullanıcının rolünü değiştiremeyeceğini söylüyor. İkinci tuzak da yok. Teknik asistan 'tamam' dedi; onay ancak şimdi verilir.</p>
+<p><strong>[Asistan ekranı: Supabase paneli, Policies sayfası]</strong>
+Panelde politikaların listesi. Mekân kayıtlarında beş, deprem olaylarında bir, profillerde bir politika. Matrisle sayıları da tutuyor."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong>
+"Toparlayalım. RLS açıldığında görevli varsayılan olarak herkese 'hayır' der; her izin bir politikayla açıkça yazılır ve her politika yetki matrisinde bir hücreye karşılık gelir. Rol profillerde durur, kullanıcı kendi rolünü değiştiremez. SECURITY DEFINER yalnızca iki gerekçeli istisnada var: yeni kullanıcı tetikleyicisi ve admin kontrolü. Kontrol sorumuz: <strong>RLS açık ama politika yoksa?</strong> Bir sonraki videoda bu kilitlerin gerçekten çalıştığını kanıtlamak için onları kırmayı deneyeceğiz."</p>
+<h3 id="kontrol-sorusu_2">✅ Kontrol sorusu</h3>
+<p><strong>RLS açık ama politika yoksa?</strong></p>
+<p><strong>Beklenen cevap:</strong> Hiç kimse o tablodaki hiçbir satırı göremez ve yazamaz; RLS varsayılan olarak "hayır" der. Uygulamada bu boş bir harita olarak görünür; çözüm, yetki matrisine uygun bir okuma politikası eklemektir (RLS'i kapatmak değil).</p>
+<h3 id="video-aciklamasi-youtube_2">📝 Video açıklaması (YouTube)</h3>
+<p>Row Level Security'nin varsayılan "hayır" mantığını, yetki matrisinin politikalara çevrilmesini, iki klasik tuzağı (rolü meta veriden okumak, kullanıcının kendi rolünü güncelleyebilmesi) ve SECURITY DEFINER'ın iki bilinçli istisnasını (yeni kullanıcı tetikleyicisi, admin kontrolü) anlatıyoruz.
+Branch: <code>lesson-7-step-2</code> · İlgili prompt: Ders 7 · Prompt 8 (MCP) · Referans SQL: <code>sablonlar/sql/03_auth_rls.sql</code>
+Kaynaklar: Row Level Security https://supabase.com/docs/guides/database/postgres/row-level-security · MCP güvenliği: <code>docs/mcp/guvenlik.md</code></p>
+<hr />
+<h2 id="74-yetkisiz-erisim-testi-ve-guvenlik-uyarilari-10-dk">7.4 Yetkisiz erişim testi ve güvenlik uyarıları (10 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>Bir politikanın çalıştığını başka bir kullanıcı olarak yasak işlemi deneyerek kanıtlayabilir, izin hatası ile "etkilenen satır 0" sonucunu yorumlayabilir ve Supabase'in güvenlik uyarı listesini okuyabilirsiniz.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Kural yazmak kabul testi değildir; kabul, kuralın başkasını gerçekten durdurduğunun gösterilmesidir.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 7 · Adım 3 (Güvenlik uyarıları, MCP) ve Adım 4 (Av) · K4, K5, K6, K7</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım: ana eğitmen · Demo ekranı: teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_3">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Branch: <code>lesson-7-done</code>, uygulama <code>localhost</code>'ta çalışıyor; konsoldan Supabase istemcisine erişim provada denendi</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tarayıcıda iki pencere: normal pencerede <strong>A hesabı</strong>, gizli pencerede önce girişsiz, sonra <strong>B hesabı</strong>; ikisinde de geliştirici araçları (konsol) açık</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> A hesabının "Test parkı A" kaydının kimliği (id) not alınmış; ekranda göstermek sorun değil, test verisi</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Av komutları hazır metin olarak bir not dosyasında (referans: <code>sablonlar/sql/03_auth_rls.sql</code> sonundaki üç satır); asistan yazmaz, yapıştırır</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> AI sohbeti Supabase MCP ile geliştirme projesine bağlı; gösterilecek prompt: Ders 7 · Adım 3 promptu</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Supabase panelinde Advisors → Security Advisor sayfası açık (yedek gösterim)</li>
+</ul>
+<h3 id="sahne-akisi_3">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:30</td>
+<td>🎤 Eğitmen</td>
+<td>Slayt: K4–K7</td>
+<td>Gereksinim</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1:30</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: "bende çalışıyor" yetmez; sahadan örnek</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3:00</td>
+<td>🎤 Eğitmen</td>
+<td>Slayt: üç av denemesi ve beklenen sonuç</td>
+<td>Kavram: negatif test, izin hatası ve "etkilenen satır 0", hata yok ≠ başarı, güvenlik uyarı listesi</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:30</td>
+<td>🛠️ Asistan ekranı, 🎤 eğitmen anlatır</td>
+<td>İki tarayıcı penceresi + konsol + AI sohbeti</td>
+<td>Demo: üç av denemesi, sayfayı yenileyip doğrulama, MCP ile güvenlik uyarıları</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>🎤 Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_3">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong>
+"Merhaba. Kapıyı kurduk, kilitleri taktık. Şimdi en keyifli kısım: kendi kilitlerimizi kırmayı deneyeceğiz. Bu videonun sonunda bir güvenlik kuralının gerçekten çalıştığını nasıl kanıtlayacağınızı ve Supabase'in güvenlik uyarı listesini nasıl okuyacağınızı bileceksiniz. Canlı derste buna 'yetkisiz erişim avı' diyoruz ve orada açık bulmak başarı sayılıyor."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: K4–K7 slaytı]</strong>
+"Kriterlerimiz: K4, kullanıcı başka birinin kaydını düzenleyemiyor ve silemiyor. K5, kullanıcı kendini admin yapamıyor; avdaki denemede istek reddediliyor. K6, Supabase güvenlik uyarı listesi boş. K7, bir takım arkadaşı yetkisiz erişimi denedi ve başaramadı."</p>
+<p><strong>Sahne 3 · [Eğitmen]</strong>
+"Neden bu kadar uğraşıyoruz? Çünkü bir güvenlik kuralını yazan kişi onu genellikle kendi hesabıyla dener. Kendi kaydını düzenler, çalışır, 'tamam' der. Ama asıl soru kuralın sizin için çalışması değil, <strong>başkasını durdurmasıdır.</strong> Kendi kaydınızı düzenleyebilmeniz, başkasının kaydını düzenleyemediğinizi kanıtlamaz.</p>
+<p>Sahadan bir örnek. Kabul testlerinde sık gördüğümüz bir durum: test senaryoları hep 'kullanıcı şunu yapabilmeli' diye yazılır, 'kullanıcı şunu yapamamalı' diye bir satır hiç olmaz. Sistem kabul edilir, birkaç ay sonra bir kullanıcı yanlışlıkla başka bir birimin kaydını değiştirince açık ortaya çıkar. Kabul testine 'yapamamalı' satırlarını eklemek, en ucuz güvenlik önlemidir."</p>
+<p><strong>Sahne 4 · [Eğitmen · Ekran: üç av denemesi slaytı]</strong>
+"Avda üç deneme yapacağız; üçü de yetki matrisinde ❌ olan hücrelerden geliyor.</p>
+<p>Birinci deneme: <strong>giriş yapmadan</strong> başkasının kaydını güncellemek. Matriste anonim için 'düzenle' ❌.</p>
+<p>İkinci deneme: <strong>kendi hesabınla</strong> arkadaşının kaydını silmek. Matriste kullanıcı için 'sil: yalnızca kendi kaydı'.</p>
+<p>Üçüncü deneme: <strong>kendini admin yapmak.</strong> Matriste 'rol değiştir' ❌, kullanıcı kendi rolünü bile değiştiremez.</p>
+<p>Bu denemeleri arayüzden değil, tarayıcının konsolundan yapıyoruz. Neden? Çünkü düğmeler zaten gizli. Düğmeyi gizlemek güvenlik değil demiştik; şimdi bunu kanıtlıyoruz. Konsol, düğme olmadan doğrudan veritabanına istek göndermenin yoludur; kötü niyetli biri de tam böyle dener.</p>
+<p>Beklenen sonuç: üçünde de <strong>kayıt değişmez</strong>, ama iki farklı biçimde. İzin hiç verilmemişse, örneğin giriş yapmamış biri yazmaya ya da biri kendi rolünü değiştirmeye kalkarsa, istek açıkça reddedilir: izin hatası. İzin var ama kural o satıra dokundurmuyorsa önemli bir ayrıntı devreye girer: RLS bir güncellemeyi ya da silmeyi engellediğinde kırmızı bir hata vermez. Sessizce 'senin dokunabileceğin böyle bir satır yok' der ve hiçbir satırı değiştirmez. Yani 'hata çıkmadı' sonucu, işlemin başarılı olduğu anlamına gelmez. Bu yüzden her denemeden sonra iki şeye bakarız: etkilenen satır sayısı ve sayfayı yenileyince kaydın yerinde, değişmemiş durması.</p>
+<p>Bir de karşı kontrol: yasak olanın engellendiğini gördük; izinli olan hâlâ çalışıyor mu? A hesabı kendi kaydını hâlâ düzenleyebiliyor olmalı. Her şeyi engelleyen bir kural da yanlış kuraldır.</p>
+<p>Avın ikinci yarısı: <strong>güvenlik uyarıları.</strong> Supabase projenizi kendisi tarar ve bir uyarı listesi çıkarır: RLS'i kapalı bir tablo, hangi şemada çalışacağı sabitlenmemiş bir fonksiyon gibi. Bu listeyi AI'a MCP üzerinden getirtip her uyarının ne anlama geldiğini açıklatacağız. K6 için hedef: güvenlik listesi boş."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: gizli pencere, giriş yok, konsol açık]</strong>
+"Birinci deneme. Gizli pencerede giriş yapılmamış. Asistan hazır komutu yapıştırıyor: A hesabının kaydının adını 'x' yapmaya çalışan bir güncelleme. Sonuç geldi: izin hatası, 'permission denied'. Giriş yapmamış kullanıcıya yazma izni hiç verilmemiş. Sayfayı yeniliyoruz: kaydın adı hâlâ 'Test parkı A'. ✅</p>
+<p><strong>[Asistan ekranı: gizli pencerede B hesabıyla giriş, konsol]</strong>
+İkinci deneme. Şimdi gizli pencerede B hesabıyla giriş yaptık. Asistan A'nın kaydını silmeye çalışan komutu yapıştırıyor. Etkilenen satır 0. <strong>[Asistan ekranı: normal pencere, A hesabı, sayfa yenileniyor]</strong> Normal pencerede A hesabıyla sayfayı yeniliyoruz: kayıt yerinde. K4 ✅</p>
+<p><strong>[Asistan ekranı: gizli pencere, B hesabı, konsol]</strong>
+Üçüncü deneme. B hesabı kendi profilindeki rolü 'admin' yapmaya çalışıyor. Yine izin hatası. Profillerde kullanıcıya güncelleme izni yoktu; görevli geçirmedi. K5 ✅</p>
+<p><strong>[Asistan ekranı: normal pencere, A hesabı kendi kaydını düzenliyor]</strong>
+Karşı kontrol: A hesabı kendi kaydının açıklamasını değiştiriyor; değişiklik kaydedildi. İzinli işlem çalışıyor.</p>
+<p>Şunu da söyleyelim: denemelerden biri başarılı olsaydı, yani kayıt değişseydi, bu derste başarı sayılırdı. Açığı bulduk demektir; K4'ü ❌ işaretler, yetki matrisiyle karşılaştırır, RLS politikasını yeniden isterdik.</p>
+<p><strong>[Asistan ekranı: AI sohbeti, Ders 7 · Adım 3 promptu]</strong>
+Şimdi güvenlik uyarıları. Prompt: 'Supabase'in güvenlik ve performans uyarılarını getir ve her biri için ne yapılması gerektiğini açıkla.' AI MCP üzerinden listeyi getiriyor. Güvenlik bölümünde uyarı yok. Performans tarafında bir öneri varsa okuyup not alıyoruz; K6'nın konusu güvenlik listesi. <strong>[Asistan ekranı: Supabase paneli, Security Advisor]</strong> Aynı sonucu panelde de görüyoruz. K6 ✅</p>
+<p>Bir uyarı çıksaydı ne yapardık? AI'a 'bu uyarıyı sade Türkçeyle açıkla ve en küçük düzeltmeyi öner, uygulamadan önce SQL'i göster' derdik; düzeltmeyi de aynı onay sorularıyla okurduk."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong>
+"Toparlayalım. Bir politikanın çalıştığını kendi hesabınızla değil, yasak olan işlemi başka bir kullanıcı olarak ya da giriş yapmadan deneyerek kanıtlarsınız. Sonuç izin hatası ya da 'etkilenen satır 0' ve sayfayı yenileyince değişmemiş kayıttır; hata çıkmaması tek başına kanıt değildir. İzinli işlemin hâlâ çalıştığını da kontrol edersiniz. Kontrol sorumuz: <strong>Bir politikanın çalıştığını hangi denemeyle kanıtlarsın?</strong> Salı akşamı takımlar halinde birbirinizin uygulamasında av yapacağız. Bulduğunuz her açığı sohbete yazın; o akşam açık bulmak başarıdır."</p>
+<h3 id="kontrol-sorusu_3">✅ Kontrol sorusu</h3>
+<p><strong>Bir politikanın çalıştığını hangi denemeyle kanıtlarsın?</strong></p>
+<p><strong>Beklenen cevap:</strong> Matriste ❌ olan işlemi yetkisiz biri olarak denemekle: giriş yapmadan ya da başka bir kullanıcının hesabıyla (ör. B ile A'nın kaydını silmek, kendini admin yapmak). Sonuç izin hatası ya da "etkilenen satır 0" olmalı ve sayfa yenilenince kayıt değişmemiş olmalı; ayrıca sahibin kendi kaydını hâlâ düzenleyebildiği kontrol edilir.</p>
+<h3 id="video-aciklamasi-youtube_3">📝 Video açıklaması (YouTube)</h3>
+<p>Yetkisiz erişim avı: giriş yapmadan güncelleme, başkasının kaydını silme ve kendini admin yapma denemeleriyle RLS politikalarını sınıyor, izin hatası ile "etkilenen satır 0" sonucunu yorumluyor ve Supabase güvenlik uyarılarını MCP ile okuyoruz.
+Branch: <code>lesson-7-done</code> · İlgili prompt: Ders 7 · Adım 3 (Güvenlik uyarıları, MCP) ve Adım 4 (Av) · Av komutları: <code>sablonlar/sql/03_auth_rls.sql</code>
+Kaynaklar: Row Level Security https://supabase.com/docs/guides/database/postgres/row-level-security · Supabase belgeleri https://supabase.com/docs</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

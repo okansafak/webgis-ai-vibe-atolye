@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders 0 · Kurulum günü · OpenGIS Türkiye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#1f1a17;overflow:hidden}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#deck section{position:absolute;inset:0;box-sizing:border-box;display:none;overflow:hidden}
+#deck section.active{display:flex}
+section aside{display:none}
+section{background:#FFFCFA;color:#2B2522;font-family:'Poppins',Arial,sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px}
+section.cover{padding:128px;align-items:center;justify-content:center;gap:24px}
+section.orange{background:#F29100;color:#2A1A05;padding:128px;justify-content:center;gap:40px}
+section.cream{background:#FFF6E8}
+.arc{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.logo{position:absolute;right:96px;top:48px;width:128px;height:121px;object-fit:contain}
+.logo-big{width:244px;height:230px;object-fit:contain}
+.foot{position:absolute;left:128px;bottom:64px;width:1100px;font-size:24px;color:#7A6F6A}
+.pg{position:absolute;right:44px;bottom:56px;width:80px;font-size:28px;font-weight:700;color:#2A1A05;text-align:right}
+.head{display:flex;flex-direction:column;gap:8px}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#A85700}
+.orange .eyebrow{color:#2A1A05;font-weight:700;letter-spacing:4px}
+.cover .eyebrow{text-align:center;letter-spacing:4px}
+h1{font-size:112px;font-weight:800;font-style:italic;line-height:1.05;text-align:center;color:#2B2522;margin:0}
+h2{font-size:64px;font-weight:700;line-height:1.1;color:#2B2522;margin:0}
+.orange h2{font-size:80px;font-weight:800;color:#2A1A05;max-width:1450px}
+h3{font-size:28px;font-weight:700;line-height:1.25;color:#2B2522;margin:0}
+p{font-size:24px;line-height:1.45;margin:0;color:#574D48}
+.subtitle{font-size:44px;font-weight:600;font-style:italic;text-align:center;color:#2B2522;max-width:1500px}
+.small{font-size:28px;text-align:center;color:#574D48}
+.orange p.lead{font-size:34px;color:#2A1A05;max-width:1300px}
+.row{display:flex;gap:20px;flex:1}
+.tcard{flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:28px 20px}
+.tcard h3{font-size:24px}
+.tcard .num{font-size:48px;font-weight:800;line-height:1;color:#CF7300}
+.tcard .min{font-size:22px;font-weight:700;color:#157A07}
+.tcard.live{border-top-color:#1EBE0A}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{display:flex;flex-direction:column;gap:12px;background:#FFFFFF;border:1px solid #F1E2CC;border-radius:16px;padding:32px 36px}
+.card h3{font-size:32px}
+.card p{font-size:26px}
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:96px 1fr 220px;align-items:baseline;padding:16px 0;border-top:2px solid #F1E2CC}
+.step .n{font-size:44px;font-weight:800;color:#CF7300}
+.step .st{display:flex;flex-direction:column;gap:4px}
+.step .t{font-size:32px;font-weight:700;color:#2B2522}
+.step .d{font-size:24px;color:#574D48}
+.step .tag{font-size:22px;font-weight:700;color:#157A07;text-align:right}
+.prompt{background:#2B2522;border-radius:20px;padding:40px 48px;display:flex;flex-direction:column;gap:6px}
+.prompt p{font-family:ui-monospace,Consolas,monospace;font-size:24px;line-height:1.45;color:#FFF6E8}
+.prompt p.c{color:#F7A630}
+.note{font-size:26px;color:#3F3733}
+.checklist{display:flex;flex-direction:column;gap:16px}
+.ck{display:flex;gap:24px;align-items:baseline;border-left:6px solid #F29100;padding:8px 28px;background:#FFFFFF;border-radius:0 12px 12px 0}
+.ck p{font-size:28px;color:#2B2522}
+.ck.g{border-left-color:#1EBE0A}
+.callout{display:flex;gap:28px;align-items:center;background:#FFFFFF;border:2px solid #1EBE0A;border-radius:24px;padding:32px 44px}
+.callout p{font-size:32px;font-weight:600;line-height:1.35;color:#2B2522}
+table{border-collapse:collapse;width:100%;background:#FFFFFF;border-radius:16px}
+th{font-size:24px;font-weight:700;text-align:left;padding:16px 24px;background:#F29100;color:#2A1A05}
+td{font-size:24px;line-height:1.4;padding:16px 24px;border-bottom:1px solid #F1E2CC;color:#3F3733;vertical-align:top}
+td.b{font-weight:600;color:#2B2522}
+.hw{display:flex;flex-direction:column;gap:20px}
+.hwi{display:flex;gap:24px;align-items:baseline}
+.hwi .n{font-size:40px;font-weight:800;color:#CF7300;width:56px}
+.hwi p{font-size:34px;color:#2B2522}
+.meta{font-size:26px;font-weight:600;color:#157A07}
+
+/* Eğitmen + teknik asistan biçimi */
+section.vaka{background:#F6F1FC}
+.vaka .eyebrow{color:#6B3FA0}
+.card.hl{border:2px solid #1EBE0A}
+.tcard.vk{border-top-color:#8E5CC9}
+.tcard .who{font-size:18px;line-height:1.35;color:#7A6F6A;margin-top:auto}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.role{background:#FFFFFF;border:1px solid #F1E2CC;border-top:6px solid #F29100;border-radius:20px;padding:32px 28px;display:flex;flex-direction:column;gap:12px}
+.role .ri{font-size:56px;line-height:1}
+.role h3{font-size:32px}
+.role p{font-size:24px}
+.story{background:#FFFFFF;border-left:8px solid #F29100;border-radius:0 16px 16px 0;padding:24px 36px}
+.story p{font-size:28px;line-height:1.45;color:#2B2522}
+table.k th{font-size:22px;padding:12px 20px}
+table.k td{font-size:22px;padding:10px 20px}
+.kk{color:#7ED957}
+.tn{font-size:18px;font-weight:600;color:#6B3FA0;background:#F1E8FB;border-radius:999px;padding:2px 12px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col{display:flex;flex-direction:column;gap:12px}
+.col h3{font-size:30px;margin-bottom:4px}
+.col .ck p{font-size:24px}
+
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:30vh;overflow:auto;background:rgba(43,37,34,.95);color:#FFF6E8;font:16px/1.5 Poppins,Arial,sans-serif;padding:16px 24px;display:none}
+#hud{position:fixed;right:12px;bottom:10px;color:#cdbfb6;font:13px Poppins,Arial,sans-serif;opacity:.7}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;background:none}
+  #deck{position:static;transform:none!important}
+  #deck section{display:flex!important;position:relative;width:1920px;height:1080px;page-break-after:always}
+  #notes,#hud{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="deck">
+<section id="cover" class="cover" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="40" cy="300" r="700" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="2080" cy="1020" r="380" fill="#F29100"/><circle cx="1530" cy="150" r="230" fill="none" stroke="#F29100" stroke-width="2"/><circle cx="140" cy="1010" r="14" fill="#F29100"/><circle cx="184" cy="1010" r="14" fill="#F29100"/><circle cx="228" cy="1010" r="14" fill="#F29100"/></svg>
+<img class="logo-big" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="eyebrow">Hafta 0 · Pazar · 20:30–22:30 · Sprint 0</p>
+<h1>Ders 0</h1>
+<p class="subtitle">Kurulum günü</p>
+<p class="small">Web GIS + AI Vibe Coding Atölyesi</p>
+<aside>Hoş geldiniz. Bu akşamı mentörler yürütür; ana eğitmen açılışı yapar ve kabul kriterlerini sayar. Bugün kod yok, harita yok: proje ortamını kuruyoruz. Salı dersine herkes çalışan bir kurulumla gelecek.</aside>
+</section>
+
+<section id="baglam" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Proje bağlamı · Sprint 0</p><h2>Kadıköy Kent Platformu</h2></div>
+<p class="note">Kadıköy Belediyesi; yeşil alanları, deprem verisini ve binaları tek bir web haritasında gösteren halka açık bir uygulama istiyor. Önümüzdeki dört haftada projenin ekibi sizsiniz.</p>
+<div class="roles">
+<div class="role"><p class="ri">🎤</p><h3>Ana eğitmen</h3><p>Proje yöneticisi: Sprint 0'ı açar, kabul kriterlerini sayar, onay sorularını okur</p></div>
+<div class="role"><p class="ri">🤖</p><h3>AI asistanı</h3><p>Yazılım ekibi: bugün ilk kez cevap verir ve MCP ile veritabanına bağlanır</p></div>
+<div class="role"><p class="ri">🛠️</p><h3>Mentörler ve teknik asistan</h3><p>Kurulumu yürütür, sorunları alt odada çözer, bağlantıları kurar</p></div>
+<div class="role"><p class="ri">🎓</p><h3>Siz</h3><p>Ekip üyeleri: kendi bilgisayarınızda hesapları ve araçları hazırlarsınız</p></div>
+</div>
+<p class="meta">Bugünkü teslimat: hesaplar, erişimler ve araçlar. Ortam hazırlığı da bir teslimattır.</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">02</p>
+<aside>Proje ekibi benzetmesini kurun: gerçek projelerde de ekip çalışmaya başlamadan önce herkesin bilgisayarı, hesabı ve yetkisi hazır olmalı. Teknik işleri mentörler yürütür; sizin işiniz listeyi ve kabul kriterlerini takip etmek.</aside>
+</section>
+
+<section id="akis" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Bu akşam</p><h2>Kurulum gününün akışı</h2></div>
+<div class="row">
+<div class="tcard"><p class="num">01</p><p class="min">00–05 dk</p><h3>Hoş geldiniz, gruplar ve takımlar</h3><p class="who">🎤 Sprint 0 · 🛠️ Katılımcı listesi</p></div>
+<div class="tcard vk"><p class="num">02</p><p class="min">05–10 dk</p><h3>Sahadan vaka</h3><p class="who">🎤 Deneyim</p></div>
+<div class="tcard live"><p class="num">03</p><p class="min">10–50 dk</p><h3>Kontrol listesi: Node, Git, VS Code, AI asistanı</h3><p class="who">🎤 K1–K2 sayar · 🛠️ Alt oda</p></div>
+<div class="tcard live"><p class="num">04</p><p class="min">50–80 dk</p><h3>Fork, klon, ilk commit ve push</h3><p class="who">🎤 K3 · 🛠️ Push hataları</p></div>
+<div class="tcard live"><p class="num">05</p><p class="min">80–110 dk</p><h3>Supabase projesi ve MCP bağlantısı</h3><p class="who">🎤 Onay soruları · 🛠️ Bağlantı</p></div>
+<div class="tcard"><p class="num">06</p><p class="min">110–120 dk</p><h3>Takım içi tema seçimi</h3><p class="who">🎤 Eksik listesi · 🛠️ Nöbetçi mentör</p></div>
+</div>
+<p class="note">Turuncu: slayt ve takım · Yeşil: canlı kurulum · Mor: sahadan vaka. 🛠️ bugün mentörler ve teknik asistan. Her adımın sonunda sohbete ✅ ya da ❌ yazın.</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">03</p>
+<aside>Akışı kısaca okuyun. Asıl zaman canlı kurulumda; sorunlu katılımcılar alt odaya alınır, ana oda akışa devam eder. Hoş geldiniz bölümü kısa; takımların tanışması son 10 dakikaya kayabilir.</aside>
+</section>
+
+<section id="cikis" class="orange" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yaylar" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#FFF6E8" stroke-width="2"/><circle cx="1760" cy="980" r="250" fill="#F7A630"/></svg>
+<p class="eyebrow">Bugünün çıkışı</p>
+<h2>Herkes Salı dersine çalışan bir kurulumla gelir.</h2>
+<p class="lead">Node, Git, VS Code, AI asistanı, GitHub'da ilk push, Supabase geliştirme projesi ve MCP bağlantısı.</p>
+<aside>Bu akşamın sonunda herkesin neyi göstermesi gerektiğini net söyleyin. Kurulumu bitmeyenler listeye yazılır; Salı dersine kurulumu bitmemiş kimse girmemelidir.</aside>
+</section>
+
+<section id="hikaye" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Gereksinim · kullanıcı hikâyesi</p><h2>Ne istiyoruz, nasıl kontrol edeceğiz?</h2></div>
+<div class="story"><p><b>Bir proje ekibi üyesi olarak</b>, Salı'dan önce bütün araçlarımın, hesaplarımın ve erişimlerimin çalıştığını görmek istiyorum, <b>böylece</b> ilk sprint gününü kurulumla değil, haritayı üretmekle geçirebilirim.</p></div>
+<table class="k">
+<tr><th>#</th><th>Kabul kriteri</th><th>Nasıl kontrol edilir?</th></tr>
+<tr><td class="b">K1 · K2</td><td>Node, npm, Git kurulu; VS Code ve AI asistanı çalışıyor</td><td>Üç komut sürüm gösteriyor, AI cevap veriyor</td></tr>
+<tr><td class="b">K3</td><td>GitHub'da kendi deposu ve ilk commit'i var</td><td>GitHub'da kendi adıyla bir commit</td></tr>
+<tr><td class="b">K4</td><td>Supabase geliştirme projesi açık</td><td>Panelde proje var, gerçek ya da kişisel veri yok</td></tr>
+<tr><td class="b">K5</td><td>AI, MCP üzerinden veritabanına bağlanıyor</td><td>Test sorusuna cevap geliyor (boş liste de olur)</td></tr>
+<tr><td class="b">K6</td><td>Hiçbir gizli anahtar paylaşılmadı</td><td>Sohbette, ekranda, GitHub'da service role key yok</td></tr>
+<tr><td class="b">K7</td><td>Takım ve tema belli</td><td>Takım arkadaşlarını ve temasını söyleyebiliyor</td></tr>
+</table>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">05</p>
+<aside>Hikâyeyi ve kriterleri sesli okuyun. Bu tablo akşam boyunca sizin sayım listeniz: her bölümün sonunda ilgili kriter için sohbetteki ✅ / ❌ sayısını söyleyin. K1 ve K2 ders dokümanında ayrı satırlardır, burada birlikte sayılır.</aside>
+</section>
+
+<section id="vaka" class="vaka" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="1760" cy="980" r="420" fill="none" stroke="#D9C9F2" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#E8DDF8"/></svg>
+<div class="head"><p class="eyebrow">Sahadan vaka · 5 dk</p><h2>"Sunucular gelince başlarız"</h2></div>
+<div class="grid2">
+<div class="card"><h3>Proje</h3><p>Bir büyükşehir altyapı birimi için web tabanlı CBS portalı (2010'ların başı).</p></div>
+<div class="card"><h3>Ne isteniyordu?</h3><p>Sözleşme imzalanır imzalanmaz geliştirme; iş planında ilk haftadan veri entegrasyonu vardı.</p></div>
+<div class="card"><h3>Ne oldu?</h3><p>Sunucu, VPN ve veritabanı yetkileri üç ayrı birimin onayını bekledi; kimse sahibi değildi. İlk iki hafta beklemeyle geçti, takvim kaydı.</p></div>
+<div class="card hl"><h3>Ders</h3><p>Ortam hazırlığı da bir teslimattır: bir kontrol listesi, bir sahibi ve bir son tarihi olur. Bugünkü liste bu yüzden var.</p></div>
+</div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">06</p>
+<aside>Bu sizin sahneniz: kod yok, deneyim var. Örnek vakayı kendi deneyiminizle değiştirebilirsiniz; kurum adı ve gizli bilgi vermeyin. Şablon: Eğitmen rehberi.</aside>
+</section>
+
+<section id="adimlar" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Canlı kurulum</p><h2>Bugün birlikte</h2></div>
+<div class="steps">
+<div class="step"><p class="n">1</p><div class="st"><p class="t">Kontrol listesi</p><p class="d">Node, Git, VS Code, AI asistanı, GitHub hesabı. Herkes ekranını gösterir; sorunlular alt odaya. (K1, K2)</p></div><p class="tag">10–50 dk</p></div>
+<div class="step"><p class="n">2</p><div class="st"><p class="t">İlk commit ve push</p><p class="d">Starter deposunu fork'la, klonla, ilk commit'i GitHub'a gönder. (K3)</p></div><p class="tag">50–80 dk</p></div>
+<div class="step"><p class="n">3</p><div class="st"><p class="t">Supabase ve MCP</p><p class="d">Geliştirme projesini aç, MCP bağlantısını kur, test sorusunu sor. (K4, K5, K6)</p></div><p class="tag">80–110 dk</p></div>
+<div class="step"><p class="n">4</p><div class="st"><p class="t">Takım ve tema</p><p class="d">Takım içinde tema seçimi, Salı dersine hazırlık. (K7)</p></div><p class="tag">110–120 dk</p></div>
+</div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">07</p>
+<aside>Her adımın sonunda ✅ / ❌ sayımı yapın. Komutları mentörler gösterir; takılan katılımcıyı alt odaya alın, ana odada akışı bekletmeyin.</aside>
+</section>
+
+<section id="mcp" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">MCP test sorusu</p><h2>AI veritabanını görüyor mu?</h2></div>
+<div class="prompt">
+<p>Veritabanımda hangi tablolar var? MCP araçlarını kullan. <span class="kk">← K5</span></p>
+</div>
+<div class="checklist">
+<div class="ck"><p>Hangi projeye bağlanıyor? Paneldeki <b>geliştirme projesinin</b> adı mı?</p></div>
+<div class="ck"><p>Sadece listeleme mi yapıyor? İstekte DROP ya da DELETE var mı?</p></div>
+<div class="ck"><p>Anahtar ya da şifre istiyor mu? Service role key isterse <b>reddedin</b>. (K6)</p></div>
+</div>
+<div class="callout"><p>Cevap boş bir liste de olabilir: önemli olan bağlantının çalışması.</p></div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">08</p>
+<aside>AI bir MCP aracını çalıştırmak için onay isterse bu üç soruyu sesli okuyun; mentör "tamam" demeden onay verilmez. MCP OAuth ile bağlanır, hiçbir anahtar paylaşılmaz. Ayrıntı: MCP güvenliği sayfası.</aside>
+</section>
+
+<section id="denetim" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Denetim</p><h2>Kurulumu kontrol ediyoruz</h2></div>
+<div class="cols">
+<div class="col"><h3>✅ Sonuç denetimi · hepimiz</h3>
+<div class="ck"><p><b>K1–K2</b> Sürümler görünüyor, AI cevap veriyor</p></div>
+<div class="ck"><p><b>K3</b> GitHub'da kendi commit'i görünüyor</p></div>
+<div class="ck"><p><b>K4</b> Geliştirme projesi açık, gerçek veri yok</p></div>
+<div class="ck"><p><b>K5</b> MCP test sorusuna cevap geldi</p></div>
+<div class="ck"><p><b>K6</b> Service role key hiçbir yerde yok</p></div>
+<div class="ck"><p><b>K7</b> Takım ve tema belli</p></div>
+</div>
+<div class="col"><h3>🔍 Teknik kontrol · mentörler</h3>
+<div class="ck g"><p>node -v, npm -v, git --version sürüm döndürüyor</p></div>
+<div class="ck g"><p>AI asistanı basit bir soruya cevap veriyor</p></div>
+<div class="ck g"><p>GitHub'da kendi commit'i görünüyor</p></div>
+<div class="ck g"><p>Supabase geliştirme projesi açık, veri yok</p></div>
+<div class="ck g"><p>MCP test sorusu cevaplanıyor</p></div>
+</div>
+</div>
+<div class="callout"><p>MCP test sorusuna cevap alanlar sohbete ✅ yazsın.</p></div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">09</p>
+<aside>Sol sütunu sesli okuyun ve ✅ sayısını söyleyin. Sağ sütunu mentörler her katılımcı için Başlarken sayfasındaki listede işaretler. Eksik kalanların adını not alın.</aside>
+</section>
+
+<section id="gorevler" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Görevler · karışık grup</p><h2>Herkes kendi hızında</h2></div>
+<div class="grid2">
+<div class="card"><h3>Temel</h3><p>Kontrol listesini eksiksiz tamamla.</p><p class="meta">Başarı: K1–K7 karşılandı</p></div>
+<div class="card hl"><h3>İleri</h3><p>Takımın teması için ilk kullanıcı hikâyesini ve en az üç kabul kriterini yaz. AI'a "Bu hikâyede belirsiz olan ne?" diye sor, cevaba göre düzelt.</p><p class="meta">Başarı: hikâye ve kriterler README'de, belirsizlikler giderilmiş</p></div>
+</div>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">10</p>
+<aside>Kurulumu erken bitirenler ileri göreve geçer. İleri görev, Salı'dan itibaren her derste yapacağımız işin provası: önce gereksinim, sonra prompt.</aside>
+</section>
+
+<section id="hatalar" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Takılırsanız</p><h2>Sık sorunlar</h2></div>
+<table class="k">
+<tr><th>Belirti</th><th>Neden</th><th>Çözüm</th><th>Kim</th></tr>
+<tr><td class="b">node tanınmıyor</td><td>Terminal yeniden açılmamış</td><td>Terminali kapatıp aç, PATH'e bak</td><td>🛠️ Mentör</td></tr>
+<tr><td class="b">git push şifre kabul etmiyor</td><td>GitHub şifreyle push'a izin vermiyor</td><td>gh auth login ya da erişim tokenı</td><td>🛠️ Mentör</td></tr>
+<tr><td class="b">MCP araçları görünmüyor</td><td>OAuth onayı yok, istemci yeniden başlamamış</td><td>Yeniden yetkilendir, istemciyi yeniden başlat</td><td>🛠️ Asistan / mentör</td></tr>
+<tr><td class="b">Kurumsal bilgisayarda kurulum engelli</td><td>Yönetici izni yok</td><td>Kişisel bilgisayar ya da Codespaces</td><td>🛠️ Mentör</td></tr>
+<tr><td class="b">AI ya da rehber service role key istiyor</td><td>Tam yetkili anahtar gereksiz</td><td>Reddedin; MCP OAuth ile bağlanır</td><td>🎤 Eğitmen</td></tr>
+<tr><td class="b">MCP başka projeye bağlı</td><td>Bağlantıda başka proje seçilmiş</td><td>Kesin, geliştirme projesiyle yeniden kurun</td><td>🎤 fark eder · 🛠️ düzeltir</td></tr>
+</table>
+<p class="note">Kurulumu bitmeyenler için Pazartesi akşamı nöbetçi mentörle 30 dakikalık ek oturum.</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">11</p>
+<aside>Bu tabloyu sorun çıktığında açın. 🛠️ satırları mentörler ve teknik asistan çözer; 🎤 satırları kod bilmeden fark edilir: anahtar isteyen bir AI ya da yanlış projeye bağlanan bir MCP gördüğünüzde durdurun.</aside>
+</section>
+
+<section id="kapanis" class="cream" data-transition="fade">
+<svg class="arc" aria-label="Dekoratif yay" width="1920" height="1080" viewBox="0 0 1920 1080"><circle cx="-1100" cy="540" r="1180" fill="none" stroke="#1EBE0A" stroke-width="2"/><circle cx="1920" cy="1080" r="150" fill="#F29100"/></svg>
+<div class="head"><p class="eyebrow">Ders 1'e hazırlık</p><h2>Salı'ya hazır gel</h2></div>
+<div class="hw">
+<div class="hwi"><p class="n">1</p><p>Kontrol listesinde eksik varsa Pazartesi akşamı nöbetçi mentörle tamamla</p></div>
+<div class="hwi"><p class="n">2</p><p>Paket 1 videolarını izle: Vibe Coding, prompt, Git, React + Vite</p></div>
+<div class="hwi"><p class="n">3</p><p>Takımının temasını ve sorununu bir cümleyle söyleyebilecek hâle getir</p></div>
+</div>
+<p class="meta">Salı 20:30 · Ders 1: Proje iskeleti ve ilk harita</p>
+<img class="logo" src="../assets/logo.jpg" alt="OpenGIS Türkiye logosu">
+<p class="foot">OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi · Ders 0</p>
+<p class="pg">12</p>
+<aside>Kapanış: kurulumu bitmeyenlerin listesini mentörlere verin ve nöbetçi mentörü duyurun. Salı dersine kurulumu bitmemiş kimse girmemelidir. Teşekkürler.</aside>
+</section>
+
+</div>
+<div id="notes"></div>
+<div id="hud">← → gezin · N notlar · F tam ekran · P yazdır/PDF</div>
+<script>
+const S=[...document.querySelectorAll('#deck section')];let i=0;
+const deck=document.getElementById('deck'),notes=document.getElementById('notes');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform=`translate(-50%,-50%) scale(${s})`;}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('active',k===i));
+ const a=S[i].querySelector('aside');notes.textContent=a?a.textContent:'';location.hash=i+1;}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))show(i+1);
+ else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);
+ else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
+ else if(e.key.toLowerCase()==='n')notes.style.display=notes.style.display==='block'?'none':'block';
+ else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+ else if(e.key.toLowerCase()==='p')window.print();});
+deck.addEventListener('click',e=>show(e.clientX>innerWidth/2?i+1:i-1));
+document.querySelectorAll('img').forEach(im=>{const h=()=>im.style.visibility='hidden';if(im.complete&&!im.naturalWidth)h();im.addEventListener('error',h);});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

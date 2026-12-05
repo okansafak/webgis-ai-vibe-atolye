@@ -1,0 +1,3397 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Katılımcılar, mentörler ve eğitmenler için atölye el kitabı">
+      
+      
+      
+      
+        <link rel="prev" href="../paket-0/">
+      
+      
+        <link rel="next" href="../paket-2/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/logo.jpg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Paket 1 - OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Poppins";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="orange" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#paket-1-vibe-coding-prompt-git-react-vite" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../../.." title="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" class="md-header__button md-logo" aria-label="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Paket 1
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/okansafak/webgis-ai-vibe-atolye" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Sekmeler" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Ana sayfa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../genel/program/" class="md-tabs__link">
+          
+  
+  
+  Genel
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../katilimci/baslarken/" class="md-tabs__link">
+          
+  
+  
+  Katılımcı
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../mentor/rol-ve-sorumluluklar/" class="md-tabs__link">
+          
+  
+  
+  Mentör
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../egitmen/egitmen-rehberi/" class="md-tabs__link">
+          
+  
+  
+  Eğitmen
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../dersler/" class="md-tabs__link">
+          
+  
+  
+  Dersler
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Videolar
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../araclar/opencode/" class="md-tabs__link">
+          
+  
+  
+  Kaynaklar
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" class="md-nav__button md-logo" aria-label="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpg" alt="logo">
+
+    </a>
+    OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/okansafak/webgis-ai-vibe-atolye" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Genel
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/program/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Program
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/proje-modeli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proje modeli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/mimari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mimari
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/sozluk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sözlük
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Katılımcı
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Katılımcı
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/baslarken/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Başlarken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/haftalik-akis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Haftalık akış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/odev-teslim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ödev teslimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/degerlendirme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Değerlendirme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/final-sunumu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final sunumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/sss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mentör
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mentör
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/rol-ve-sorumluluklar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/hazirlik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hazırlık
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/pazar-oturumu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pazar oturumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/kod-inceleme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kod inceleme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/taninma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tanınma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eğitmen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Eğitmen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/egitmen-rehberi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eğitmen rehberi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/ders-oncesi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders öncesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/starter-deposu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starter deposu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dersler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dersler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel bakış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-0-kurulum-gunu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 0 · Kurulum günü
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 1 · Proje iskeleti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 2 · Supabase, MCP, MVT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 3 · Etkileşim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 4 · Dashboard ve buffer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 5 · Zaman serisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 6 · 3D ve Story Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 7 · Auth ve RLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 8 · Deploy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sunumlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sunumlar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Videolar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Videolar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Üretim planı
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Senaryolar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 1
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paket-hazirligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paket hazırlığı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-vibe-coding-nedir-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Vibe Coding nedir? (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 Vibe Coding nedir? (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-iyi-bir-prompt-nasil-yazilir-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 İyi bir prompt nasıl yazılır? (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 İyi bir prompt nasıl yazılır? (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-git-ve-github-geri-alma-tusun-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Git ve GitHub: geri alma tuşun (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Git ve GitHub: geri alma tuşun (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-react-vite-maplibre-iskeleti-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 React + Vite + MapLibre iskeleti (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 React + Vite + MapLibre iskeleti (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kaynaklar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kaynaklar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../araclar/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenCode kurulumu (CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mcp/kurulum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP kurulumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mcp/guvenlik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP güvenliği
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../promptlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt kütüphanesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../veri/veri-setleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veri setleri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sorun-giderme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sorun giderme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paket-hazirligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paket hazırlığı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-vibe-coding-nedir-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Vibe Coding nedir? (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 Vibe Coding nedir? (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-iyi-bir-prompt-nasil-yazilir-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 İyi bir prompt nasıl yazılır? (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 İyi bir prompt nasıl yazılır? (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-git-ve-github-geri-alma-tusun-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Git ve GitHub: geri alma tuşun (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 Git ve GitHub: geri alma tuşun (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-react-vite-maplibre-iskeleti-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 React + Vite + MapLibre iskeleti (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 React + Vite + MapLibre iskeleti (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="paket-1-vibe-coding-prompt-git-react-vite">🎬 Paket 1 · Vibe Coding, prompt, Git, React + Vite</h1>
+<blockquote>
+<p>Kaydeden: Anlatım ana eğitmen · Demo ekranı teknik asistan · Kayıt bitişi: 2 hafta önce · Yayın: Kayıt açılınca
+Canlı ders: <a href="../../../dersler/ders-1/">Ders 1</a>
+İşaretler: <strong>[Eğitmen]</strong> ana eğitmen anlatır (kamera ya da şema/slayt) · <strong>[Asistan ekranı: …]</strong> teknik asistan ekranı kullanır, eğitmen anlatır ya da sonradan seslendirir. Kod yazılmaz, okunur. Ayrıntı: <a href="../../#kim-neyi-kaydeder">Kim neyi kaydeder?</a> · Genel kurallar: <a href="../../">Video üretim planı</a></p>
+</blockquote>
+<h2 id="paket-hazirligi">Paket hazırlığı</h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Kayıt ortamı:</strong> OBS ayarlı (1920×1080, 30 fps, MKV kayıt → MP4 remux, mikrofonda Noise Suppression), VS Code yazı boyutu 18–20 pt, tarayıcı yakınlaştırması %125, bildirimler kapalı</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Demo projesi:</strong> <code>web-gis-vibe-starter</code> deposu; kullanılacak dallar <code>main</code> (iskelet, kod yok), <code>lesson-1-step-3</code>, <code>lesson-1-done</code> ve 1.1 için Kadıköy Kent Platformu'nun son hâli <code>lesson-8-done</code>. Hepsi kayıttan önce <code>npm install &amp;&amp; npm run dev</code> ile denenir — bkz. <a href="../../../egitmen/starter-deposu/">Starter deposu</a></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Supabase:</strong> Paket 1'de veritabanı kullanılmaz. Yalnızca 1.1'deki son hâl gösterimi için teknik asistanın demo geliştirme projesi; <code>.env</code> dosyası ve anahtarlar ekranda açılmaz</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Promptlar:</strong> Ders 1'deki Prompt 1a, 1b ve "Değişikliği denetle" promptu bir metin dosyasında hazır</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Excalidraw şemaları</strong> (yalnızca ad ve içerik):<ul>
+<li><code>docs/assets/semalar/paket-1-vibe-dongu.excalidraw</code> — 8 adımlı döngü çember olarak; 4. adım ("değişikliği oku") kırmızı halkayla vurgulu; ortada "küçük adım"</li>
+<li><code>docs/assets/semalar/paket-1-proje-ekibi.excalidraw</code> — iki sütun: gerçek CBS projesi (proje yöneticisi, yazılım ekibi, teknik lider, şartname, kabul testi, sprint) ↔ atölye (ana eğitmen, AI, teknik asistan, prompt, sonuç denetimi, hafta)</li>
+<li><code>docs/assets/semalar/paket-1-prompt-5-parca.excalidraw</code> — beş renkli blok: rol, bağlam, gereksinimler, kısıtlar, çıktı biçimi; her bloğun yanında proje dilindeki karşılığı ve Prompt 1a'daki K1–K6 okları</li>
+<li><code>docs/assets/semalar/paket-1-git-zaman-cizelgesi.excalidraw</code> — yatay çizgide commit noktaları ("İskelet", "Paneller", "Opaklık"), bir noktadan "AI denemesi bozuldu" dalı ve "son commit'e dön" oku; altında yerel ↔ GitHub (push)</li>
+<li><code>docs/assets/semalar/paket-1-react-bilesenler.excalidraw</code> — tarayıcı penceresi: üstte arama, solda katman paneli, ortada harita, sağda detay paneli; haritanın etrafında "React'in dışında: MapLibre" çerçevesi; altta <code>useRef</code> / <code>useEffect</code> / <code>map.remove()</code> etiketleri</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Ön prova (20 dk):</strong> Eğitmen ve teknik asistan dört videonun demo sahnelerini birlikte yürütür; birlikte kayıt mı sonradan seslendirme mi yapılacağı kararlaştırılır. Sonradan seslendirmede asistan her ekran kaydına 3–4 satırlık "burada ne oluyor" notu ekler</li>
+</ul>
+<hr />
+<h2 id="11-vibe-coding-nedir-10-dk">1.1 Vibe Coding nedir? (10 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>İzleyici 8 adımlı döngüyü sayabilir ve en sık atlanan adımın neden okumak olduğunu açıklayabilir.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>AI ile kod üretmek, yükleniciyle çalışmanın hızlandırılmış hâlidir: şartname, ara teslim ve kabul olmadan iş kontrolden çıkar.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 1, 00–20. dakika (atölye modeli, Paket 1 özeti) ve bütün canlı adımlardaki döngü; <strong>K6</strong> kapsam dışı bir şey eklenmemiş</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım ana eğitmen · Demo ekranı teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şemalar: <code>paket-1-proje-ekibi.excalidraw</code>, <code>paket-1-vibe-dongu.excalidraw</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Asistan ekranında <code>lesson-8-done</code> dalı çalışır durumda (<code>npm run dev</code>, tarayıcıda localhost): katmanlar, dashboard, buffer, zaman kaydırıcısı, 3D Story Map, giriş ekranı</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Asistan ekranında AI sohbeti açık; gösterilecek soru: <em>"Bu adımda hangi dosyaları değiştirdin, neden? İstemediğim bir şey ekledin mi?"</em></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Program slaytı: pazartesi videolar · salı ve perşembe 20:30 canlı ders · hafta sonu ödev · pazar mentör oturumu</li>
+</ul>
+<h3 id="sahne-akisi">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış: bu videonun sonunda…</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Şema: proje ekibi</td>
+<td>Neden: Vibe Coding tanımı, roller, "kod sizin kodunuz"</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3:30</td>
+<td>Eğitmen</td>
+<td>Şema: 8 adımlı döngü</td>
+<td>Kavram: sekiz adım, en sık atlanan adım, küçük adım kuralı</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Sahadan vaka: "Hepsini birden isteyelim"</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2:00</td>
+<td>Asistan ekranı</td>
+<td>Tarayıcı: <code>lesson-8-done</code> · AI sohbeti</td>
+<td>Dört haftanın sonu; "neyi değiştirdin?" sorusunun nasıl göründüğü</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>Eğitmen</td>
+<td>Slayt: haftalık ritim</td>
+<td>Kapanış: sprint ritmi, kontrol sorusu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong>
+"Merhaba, OpenGIS Türkiye Web GIS atölyesine hoş geldiniz. Ben bu atölyenin ana eğitmeniyim. Bu videonun sonunda dört hafta boyunca nasıl çalışacağımızı bileceksiniz: her özelliği hangi döngüyle geliştireceğimizi ve o döngüde en sık atlanan, en tehlikeli adımın hangisi olduğunu."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: proje ekibi şeması]</strong>
+"Vibe Coding'i kısaca şöyle tanımlayabiliriz: kodu satır satır kendimiz yazmak yerine ne istediğimizi yapay zekâya anlatıyoruz. Ürettiği kodu okuyor, çalıştırıyor, test ediyor ve yönlendiriyoruz. Klavyedeki rolümüz değişiyor ama sorumluluğumuz değişmiyor. Kod sizin kodunuz; canlıya çıktığında hatanın hesabını AI değil, siz verirsiniz.</p>
+<p>Şemaya bakın. Solda gerçek bir CBS projesi, sağda bu atölye. Proje yöneticisi ana eğitmen, yani ben. Yazılım ekibi AI kod asistanı. Teknik lider teknik asistanımız. Teknik şartnamenin karşılığı prompt, kabul testinin karşılığı sonuç denetimi, sprintin karşılığı hafta. Açıkça söyleyeyim: ben kod yazmıyorum, siz de çoğunlukla yazmayacaksınız. Öğreneceğimiz şey iyi bir şartname yazmak ve teslim edileni denetlemek. AI çağında Web GIS geliştirmenin asıl becerisi bu."</p>
+<p><strong>Sahne 3 · [Eğitmen · Ekran: 8 adımlı döngü şeması]</strong>
+"Her özelliği aynı döngüyle geliştireceğiz. Sekiz adım var.</p>
+<p>Bir: <strong>problemi tanımla.</strong> Kimin, hangi sorunu? İki: <strong>gereksinimi yaz.</strong> 'Bir belediye çalışanı olarak … istiyorum, böylece …' biçiminde bir kullanıcı hikâyesi ve altında K1, K2 diye numaralı kabul kriterleri. Üç: <strong>promptla üret.</strong> Gereksinimi AI'a veriyoruz; ilk istediğimiz şey kod değil, plan. Dört: <strong>değişikliği oku.</strong> AI ne yaptı, neye dokundu? Beş: <strong>çalıştır.</strong> Altı: <strong>test et</strong>, yani kabul kriterlerini tek tek ekranda kontrol et. Yedi: <strong>hatayı AI'a geri ver</strong>; 'çalışmıyor' diyerek değil, hatanın tam metniyle, ne yaptığımızla ve ne beklediğimizle. Sekiz: <strong>commit et</strong>, yani çalışan hâli kaydet.</p>
+<p>Kırmızı halkayla işaretlediğim adım dördüncüsü: okumak. En sık atlanan adım bu, çünkü AI 'tamamlandı' dediğinde insan hemen çalıştırmak istiyor. Tehlikesi şu: okumadığınız bir değişiklik sessizce kapsamı büyütebilir, istemediğiniz bir paket ekleyebilir, hatta bir veri silme komutu içerebilir. Kod bilmeyenler için bir müjde: okumak, kodu satır satır anlamak demek değil. AI'a 'bu adımda neyi, neden değiştirdin, istemediğim bir şey ekledin mi?' diye sorup cevabı gereksinimle karşılaştırmak da okumaktır. Projede ara teslimi kabul etmeden önce raporu nasıl okuyorsanız burada da öyle.</p>
+<p>Okurken nelere dikkat edeceğimizin de bir listesi var; bunlara kırmızı bayrak diyoruz. AI bir gizli anahtar istiyorsa, cevapta <code>DROP</code> ya da <code>DELETE</code> gibi silme sözcükleri geçiyorsa, istemediğiniz bir paket ya da özellik eklemişse, tek adımda çok sayıda dosya değişmişse ya da 'tamamlandı, çalışıyor' diyor ama ekranda bir şey yoksa: durun ve teknik asistana sorun. Son madde özellikle önemli: AI'ın sözüne değil, ekrana güvenin.</p>
+<p>Altıncı adımda, test ederken de kod okumayız; dört soru sorarız. Ne istedik? Ne görüyoruz? Veri doğru mu, yani bildiğimiz bir yer doğru konumda mı? Ve AI neyi değiştirdi? Üçüncü soru sizin en büyük avantajınız: Moda iskelesinin haritada nerede olması gerektiğini AI'dan iyi bilirsiniz.</p>
+<p>İkinci kural: <strong>küçük adımlar.</strong> 'Bana dashboard'lu, login'li, 3D haritalı bir uygulama yaz' derseniz AI bir şey üretir; ama bozulduğunda nedenini bulamazsınız. Projede işi nasıl iş paketlerine bölüyorsak burada da öyle: her prompt tek ve test edilebilir bir parça üretmeli."</p>
+<p><strong>Sahne 4 · [Eğitmen]</strong>
+"Sahadan bir örnek. Yıllar önce bir kurumda, bir web portalının bütün modüllerini tek bir büyük teslimatta istemiştik: harita, sorgu, raporlama, kullanıcı yönetimi. Teslim günü geldiğinde her şey ekrandaydı ama hiçbiri tam çalışmıyordu ve hangi hatanın hangi modülden geldiğini kimse söyleyemiyordu. Sonraki projede işi iki haftalık parçalara böldük ve her parçayı kabul etmeden sonrakine geçmedik. AI ile aynı ders, sadece çok daha hızlı yaşanıyor: büyük prompt, büyük belirsizlik."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: tarayıcıda <code>lesson-8-done</code>, ardından AI sohbeti]</strong>
+<strong>[Eğitmen anlatır]</strong> "Şimdi teknik asistanımızın ekranına geçiyoruz. Dört haftanın sonunda elinizde bu olacak: Kadıköy Kent Platformu. Veritabanından gelen yeşil alan ve deprem katmanları, tıklayınca açılan detay paneli, filtreye göre değişen bir dashboard, buffer analizi, zaman kaydırıcısıyla oynatılan deprem animasyonu, Moda'nın 3D binalarıyla bir Story Map, kullanıcı girişi ve canlı bir internet adresi.</p>
+<p>Bu ekranın her parçası ayrı bir döngüden geçti. Asistanımız şimdi AI sohbetinde o soruyu soruyor: 'Bu adımda hangi dosyaları değiştirdin, neden? İstemediğim bir şey ekledin mi?' Bakın, cevap dosya dosya bir liste. Benim işim bu listeyi kabul kriterleriyle yan yana koymak: istediğim her şey var mı, istemediğim bir şey var mı? Burada kod okumadık; bir teslim raporu okuduk."</p>
+<p><strong>Sahne 6 · [Eğitmen · Ekran: haftalık ritim slaytı]</strong>
+"Haftalık ritmimiz bir sprint: pazartesi videolar, salı ve perşembe akşamı 20:30'da canlı ders, hafta sonu ödev, pazar akşamı ise sprint demosu ve kabul toplantısı olarak mentör oturumu.</p>
+<p>Kontrol sorusuyla bitirelim: döngünün en sık atlanan adımı hangisi, neden tehlikeli? Cevabınızı salı dersinden önce düşünün. Bir sonraki videoda o döngünün üçüncü adımına, iyi bir prompt yazmaya geçiyoruz."</p>
+<h3 id="kontrol-sorusu">✅ Kontrol sorusu</h3>
+<p>Döngünün en sık atlanan adımı hangisi, neden tehlikeli?</p>
+<p><strong>Beklenen cevap:</strong> Dördüncü adım, değişikliği okumak. Okunmayan değişiklik kapsamı sessizce büyütebilir, istenmeyen paket ya da veri silen bir komut içerebilir ve hata çıktığında nedenini bulmayı imkânsızlaştırır. Kod bilmeyen de AI'a "neyi, neden değiştirdin?" diye sorup cevabı kabul kriterleriyle karşılaştırarak okur.</p>
+<h3 id="video-aciklamasi-youtube">📝 Video açıklaması (YouTube)</h3>
+<p>Kadıköy Kent Platformu atölyesi, Sprint 1: Vibe Coding nedir, 8 adımlı döngü, küçük adım kuralı, proje ekibi benzetmesi.
+Gösterilen dal: <code>lesson-8-done</code> (dört haftanın sonu).
+İlgili prompt: Ders 1 · "Adım 4 · Değişikliği denetle".
+Kaynaklar: https://maplibre.org · https://supabase.com/docs</p>
+<hr />
+<h2 id="12-iyi-bir-prompt-nasil-yazilir-12-dk">1.2 İyi bir prompt nasıl yazılır? (12 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>İzleyici beş parçalı bir prompt yazabilir, her satırı bir kabul kriterine bağlayabilir ve AI'dan önce plan isteyebilir.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Prompt bir gereksinim belgesidir; belirsiz şartname yükleniciye nasıl tahmin yaptırıyorsa belirsiz prompt da AI'a tahmin yaptırır.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 1, Adım 1 "Gereksinim → plan" (Prompt 1a) ve Adım 2 (Prompt 1b) · <strong>K1–K4, K6</strong></td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım ana eğitmen · Demo ekranı teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_1">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Slayt: solda "harita uygulaması yap", sağda Ders 1'deki Prompt 1a (K okları görünür)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şema: <code>paket-1-prompt-5-parca.excalidraw</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Asistan ekranında <code>main</code> dalı açık, AI sohbeti boş</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Gösterilecek promptlar: Prompt 1a (ders sayfasından aynen), plan çıktısı alındıktan sonra Prompt 1b metni yalnızca gösterilir, çalıştırılmaz</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Hata kalıbı slaytı (eğitmen rehberindeki "Bu hatayı alıyorum…" bloğu)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Starter deposundaki <code>prompts.md</code> dosyası</li>
+</ul>
+<h3 id="sahne-akisi_1">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış ve kullanıcı hikâyesi</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Slayt: iki prompt yan yana</td>
+<td>Neden: tek satırlık şartname, sahadan vaka</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4:00</td>
+<td>Eğitmen</td>
+<td>Şema: promptun 5 parçası</td>
+<td>Kavram: rol, bağlam, gereksinimler, kısıtlar, çıktı biçimi; K eşleştirmesi</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3:30</td>
+<td>Asistan ekranı</td>
+<td>AI sohbeti: Prompt 1a ve plan</td>
+<td>Demo: plan istemek, planı K1–K6 ile karşılaştırmak, kapsam dışını çıkarmak</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Slayt: hata kalıbı · <code>prompts.md</code></td>
+<td>Hata nasıl verilir, işe yarayan prompt nasıl saklanır</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış: kontrol sorusu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_1">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong>
+"Bu videonun sonunda yapay zekâya tahmin yaptırmayan promptlar yazabileceksiniz. Salı günkü ilk dersin kullanıcı hikâyesiyle başlayalım: 'Bir belediye çalışanı olarak, platformu açtığımda Kadıköy'ü ortalayan bir harita ve katmanlar, arama ve detay için ayrılmış alanlar görmek istiyorum, böylece sonraki sprintlerde gelecek verinin nereye yerleşeceğini şimdiden onaylayabilirim.' Bu videoda bu hikâyeyi bir prompta çevireceğiz."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: solda 'harita uygulaması yap', sağda Prompt 1a]</strong>
+"Ekranda iki prompt var. Soldaki tek satır: 'harita uygulaması yap.' Bu da bir sonuç üretir; ama hangi kütüphane, hangi altlık, harita nerede ortalanacak, panel olacak mı, telefonda çalışacak mı, hepsi AI'ın tahminine kalır. Tıpkı tek satırlık bir şartname gibi.</p>
+<p>Bunu sahada yaşadım diyebilirim. Bir il belediyesinin kent rehberi şartnamesinde tek satır vardı: 'Web tabanlı harita uygulaması.' Yüklenici üç ay sonra masaüstü bir görüntüleyici teslim etti; belediye ise vatandaşın telefondan kullanacağı bir uygulama bekliyordu. Kabul toplantısı ikinci bir ihaleyle bitti. Kimse kötü niyetli değildi; boşlukları herkes kendi tahminiyle doldurmuştu. AI da tam olarak bunu yapar, sadece üç ay değil otuz saniye sürer."</p>
+<p><strong>Sahne 3 · [Eğitmen · Ekran: promptun 5 parçası şeması, ardından Prompt 1a]</strong>
+"Sağdaki prompt bir gereksinim belgesi. Beş parçadan oluşuyor ve her biri proje yönetiminde zaten yazdığınız bir belgenin karşılığı.</p>
+<p>Birincisi <strong>rol</strong>: 'Sen deneyimli bir Web GIS yazılım mimarısın.' Kime iş verdiğimizi söyler ve cevabın seviyesini belirler. Bir stajyere ve bir mimara aynı soruyu sorduğunuzda farklı cevaplar alırsınız.</p>
+<p>İkincisi <strong>bağlam</strong>: proje tanımı ve mevcut durum. 'Kadıköy Belediyesi için halka açık bir kent platformu' ve kullanılacak teknolojiler: React, Vite, TypeScript, MapLibre, Tailwind. Teknolojileri biz seçiyoruz, AI seçmiyor; yoksa her katılımcı farklı bir yığınla karşılaşır.</p>
+<p>Üçüncüsü <strong>gereksinimler</strong>: numaralı bir liste. Numaralı olması önemli, çünkü sonra tek tek kontrol edeceğiz. Bakın, her satırın sağında bir ok var. 'Tam ekran harita, OpenFreeMap liberty, merkez Kadıköy, zoom 13' satırı K1 ve K2'ye bağlı: harita Kadıköy'de açılıyor mu, altlık anahtarsız ve atıflı mı? 'Solda katman paneli, üstte arama, sağda detay paneli' satırı K3. 'Responsive, bileşen tabanlı' satırı K4: pencere daralınca düzen bozulmuyor mu?</p>
+<p>Dördüncüsü <strong>kısıtlar</strong>: kapsam dışı olan, standartlar ve riskler. 'Tek dosyada toplama. Henüz veritabanı bağlama.' İkinci cümle K6'ya bağlı ve kontrol sorumuzun konusu. Neden yazıyoruz? Çünkü AI yardımsever; bir harita uygulaması isteyince 'veriyi de bağlayayım, giriş ekranı da ekleyeyim' diyebilir. Bu kapsam kaymasıdır. Bugünkü sprintin teslimatı yalnızca iskelet; veritabanı Ders 2'nin işi. Projede de iş paketinin dışındaki işi yükleniciye yaptırmazsınız, çünkü test edilmemiş bir parça olarak geri döner.</p>
+<p>Beşincisi <strong>çıktı biçimi</strong>: teslimatın şekli ve onay adımı. 'Şimdilik KOD YAZMA: klasör yapısını ve bileşenlerin görevini açıkla.' Altın kuralımız bu: önce plan, sonra kod. Planı okuyup onaylamak tam bir proje yöneticisi işi; kod bilmeyi gerektirmez. Bir planı yanlış yönde yakalamak beş dakika sürer; aynı yanlışı yazılmış kodun içinde yakalamak bir saat.</p>
+<p>Bu beş parçayı her seferinde sıfırdan yazmanız gerekmiyor. Rol ve bağlam bütün atölye boyunca neredeyse aynı kalacak; her derste değişen asıl kısım gereksinimler ve kısıtlar. Yani her yeni prompt aslında yeni bir iş paketinin tanımı. Önerdiğimiz sıra da hep aynı: önce kullanıcı hikâyesini okuyun, sonra kabul kriterlerini, sonra promptun hangi satırının hangi kritere karşılık geldiğini işaretleyin ve ancak ondan sonra çalıştırın."</p>
+<p><strong>Sahne 4 · [Asistan ekranı: AI sohbetinde Prompt 1a ve plan çıktısı]</strong>
+<strong>[Eğitmen anlatır]</strong> "Teknik asistanımızın ekranına geçiyoruz. Asistan Prompt 1a'yı ders sayfasından olduğu gibi yapıştırıyor. Okları silmek zorunda değilsiniz, AI için zararsızlar.</p>
+<p>AI kod yazmadı, bir plan verdi: klasör yapısı ve bileşen listesi. Şimdi planı kabul kriterleriyle eşleştiriyoruz, sesli. Harita bileşeni var, Kadıköy koordinatı ve OpenFreeMap geçiyor: K1, K2 tamam. Katman paneli, arama çubuğu, detay paneli ayrı bileşenler olarak listelenmiş: K3 tamam. Responsive düzen için Tailwind'den bahsediyor: K4 tamam.</p>
+<p>Peki listede istemediğimiz bir şey var mı? Bu örnek çalıştırmada AI 'ileride lazım olur' diyerek bir veritabanı bağlantı dosyası önermiş. Kurguda bu satırı vurguluyoruz. Kısıtta açıkça yazmıştık; asistan sohbete 'Bunu plandan çıkar, kapsam dışı' yazıyor ve AI planı güncelliyor. <em>(Sizin ekranınızda AI farklı bir plan üretebilir; önemli olan kriterlerle karşılaştırmaktır.)</em></p>
+<p>Plan onaylanınca ikinci prompt geliyor, Prompt 1b: 'Planı onaylıyorum, şimdi Vite projesini oluşturacak komutları ve başlangıç bileşenlerini yaz.' Altında birkaç satır daha var: haritanın nasıl oluşturulup temizleneceği, bir CSS dosyasının unutulmaması ve MapLibre'nin hangi sürümünün kurulacağı. Bunlara önleyici gereksinim diyoruz: teknik asistanın deneyimiyle eklenmiş, bilinen üç hatayı baştan engelleyen satırlar. Gerçek projelerde geçmiş projelerin dersleri şartnameye böyle girer. Bu promptu salı günü canlıda çalıştıracağız."</p>
+<p><strong>Sahne 5 · [Eğitmen · Ekran: hata kalıbı slaytı, ardından <code>prompts.md</code>]</strong>
+"Hata aldığınızda da bir prompt yazıyorsunuz ve onun da bir kalıbı var. 'Çalışmıyor' yazmak yerine dört satır: 'Bu hatayı alıyorum' ve hatanın tam metni; 'ne yaptım'; 'ne bekliyordum'; ve 'sadece hatanın nedenini açıkla ve en küçük düzeltmeyi öner.' Son satır önemli; yoksa AI bir hatayı düzeltirken üç dosyayı baştan yazabilir.</p>
+<p>Hatanın metnini nereden bulacaksınız? Terminalde kırmızı yazılar ya da tarayıcıda F12 ile açılan konsolda. Kod bilmeseniz de o metni kopyalayabilirsiniz; teknik asistan canlı derste bunu birlikte yapacak. AI her seferinde farklı kod üretir; sizin ekranınızdaki hata benimkinden farklı olabilir, kalıp aynı kalır.</p>
+<p>Son olarak, işe yarayan promptları starter deposundaki <code>prompts.md</code> dosyasına kaydedin. Bu sizin şartname arşiviniz. Ödevlerde kendi temanız için aynı kalıbı kullanacaksınız ve iyi bir prompt, bir sonraki projede ilk taslağınız olur."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong>
+"Özetleyelim: rol, bağlam, gereksinimler, kısıtlar, çıktı biçimi. Her gereksinim satırı bir kabul kriterine bağlı ve önce plan geliyor.</p>
+<p>Kontrol sorusu: 'Henüz veritabanı bağlama' satırı hangi proje riskini önler? Salı günkü derste bu satırı birlikte işaretleyeceğiz. Sıradaki videoda AI ile çalışırken bizi koruyan geri alma tuşunu, Git'i konuşuyoruz."</p>
+<h3 id="kontrol-sorusu_1">✅ Kontrol sorusu</h3>
+<p>"Henüz veritabanı bağlama" satırı hangi proje riskini önler?</p>
+<p><strong>Beklenen cevap:</strong> Kapsam kaymasını. AI'ın bu sprintin teslimatı olmayan bir parçayı (veritabanı bağlantısı, anahtar kullanımı) kendiliğinden eklemesini engeller; böylece adım küçük ve test edilebilir kalır, K6 ("kapsam dışı bir şey eklenmemiş") karşılanır ve henüz planlanmamış bir anahtar ya da bağlantı projeye sızmaz.</p>
+<h3 id="video-aciklamasi-youtube_1">📝 Video açıklaması (YouTube)</h3>
+<p>Sprint 1: İyi bir prompt nasıl yazılır? Promptun beş parçası (rol, bağlam, gereksinimler, kısıtlar, çıktı biçimi), kabul kriterleriyle eşleştirme, önce plan sonra kod, hata verme kalıbı.
+Dal: <code>main</code> · İlgili promptlar: Ders 1 · "Ana prompt · Prompt 1a" ve "Adım 2 · Kodu üret (Prompt 1b)".
+Kaynaklar: https://maplibre.org/maplibre-gl-js/docs/ · https://vite.dev · https://react.dev</p>
+<hr />
+<h2 id="13-git-ve-github-geri-alma-tusun-10-dk">1.3 Git ve GitHub: geri alma tuşun (10 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>İzleyici AI ile denemeden önce ve kabul edilen her adımdan sonra commit eder, diff'e bakarak AI'ın neyi değiştirdiğini görür ve geride kalınca hazır dala geçebilir.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Commit, projenin onaylı ara teslimidir; AI bir şeyi bozduğunda son onaylı teslime dönmek dakikalar alır.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 1, Adım 4 "Commit ve push" ve B planı (<code>lesson-1-step-K</code>, <code>lesson-1-done</code>) · <strong>K5</strong> Kod GitHub'da</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım ana eğitmen · Demo ekranı teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_2">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şema: <code>paket-1-git-zaman-cizelgesi.excalidraw</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Asistan ekranında <code>lesson-1-step-3</code> dalı açık; kayıttan önce katman paneline küçük bir değişiklik (ör. opaklık kaydırıcısı) yapılmış ama commit edilmemiş — diff gösterimi için</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> VS Code Source Control paneli ve GitLens görünür</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>.gitignore</code> dosyası açılmaya hazır; <code>.env</code> dosyasının <strong>içeriği açılmaz</strong></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Gösterilecek komutlar: <code>git status</code>, <code>git checkout lesson-1-done</code></li>
+</ul>
+<h3 id="sahne-akisi_2">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: AI'ın bir şeyi bozması, sahadan vaka</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3:00</td>
+<td>Eğitmen</td>
+<td>Şema: Git zaman çizelgesi</td>
+<td>Kavram: repository, commit, push, branch; iki commit kuralı</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2:00</td>
+<td>Asistan ekranı</td>
+<td>VS Code Source Control, diff, commit</td>
+<td>Demo: diff'i okumak, anlamlı commit mesajı, push</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2:00</td>
+<td>Asistan ekranı</td>
+<td>Terminal, <code>.gitignore</code></td>
+<td>Demo: geri dönmek, hazır dala geçmek, <code>.env</code> kuralı</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış: kontrol sorusu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_2">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong>
+"Bu videonun sonunda Git'i bir geri alma tuşu olarak kullanabileceksiniz: ne zaman kayıt alınacağını, AI'ın neyi değiştirdiğini nasıl göreceğinizi ve bir şey bozulduğunda nasıl geri döneceğinizi bileceksiniz."</p>
+<p><strong>Sahne 2 · [Eğitmen]</strong>
+"Yapay zekâyla çalışırken başınıza mutlaka gelecek bir an var: AI'a küçük bir şey istersiniz, 'tamam, yaptım' der ve uygulama artık açılmaz. Üstelik AI çoğu zaman tek bir dosyaya değil, birkaç dosyaya birden dokunmuştur. İşte o anda iki seçeneğiniz olur: ya bir saat boyunca neyin bozulduğunu ararsınız ya da on saniyede son çalışan hâle dönersiniz.</p>
+<p>Sahadan bir örnek vereyim. Bir projede veri dönüşümünü doğrudan ana veritabanında yapmıştık; önceki hâlin yedeği yoktu. Dönüşüm yanlış çıktığında iki gün, kaynak dosyalardan veriyi yeniden yüklemekle geçti. O projeden sonra kural koyduk: önce yedek, sonra değişiklik. Git, bu kuralı kod için zahmetsiz hâle getiriyor."</p>
+<p><strong>Sahne 3 · [Eğitmen · Ekran: Git zaman çizelgesi şeması]</strong>
+"Dört kavram yeterli. <strong>Repository</strong>, yani depo: projenin bütün dosyaları ve bütün geçmişi. <strong>Commit</strong>: projenin bir anının fotoğrafı ve altına yazılmış bir açıklama. Şemada her nokta bir commit: 'İskelet oluşturuldu', 'Paneller eklendi', 'Opaklık kaydırıcısı eklendi'. <strong>Push</strong>: bu fotoğrafları kendi bilgisayarınızdan GitHub'a göndermek. GitHub hem yedeğiniz hem de teslim noktanız; ödevleri ve Pazar kabul toplantısını oradaki commit'lere bakarak yapacağız. <strong>Branch</strong>, yani dal: projenin paralel bir kopyası. Şemadaki yan çizgi bir dal: 'AI denemesi'. Deneme bozulursa ana çizgiye, son sağlam noktaya döneriz.</p>
+<p>Bundan iki kural çıkıyor. Birinci kural: <strong>kabul kriteri karşılanan her adımdan sonra commit.</strong> Dört soruyu sorduk, hepsi olumlu, kaydediyoruz. İkinci kural: <strong>AI ile yeni bir şey denemeden önce de commit.</strong> Bu ikincisi daha az bilinir ama daha önemlidir. Denemeden önce kayıt almazsanız, geri dönebileceğiniz sağlam bir nokta yoktur; AI'ın değişikliği sizin son elle yaptığınız işle karışır.</p>
+<p>Commit mesajı da bir belge. 'güncelleme' ya da 'düzeltme' yazmak, proje arşivinde bir klasöre 'yeni klasör' adı vermek gibidir. Ne yaptığınızı yazın: 'Katman paneline opaklık kaydırıcısı eklendi.' Üç hafta sonra o mesaj size neye döneceğinizi söyleyecek. Ödevlerde de değerlendirme commit geçmişine bakılarak yapılır: küçük, anlamlı mesajlı commit'ler, işi adım adım ve denetleyerek yaptığınızı gösterir.</p>
+<p>Bir ayrım daha: commit kendi bilgisayarınızda alınan kayıttır; push edene kadar GitHub'da görünmez. Bilgisayarınız bozulursa push edilmemiş commit'ler de gider. Bu yüzden günün sonunda, özellikle ödev teslim etmeden önce, push etmeyi alışkanlık hâline getirin."</p>
+<p><strong>Sahne 4 · [Asistan ekranı: VS Code Source Control paneli, diff, commit ve push]</strong>
+<strong>[Eğitmen anlatır]</strong> "Teknik asistanımızın ekranına geçelim. AI'dan katman paneline bir opaklık kaydırıcısı istemiştik. Soldaki Source Control panelinde değişen dosyalar listeleniyor. Bir dosyaya tıklayınca <strong>diff</strong> açılıyor: solda eski hâl, sağda yeni hâl; kırmızılar silinen, yeşiller eklenen satırlar.</p>
+<p>Diff, AI'ın neyi değiştirdiğini görmenin en hızlı yolu. Kod okumadan da bakabileceğiniz şeyler var: kaç dosya değişti? Biz tek bir panel istedik; listede beş dosya görürsek bu bir kırmızı bayraktır, küçük adım kuralı bozulmuştur. Beklemediğimiz bir dosya, mesela paket listesi değişmiş mi? Değiştiyse AI'a soruyoruz: 'Bu paketi neden ekledin?' Diff'i kendiniz yorumlayamıyorsanız Ders 1'deki denetim promptunu kullanın: 'Bu adımda hangi dosyaları oluşturdun ya da değiştirdin? Her birini tek cümleyle açıkla. İstemediğim bir paket ya da özellik ekledin mi?' AI'ın cevabını diff'teki dosya listesiyle karşılaştırın; ikisi tutmuyorsa durun.</p>
+<p>Burada sadece katman paneli dosyası değişmiş, beklediğimiz gibi. Tarayıcıda kaydırıcıyı denedik, çalışıyor. Asistan mesaj kutusuna 'Katman paneline opaklık kaydırıcısı eklendi' yazıyor, Commit'e basıyor, ardından Sync ya da Push ile GitHub'a gönderiyor. GitHub sayfasında commit artık görünüyor; K5 tam olarak bunu soruyor."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: terminal, ardından <code>.gitignore</code>]</strong>
+<strong>[Eğitmen anlatır]</strong> "Şimdi geri alma tuşunu görelim. Asistan AI'a bilerek riskli bir değişiklik yaptırdı ve sayfa boş açılıyor. Commit etmediğimiz bu değişikliği Source Control panelinden 'değişiklikleri geri al' ile atıyoruz ve uygulama son commit'teki hâline dönüyor. On saniye.</p>
+<p>Bir de canlı derste B planı dediğimiz şey var. Derste üç dakikadan uzun takılırsanız bütün adımların hazır hâli starter deposunda dallar olarak duruyor. Asistan terminalde <code>git checkout lesson-1-done</code> yazıyor; bu, Ders 1'in bitmiş hâli. Ara adımlar için <code>lesson-1-step-3</code> gibi dallar var. Geride kaldığınızda o dersin dalından devam edebilirsiniz; hatanızı da Pazar kliniğinde birlikte çözeriz.</p>
+<p>Son bir güvenlik kuralı. Asistan <code>.gitignore</code> dosyasını açıyor. İçinde <code>.env</code> satırı var. Supabase adresi ve anahtarlar Ders 2'den itibaren <code>.env</code> dosyasında duracak ve bu satır sayesinde dosya asla commit edilmeyecek. <code>.env</code> dosyasının içini ekranda açmıyoruz; siz de hiçbir zaman ekran paylaşımında açmayın. Bir anahtar yanlışlıkla GitHub'a giderse silmek yetmez, anahtar yenilenir."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong>
+"Özet: depo, commit, push, dal. İki kural: kabul edilen her adımdan sonra ve AI ile denemeden önce commit. Diff'e bakarak AI'ın neye dokunduğunu görürüz, geride kalırsak hazır dala geçeriz, <code>.env</code> asla GitHub'a gitmez.</p>
+<p>Kontrol sorusu: AI ile denemeden önce neden commit? Bir sonraki videoda AI'ın ürettiği React projesinin içine bakacağız."</p>
+<h3 id="kontrol-sorusu_2">✅ Kontrol sorusu</h3>
+<p>AI ile denemeden önce neden commit?</p>
+<p><strong>Beklenen cevap:</strong> Deneme bir şeyi bozarsa dönülecek sağlam bir nokta olsun diye. Commit yoksa AI'ın değişiklikleri önceki çalışan işle karışır; commit varsa tek adımda son çalışan hâle dönülür ve diff'te yalnızca AI'ın o denemede değiştirdikleri görünür.</p>
+<h3 id="video-aciklamasi-youtube_2">📝 Video açıklaması (YouTube)</h3>
+<p>Sprint 1: Git ve GitHub, AI ile çalışırken geri alma tuşu. Repository, commit, push, branch; diff ile AI'ın değişikliğini görmek; B planı için hazır dallar; <code>.env</code> ve <code>.gitignore</code>.
+Dallar: <code>lesson-1-step-3</code>, <code>lesson-1-done</code> · İlgili prompt: Ders 1 · "Adım 4 · Değişikliği denetle".
+Kaynaklar: https://git-scm.com/doc · https://docs.github.com · https://code.visualstudio.com/docs/sourcecontrol/overview</p>
+<hr />
+<h2 id="14-react-vite-maplibre-iskeleti-12-dk">1.4 React + Vite + MapLibre iskeleti (12 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>İzleyici AI'ın ürettiği React projesinde hangi parçanın ne iş yaptığını bilir ve harita kodunda ilk bakılacak yeri (temizlikte <code>map.remove()</code>) tanır.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Teslim edilen yazılımın "pafta düzenini" bilmek, sorun çıktığında doğru kişiye doğru soruyu sormayı sağlar.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 1, Adım 2–3 (Prompt 1b, <code>npm install</code> · <code>npm run dev</code>) ve teknik kontrol listesi · <strong>K1–K4</strong></td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım ana eğitmen · Demo ekranı teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_3">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şema: <code>paket-1-react-bilesenler.excalidraw</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Asistan ekranında <code>lesson-1-done</code> dalı; VS Code'da dosya ağacı açık; harita bileşeni (<code>src/components/MapView.tsx</code>) sekmede hazır. Referans: el kitabındaki <code>sablonlar/frontend/MapView.tsx</code> (Ders 2'ye ait katman satırları bu dalda yoktur)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Terminalde <code>npm run dev</code> çalışır; tarayıcıda localhost ve Kadıköy haritası</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>npm create vite@latest</code> komutu kayıttan önce boş bir klasörde çalıştırılmış ve kaydedilmiş (react-ts şablonu); videoda bu kayıt hızlandırılarak gösterilir</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Temizlik fonksiyonunun etkisini göstermek için ayrı bir deneme dalı (yalnızca kayıt için, sonra silinir)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Teknik ayrıntı notu kartı: "İleri seviye için: bu bölümde teknik asistan kodu okuyor"</li>
+</ul>
+<h3 id="sahne-akisi_3">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: teslim edilen yazılımın yapısını tanımak, sahadan vaka</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3:30</td>
+<td>Eğitmen</td>
+<td>Şema: React bileşenleri</td>
+<td>Kavram: Vite, bileşen, state; MapLibre React'in dışında</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2:00</td>
+<td>Asistan ekranı</td>
+<td>Terminal, dosya ağacı, tarayıcı</td>
+<td>Demo: Vite projesi, <code>npm run dev</code>, dosya ağacının okunması</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:30</td>
+<td>Asistan ekranı</td>
+<td><code>MapView.tsx</code>, tarayıcı</td>
+<td>Demo: harita bileşenini okumak; <code>useRef</code>, <code>useEffect</code>, <code>map.remove()</code>, CSS, kap yüksekliği</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış: teknik kontrol listesi, kontrol sorusu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_3">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong>
+"Bu videonun sonunda AI'ın ürettiği React projesinin yapısını tanıyacaksınız: hangi parça ne iş yapar, sorun çıkınca nereye bakılır. Bu video Paket 1'in en teknik videosu; ileri seviye katılımcılar için ayrıntılar teknik asistanın ekranında. Siz kod bilmiyorsanız sadece şu üç şeyi aklınızda tutun: uygulama parçalardan oluşur, harita ayrı bir parçadır ve haritanın bir de 'kapatma' satırı vardır."</p>
+<p><strong>Sahne 2 · [Eğitmen]</strong>
+"Neden kod yazmayacak birinin projenin yapısını bilmesi gerekiyor? Sahadan anlatayım. Bir projede yüklenici bir hata için 'harita servisinde sorun var' dedi; biz de bir hafta harita sunucusunu inceledik. Sorun aslında arayüzde, verinin çağrıldığı yerdeydi. Yapıyı bilseydik soruyu doğru kişiye, doğru yere sorardık.</p>
+<p>AI ile de aynısı geçerli. 'Harita çalışmıyor' demek yerine 'harita bileşeninde, harita oluşturulurken bir sorun var mı?' diye sorduğunuzda AI'ın cevabı keskinleşir. Pafta düzenini bilmeyen biri haritada bir yeri bulamaz; projenin dosya düzenini bilmeyen de sorunu bulamaz."</p>
+<p><strong>Sahne 3 · [Eğitmen · Ekran: React bileşenleri şeması]</strong>
+"Şemada uygulamamızın ekranı var. Bu ekran <strong>bileşenlerden</strong> oluşuyor: üstte arama alanı, solda katman paneli, ortada harita, sağda detay paneli. Her biri ayrı bir dosya, ayrı bir parça. Ana dosya, yani App, sadece bunları bir araya getirir. Ders 1'in teknik kontrolünde de bunu soruyoruz: bileşenler ayrı dosyalarda mı? Hepsi tek dosyaya yığılmışsa ileride bir paneli değiştirmek bütün ekranı riske atar. Prompt 1a'daki 'tek dosyada toplama' kısıtı bunun için.</p>
+<p><strong>React</strong> bu parçaları yöneten kütüphane. <strong>State</strong> ise bir bileşenin hatırladığı veri: hangi katman açık, hangi nesne seçili. State değişince React ekranın ilgili kısmını kendiliğinden yeniler.</p>
+<p><strong>Vite</strong> iki iş yapar: geliştirirken uygulamayı bilgisayarınızda, localhost'ta çalıştırır ve her kaydettiğinizde sayfayı anında günceller; son haftada da uygulamayı yayına hazır dosyalara derler.</p>
+<p>Şimdi kritik nokta: <strong>MapLibre React'in dışında yaşar.</strong> Haritanın kendi motoru var; React'in her yenilemede ekranı yeniden çizme alışkanlığına uymaz. Bu yüzden haritayı React'e özel bir yöntemle tutuyoruz: bir kez oluşturuyoruz, bir yerde saklıyoruz ve bileşen kapanırken mutlaka kapatıyoruz. Şemanın altındaki üç etiket bunu anlatıyor: <code>useRef</code> haritayı sakladığımız kutu, <code>useEffect</code> haritayı bir kez oluşturduğumuz yer, <code>map.remove()</code> de kapatma satırı. Bu satırı Prompt 1b'ye önleyici gereksinim olarak zaten yazmıştık.</p>
+<p>Haritayı ve React'i iki ayrı ekip gibi düşünebilirsiniz. React arayüz ekibi: panelleri, düğmeleri, listeleri yönetiyor. MapLibre harita ekibi: karoları indiriyor, çiziyor, yakınlaştırmayı yönetiyor. İki ekip arasında net bir arayüz olmazsa biri ötekinin işine karışır. <code>useRef</code> ve <code>useEffect</code> bu arayüzün sözleşmesi. Önümüzdeki haftalarda katman ekleyeceğiz, tıklama, filtre, 3D ekleyeceğiz; hepsi bu sözleşmenin üzerine kurulacak. Bu yüzden ilk derste temeli sağlam atmak önemli."</p>
+<p><strong>Sahne 4 · [Asistan ekranı: terminal, dosya ağacı, tarayıcı]</strong>
+<strong>[Eğitmen anlatır]</strong> "Teknik asistanımızın ekranına geçelim. İlk kayıt hızlandırılmış: AI'ın önerdiği <code>npm create vite@latest</code> komutu çalışıyor, şablon olarak React ve TypeScript seçiliyor. Sonra <code>npm install</code> uygulamanın ihtiyaç duyduğu paketleri indiriyor, <code>npm run dev</code> de geliştirme sunucusunu başlatıyor. Terminalde bir localhost adresi çıkıyor; tarayıcıda açınca Kadıköy haritası geliyor. Burada <code>lesson-1-done</code> dalındayız, yani Ders 1'in bitmiş hâli.</p>
+<p>Asistan şimdi dosya ağacını gösteriyor. <code>package.json</code> uygulamanın paket listesi; teknik kontrolde 'istenmeyen bir paket eklenmiş mi?' diye buraya bakılır. <code>src</code> klasöründe bileşenler: harita, katman paneli, arama, detay paneli; her biri ayrı dosya. <code>App</code> dosyası sadece bunları yerleştiriyor. Tam istediğimiz düzen.</p>
+<p>Bir de geliştirme sunucusunun güzel bir özelliği: asistan katman panelindeki başlığı değiştirip kaydediyor ve tarayıcıyı yenilemeden sayfa güncelleniyor. Bu, canlı derste 'kaydettim ama değişmedi' dediğinizde ilk bakacağımız şeyi de söylüyor: terminalde <code>npm run dev</code> hâlâ çalışıyor mu? Terminali kapattıysanız localhost adresi de kapanır."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: <code>MapView.tsx</code>, ardından tarayıcı]</strong>
+<strong>[Eğitmen anlatır]</strong> "Şimdi harita bileşenini açıyoruz. Asistan kodu yazmıyor, satır satır okuyor; ben de proje dilinde karşılığını söylüyorum.</p>
+<p>En üstte bir CSS dosyası içe aktarılıyor: <code>maplibre-gl.css</code>. Bu unutulursa zoom düğmeleri dağınık görünür; Ders 1'in sık hatalarından biri.</p>
+<p>Sonra <code>useRef</code> ile iki kutu: biri haritanın yerleşeceği alan, biri haritanın kendisi. Ardından <code>useEffect</code> içinde <code>new maplibregl.Map</code>: harita burada bir kez oluşturuluyor. İçinde üç ayar var. <code>style</code>, OpenFreeMap'in liberty altlığının adresi; API anahtarı gerekmiyor ve sağ altta OpenStreetMap atfı geliyor, K2. <code>center</code>, 29,03 ve 40,99: önce boylam, sonra enlem. Bu sıraya dikkat; CBS'cilerin çok iyi bildiği bir tuzak, tersine yazılırsa harita başka bir yerde açılır. Bildiğimiz bir yere bakarak kontrol ediyoruz: Moda ve Kadıköy iskelesi ekranda, K1. <code>zoom</code> 13. Bir de sağ üste zoom düğmeleri ekleniyor.</p>
+<p>Şimdi en önemli satır. Fonksiyonun sonunda <code>return</code> ile başlayan bir bölüm var ve içinde <code>map.remove()</code>. Buna temizlik fonksiyonu diyoruz: bileşen ekrandan kalktığında haritayı kapatır. Bu satır olmazsa ne olur? Asistan deneme dalında satırı sildi ve sayfayı birkaç kez yeniledi. Bakın, geliştirme sırasında haritalar üst üste oluşuyor; tarayıcı yavaşlıyor, bellek doluyor, olaylar iki kez tetikleniyor. AI'ın harita kodunda ilk bakacağınız yer burası. Kod okumuyorsanız AI'a sorun: 'Harita bileşeninde temizlik fonksiyonu ve <code>map.remove()</code> var mı?'</p>
+<p>Son olarak en alttaki satır, haritanın yerleştiği kap. Kabın yüksekliği tanımlı olmalı; yoksa sayfa boş açılır, harita sıfır yükseklikte bir kutuya sıkışır. Asistan tarayıcıyı daraltıyor: harita kaybolmuyor, paneller yerinde, K4."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong>
+"Özetleyelim. Uygulama bileşenlerden oluşur ve her bileşen ayrı dosyadadır. Vite uygulamayı çalıştırır. Harita React'in dışında yaşar: <code>useRef</code> ile saklanır, <code>useEffect</code> ile bir kez oluşturulur, temizlikte <code>map.remove()</code> ile kapatılır. Teknik asistanın Ders 1 kontrol listesindeki dört soru da bu videodan geliyor: temizlik fonksiyonu var mı, kabın yüksekliği tanımlı mı, bileşenler ayrı dosyada mı, istenmeyen paket var mı?</p>
+<p>Kontrol sorusu: <code>map.remove()</code> silinirse ne olur? Salı günkü derste bu iskeleti canlı olarak üreteceğiz. Görüşmek üzere."</p>
+<h3 id="kontrol-sorusu_3">✅ Kontrol sorusu</h3>
+<p><code>map.remove()</code> silinirse ne olur?</p>
+<p><strong>Beklenen cevap:</strong> Bileşen kapanırken harita kapatılmaz; geliştirme sırasında her yenilemede yeni bir harita eskisinin üstüne oluşur. Sonuç üst üste haritalar, iki kez tetiklenen olaylar, yavaşlama ve bellek şişmesidir. Bu yüzden AI'ın harita kodunda ilk kontrol edilen yer temizlik fonksiyonudur.</p>
+<h3 id="video-aciklamasi-youtube_3">📝 Video açıklaması (YouTube)</h3>
+<p>Sprint 1: React + Vite + MapLibre iskeleti. Bileşenler, state, Vite geliştirme sunucusu; MapLibre'nin React dışında yaşaması, <code>useRef</code> + <code>useEffect</code>, temizlikte <code>map.remove()</code>, CSS importu ve kap yüksekliği.
+Dal: <code>lesson-1-done</code> · İlgili prompt: Ders 1 · "Adım 2 · Kodu üret (Prompt 1b)".
+Altlık: OpenFreeMap liberty (anahtarsız, © OpenStreetMap katkıcıları).
+Kaynaklar: https://maplibre.org/maplibre-gl-js/docs/ · https://react.dev · https://vite.dev · https://openfreemap.org</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

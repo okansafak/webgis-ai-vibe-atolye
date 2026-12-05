@@ -1,0 +1,3400 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Katılımcılar, mentörler ve eğitmenler için atölye el kitabı">
+      
+      
+      
+      
+        <link rel="prev" href="../paket-4/">
+      
+      
+        <link rel="next" href="../paket-6/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/logo.jpg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Paket 5 - OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Poppins";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="orange" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#paket-5-zaman-serisi" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../../.." title="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" class="md-header__button md-logo" aria-label="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Paket 5
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/okansafak/webgis-ai-vibe-atolye" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Sekmeler" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Ana sayfa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../genel/program/" class="md-tabs__link">
+          
+  
+  
+  Genel
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../katilimci/baslarken/" class="md-tabs__link">
+          
+  
+  
+  Katılımcı
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../mentor/rol-ve-sorumluluklar/" class="md-tabs__link">
+          
+  
+  
+  Mentör
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../egitmen/egitmen-rehberi/" class="md-tabs__link">
+          
+  
+  
+  Eğitmen
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../dersler/" class="md-tabs__link">
+          
+  
+  
+  Dersler
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Videolar
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../araclar/opencode/" class="md-tabs__link">
+          
+  
+  
+  Kaynaklar
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" class="md-nav__button md-logo" aria-label="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" data-md-component="logo">
+      
+  <img src="../../../assets/logo.jpg" alt="logo">
+
+    </a>
+    OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/okansafak/webgis-ai-vibe-atolye" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Genel
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/program/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Program
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/proje-modeli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proje modeli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/mimari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mimari
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../genel/sozluk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sözlük
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Katılımcı
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Katılımcı
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/baslarken/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Başlarken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/haftalik-akis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Haftalık akış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/odev-teslim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ödev teslimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/degerlendirme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Değerlendirme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/final-sunumu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final sunumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../katilimci/sss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mentör
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mentör
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/rol-ve-sorumluluklar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/hazirlik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hazırlık
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/pazar-oturumu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pazar oturumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/kod-inceleme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kod inceleme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mentor/taninma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tanınma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eğitmen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Eğitmen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/egitmen-rehberi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eğitmen rehberi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/ders-oncesi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders öncesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../egitmen/starter-deposu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starter deposu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dersler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dersler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel bakış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-0-kurulum-gunu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 0 · Kurulum günü
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 1 · Proje iskeleti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 2 · Supabase, MCP, MVT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 3 · Etkileşim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 4 · Dashboard ve buffer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 5 · Zaman serisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 6 · 3D ve Story Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 7 · Auth ve RLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dersler/ders-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 8 · Deploy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sunumlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sunumlar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Videolar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Videolar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Üretim planı
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Senaryolar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 5
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paket-hazirligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paket hazırlığı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#51-zamansal-veri-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Zamansal veri (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 Zamansal veri (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-tarih-filtresi-ve-setfilter-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Tarih filtresi ve setFilter (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Tarih filtresi ve setFilter (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-time-slider-ve-playpause-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Time Slider ve Play/Pause (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Time Slider ve Play/Pause (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-zamansal-degisimi-anlatmak-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Zamansal değişimi anlatmak (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 Zamansal değişimi anlatmak (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paket-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kaynaklar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kaynaklar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../araclar/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenCode kurulumu (CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mcp/kurulum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP kurulumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mcp/guvenlik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP güvenliği
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../promptlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt kütüphanesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../veri/veri-setleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veri setleri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sorun-giderme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sorun giderme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#paket-hazirligi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paket hazırlığı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#51-zamansal-veri-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Zamansal veri (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.1 Zamansal veri (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-tarih-filtresi-ve-setfilter-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Tarih filtresi ve setFilter (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 Tarih filtresi ve setFilter (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-time-slider-ve-playpause-12-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Time Slider ve Play/Pause (12 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 Time Slider ve Play/Pause (12 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-zamansal-degisimi-anlatmak-10-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Zamansal değişimi anlatmak (10 dk)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 Zamansal değişimi anlatmak (10 dk)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hazirlik_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎬 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sahne-akisi_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🗺️ Sahne akışı
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#konusma-metni_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎙️ Konuşma metni
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kontrol-sorusu_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Kontrol sorusu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#video-aciklamasi-youtube_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Video açıklaması (YouTube)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="paket-5-zaman-serisi">🎬 Paket 5 · Zaman serisi</h1>
+<blockquote>
+<p>Kaydeden: Anlatım ana eğitmen · Demo ekranı teknik asistan · Kayıt bitişi: Hafta 1 sonu · Yayın: Hafta 3 Pazartesi
+Canlı ders: <a href="../../../dersler/ders-5/">Ders 5</a>
+İşaretler: <strong>[Eğitmen]</strong> ana eğitmen anlatır (kamera ya da şema/slayt) · <strong>[Asistan ekranı: …]</strong> teknik asistan ekranı kullanır, eğitmen anlatır ya da sonradan seslendirir. Kod yazılmaz, okunur. Ayrıntı: <a href="../../#kim-neyi-kaydeder">Kim neyi kaydeder?</a> · Genel kurallar: <a href="../../">Video üretim planı</a></p>
+</blockquote>
+<h2 id="paket-hazirligi">Paket hazırlığı</h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Kayıt ortamı:</strong> OBS 1920×1080, 30 fps, MKV kayıt; mikrofonda Noise Suppression açık</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> VS Code yazı boyutu 18–20 pt, tarayıcı yakınlaştırması %125, işletim sistemi ve sohbet bildirimleri kapalı</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Demo projesi:</strong> Kadıköy Kent Platformu deposu; dallar <code>lesson-5-step-1</code>, <code>lesson-5-step-2</code>, <code>lesson-5-step-3</code>, <code>lesson-5-step-4</code>, <code>lesson-5-done</code> yerelde hazır ve <code>npm run dev</code> ile açılıyor</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Supabase:</strong> Yalnızca geliştirme projesi (MCP de buna bağlı). <code>events</code> tablosu dolu (Marmara, son 5 yıl, M ≥ 2,5, zaman damgası ISO/UTC). <code>.env</code> dosyası ve Project Settings → API ekranı kayıtta hiç açılmaz; görünürse kurguda bulanıklaştırılır ve anahtar yenilenir</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Referans SQL: <code>sablonlar/sql/02_mvt_fonksiyonlari.sql</code> içindeki <code>events_mvt</code> (milisaniye cinsinden <code>t</code> alanı) geliştirme projesinde kurulu</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Bilinen deprem:</strong> Ekip, AFAD kataloğundan tarihini, saatini ve konumunu bildiği bir Marmara depremi seçer (ör. Nisan 2025 Silivri açıkları depremi; değerleri kayıttan önce katalogdan teyit edin). Mümkünse bir de UTC'de gece yarısına yakın (TSİ'de ertesi güne geçen) bir deprem not edilir</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Tarayıcıda React DevTools eklentisi kurulu ("Highlight updates when components render" ayarı bulunmuş)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Excalidraw şemaları</strong> (yalnızca ad ve içerik; çizimi eğitmen ya da asistan hazırlar):<ul>
+<li><code>docs/assets/semalar/paket-5-utc-tsi.excalidraw</code>: İki saat kadranı: "UTC 22:30, 14 Mart" ve "TSİ 01:30, 15 Mart"; altında "aynı an, iki gösterim · saklarken UTC, gösterirken TSİ"</li>
+<li><code>docs/assets/semalar/paket-5-tarih-sayi.excalidraw</code>: "2025-03-14T22:30:00Z" metni → ok → büyük bir milisaniye sayısı (<code>t</code>); yanında sayı doğrusu üzerinde başlangıç ve bitiş işaretleri</li>
+<li><code>docs/assets/semalar/paket-5-iki-yol.excalidraw</code>: Sol: "veritabanına yeniden sor → yeni karolar indir → harita yanıp söner"; sağ: "elimizdeki karolarda süz (<code>setFilter</code>) → anında"</li>
+<li><code>docs/assets/semalar/paket-5-film-seridi.excalidraw</code>: Film şeridi kareleri; her karenin altında "sadece filtre değişir"; kenarda "kaydırıcı: saniyede en fazla 10 kez"; en sonda "Pause = sıradaki kareyi iptal et"</li>
+<li><code>docs/assets/semalar/paket-5-pencere-birikimli.excalidraw</code>: Üstte zaman çizgisi üzerinde kayan 7 günlük pencere (iki ucu ilerler); altta sabit başlangıçlı, bitişi ilerleyen çubuk (birikimli)</li>
+</ul>
+</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>Eğitmen–asistan 20 dk ön prova:</strong> Her videonun demo sahnesi bir kez baştan sona; ağ sekmesi ve React DevTools gösterimi denenir, bilinen depremin ekranda nerede görüneceği belirlenir</li>
+</ul>
+<hr />
+<h2 id="51-zamansal-veri-10-dk">5.1 Zamansal veri (10 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>Zamanın veritabanında neden UTC olarak saklanıp ekranda Türkiye saatiyle gösterildiğini açıklayabilir ve gün kaymasını bilinen bir depremle nasıl yakalayacağınızı bilirsiniz.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Zaman dilimi şartnamede yazmazsa gece yarısına yakın olaylar yanlış güne düşer ve aylık rapor sahadaki gerçekle uyuşmaz.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 5 · Adım 1 (Zaman alanı, MCP) · Kabul kriteri K7 (ve K1'in veri tarafı)</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım: ana eğitmen · Demo ekranı: teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dal: <code>lesson-5-step-1</code> (<code>events_mvt</code> fonksiyonu ve <code>t</code> alanı hazır)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ekranda açık: Supabase Table Editor'da <code>events</code> tablosu (<code>event_date</code> sütunu görünür), SQL Editor'da hazır sorgu: <code>select title, event_date, event_date at time zone 'Europe/Istanbul' as tsi from public.events order by event_date desc limit 5;</code>, VS Code'da Adım 1'in migration dosyası</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> AFAD kataloğunda bilinen depremin sayfası (ya da ekran görüntüsü) hazır</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şemalar: <code>paket-5-utc-tsi</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Gösterilecek prompt: Ders 5 · Adım 1 metni, satır sonlarındaki K1, K6, K7 işaretleriyle</li>
+</ul>
+<h3 id="sahne-akisi">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış: Sprint 3'ün konusu "anlatmak", ilk adım zaman</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Slayt: kullanıcı hikâyesi ve K7</td>
+<td>Gereksinim</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: "Gece yarısı olayları" vakası</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4:00</td>
+<td>Eğitmen</td>
+<td>Şema: <code>paket-5-utc-tsi</code>; slayt: Adım 1 promptu</td>
+<td>Kavram: an ve gösterim, UTC, <code>timestamptz</code>, haritaya giden <code>t</code> alanı, migration onayı</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:00</td>
+<td>Asistan ekranı, eğitmen anlatır</td>
+<td>Table Editor → SQL Editor → VS Code → AFAD sayfası</td>
+<td>Demo: sütun tipi, UTC ve TSİ yan yana, migration'ın dört sorusu, bilinen deprem</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış ve kontrol sorusu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong></p>
+<p>"Merhaba, Sprint 3'e hoş geldiniz. İlk iki sprintte veriyi haritaya getirdik, etkileşimi ve dashboard'u kurduk. Bu sprintin konusu <strong>anlatmak</strong>, ilk adımı da zaman. Bu videonun sonunda zamanın veritabanında neden UTC olarak saklandığını, ekranda neden Türkiye saatiyle gösterildiğini ve bir gün kaymasını kod okumadan nasıl yakalayacağınızı bileceksiniz."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: kullanıcı hikâyesi ve K7]</strong></p>
+<p>"Bu sprintin kullanıcısı belediyenin afet ekibi. Hikâyeyi okuyorum: <em>Bir belediye afet ekibi uzmanı olarak, depremleri bir tarih aralığına göre süzmek ve zaman içinde oynatarak izlemek istiyorum, böylece depremlerin hangi dönemlerde ve nerelerde yoğunlaştığını toplantıda kolayca anlatabilirim.</em> Bu videoda yedi kriterden birine odaklanıyoruz, K7: <em>Tarihler doğru günde. Bilinen bir depremi bul, tarih ve konum AFAD kataloğuyla aynı.</em>"</p>
+<p><strong>Sahne 3 · [Eğitmen]</strong></p>
+<p>"Neden bu kadar basit görünen bir kriter? Bir vaka anlatayım. Bir kamu kurumu için olay kayıtlarından aylık rapor üreten bir harita uygulaması geliştiriliyordu. Şartnamede tek cümle vardı: 'Olaylar günlere göre haritada ve raporda gösterilsin.' Zaman dilimi de tarih biçimi de yazmıyordu. Kayıtların bir kısmı yerel saatle, bir kısmı evrensel saatle tutulmuştu. Gece yarısına yakın olaylar bir önceki ya da bir sonraki güne düştü. Ay sonu raporundaki sayılar sahadaki ekiplerin bildikleriyle uyuşmadı. Rapor geri çekildi, veri baştan temizlendi.</p>
+<p>Kimse yanlış kod yazmamıştı. Eksik olan şartnamedeki bir cümleydi: 'Veri UTC saklanır, ekranda Türkiye saati gösterilir.' Bugün o cümleyi yazmayı öğreniyoruz."</p>
+<p><strong>Sahne 4 · [Eğitmen · Ekran: <code>paket-5-utc-tsi</code> şeması]</strong></p>
+<p>"Kavramın kalbi şu ayrım: <strong>an</strong> ile <strong>gösterim</strong> farklı şeylerdir. Bir deprem tek bir anda olur. O anı İstanbul'daki biri bir saatle, Londra'daki biri başka bir saatle okur. Şemadaki iki kadran aynı anı gösteriyor: solda UTC'ye göre 14 Mart, saat 22:30. Sağda Türkiye saatine göre 15 Mart, saat 01:30. Türkiye saati, kısaca TSİ, yıl boyunca UTC'nin üç saat ilerisindedir. Gördüğünüz gibi aynı deprem hangi saate baktığınıza göre iki farklı güne düşüyor. Vakadaki raporu bozan şey tam olarak buydu.</p>
+<p>Çözüm: veritabanında bütün zamanları tek ve değişmeyen bir referansla saklamak. Bu referans UTC, yani evrensel koordineli zaman. Harita projeksiyonuna benzetebilirsiniz: veriyi tek bir referans sisteminde, 4326'da saklayıp ekranda 3857'ye dönüştürüyorduk. Zamanda da aynısı: UTC'de sakla, ekranda Türkiye saatine dönüştür. Ders sayfasındaki ilk fikir bu: <strong>UTC sakla, yerelde göster.</strong></p>
+<p>Veritabanında tarih sütunumuzun adı <code>event_date</code>, tipi <code>timestamptz</code>. Sonundaki 'tz' zaman dilimi demek. Bu tip, gelen zamanı UTC'ye çevirerek saklar; hangi saatle gelirse gelsin an kaybolmaz. AFAD kataloğundan aldığımız veri de zaten ISO biçiminde ve UTC. Yani veri tarafında doğru başladık.</p>
+<p><strong>[Eğitmen · Ekran: Adım 1 promptu]</strong> Peki haritaya nasıl gidiyor? Haritadaki depremler vektör karolarla geliyor. Adım 1 promptu, Paket 2'deki yeşil alan fonksiyonuna benzer bir <code>events_mvt</code> fonksiyonu istiyor. Birinci satır: id, büyüklük ve tarihi taşı — K1 ve K6. İkinci satır biraz teknik: tarihi milisaniye cinsinden <code>t</code> adlı bir sayı olarak ekle — K1 ve K7. Neden sayı? Bunu bir sonraki videoda ayrıntılı konuşacağız; şimdilik şunu bilin: bu sayı da UTC'dir. 1970'ten bu yana geçen milisaniye. Dünyanın her yerinde aynı an için aynı sayı.</p>
+<p>Üçüncü satırın sonu: 'Migration olarak önce göster, sonra test et.' Bu, projedeki onay adımımız. AI veritabanını değiştirmeden önce ne yapacağını gösterir. Biz de Paket 4'teki dört soruyu sorarız: <code>DROP</code> ya da <code>DELETE</code> var mı? <code>SECURITY DEFINER</code> var mı? Hangi tabloya dokunuyor? Migration klasörüne kaydediliyor mu? Bu fonksiyon da sadece okur; <code>SECURITY INVOKER</code> ve <code>STABLE</code> olmalı. Bir de bu derse özel soru: tarih alanı UTC olarak mı kalıyor? AI 'kolaylık olsun diye sütunu yerel saate çevireyim' derse durduruyoruz. Dönüşüm sadece ekranda yapılır."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: Supabase Table Editor, <code>events</code> tablosu · Eğitmen anlatır]</strong></p>
+<p>"Teknik asistanın ekranında <code>lesson-5-step-1</code> dalı ve geliştirme projesi. <code>events</code> tablosunda <code>event_date</code> sütunu: tipi <code>timestamptz</code>. Değerlerin sonundaki '+00' işareti, bunların UTC olarak gösterildiğini söylüyor.</p>
+<p><strong>[Asistan ekranı: SQL Editor, UTC ve TSİ yan yana]</strong> Şimdi aynı depremleri iki sütunda görüyoruz: solda UTC, sağda Türkiye saati. Her satırda üç saat fark var. Asistan UTC'de gece 21'den sonra olmuş bir satır bulmaya çalışıyor... İşte: solda bir gün, sağda ertesi gün. Vakadaki tuzak tam olarak bu satır.</p>
+<p><strong>[Asistan ekranı: VS Code, migration dosyası]</strong> Adım 1'in migration dosyası. Dört soruya bakıyoruz: <code>DROP</code> yok, <code>DELETE</code> yok, <code>security invoker</code> yazıyor, okunan tek tablo <code>events</code>. Ve <code>t</code> alanının üretildiği satır: tarihten milisaniye sayısı çıkarılıyor. Tarih sütununun kendisine dokunulmuyor.</p>
+<p><strong>[Asistan ekranı: AFAD katalog sayfası ve SQL sonucu yan yana]</strong> Son olarak K7: bilinen depremimiz. AFAD kataloğunda tarih ve saat, bizim tablomuzda aynı deprem. Tarih aynı, saat aynı, konum aynı. K7'nin veri tarafı sağlam; ekran tarafını canlı derste uygulamada kontrol edeceğiz."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong></p>
+<p>"Özetleyelim: an ile gösterim ayrıdır; veritabanında UTC saklıyoruz, ekranda Türkiye saati gösteriyoruz ve bunu gereksinime yazıyoruz. Teslim alırken de tarihini bildiğimiz bir olayı kontrol ediyoruz. Kontrol sorusu: <strong>Zaman neden UTC saklanır?</strong> Canlı derste Adım 1'i birlikte çalıştıracağız ve migration'ı onaylamadan önce 'tarih UTC olarak mı kalıyor?' diye soracağım."</p>
+<h3 id="kontrol-sorusu">✅ Kontrol sorusu</h3>
+<p><strong>Zaman neden UTC saklanır?</strong></p>
+<p><strong>Beklenen cevap:</strong> UTC tek ve değişmeyen bir referanstır; farklı kaynaklardan ve zaman dilimlerinden gelen kayıtlar karışmaz, gece yarısına yakın olaylar yanlış güne düşmez. <code>timestamptz</code> anı UTC olarak saklar, ekranda Türkiye saatine (UTC+3) çevrilir. Teslimde bilinen bir depremle kontrol edilir (K7).</p>
+<h3 id="video-aciklamasi-youtube">📝 Video açıklaması (YouTube)</h3>
+<p>Zamansal veride an ile gösterimin farkını, UTC saklayıp Türkiye saatiyle göstermeyi ve gün kaymasını bilinen bir depremle yakalamayı anlatıyoruz; haritaya giden milisaniye cinsinden <code>t</code> alanını tanıtıyoruz.
+Dal: <code>lesson-5-step-1</code> · Prompt: Ders 5 · Adım 1 (Zaman alanı)
+PostgreSQL tarih ve saat tipleri: https://www.postgresql.org/docs/current/datatype-datetime.html
+Supabase veritabanı fonksiyonları: https://supabase.com/docs/guides/database/functions</p>
+<hr />
+<h2 id="52-tarih-filtresi-ve-setfilter-12-dk">5.2 Tarih filtresi ve <code>setFilter</code> (12 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>Tarih filtresinin veriyi yeniden indirmeden, haritadaki karolar üzerinde nasıl çalıştığını ve tarihin karolara neden sayı olarak konduğunu açıklayabilirsiniz.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Her tarih değişiminde harita yanıp sönerse kullanıcı uygulamaya güvenmez; filtre anında ve doğru günde çalışmalı.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 5 · Adım 2 (Tarih filtresi) · Kabul kriterleri K1, K2, K7</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım: ana eğitmen · Demo ekranı: teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_1">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dal: <code>lesson-5-step-2</code> (tarih aralığı seçici çalışıyor)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ekranda açık: tarayıcıda uygulama, geliştirici araçlarında Network sekmesi (filtre kutusunda <code>rpc</code> yazılı, liste temiz), VS Code'da filtreyi kuran dosya</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Bilinen depremin tarihi ve konumu not edilmiş (Paket hazırlığı)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şemalar: <code>paket-5-tarih-sayi</code>, <code>paket-5-iki-yol</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Slayt: Ders 5 "Sık hatalar" tablosundan "Filtre hiçbir şey göstermiyor · Tarih MVT'de metin" satırı</li>
+</ul>
+<h3 id="sahne-akisi_1">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Slayt: K1, K2</td>
+<td>Gereksinim</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2:00</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: yanıp sönen harita ve güven; Paket 3'teki "haritada mı, veritabanında mı?" sorusuna dönüş</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4:30</td>
+<td>Eğitmen</td>
+<td>Şema: <code>paket-5-iki-yol</code>, <code>paket-5-tarih-sayi</code>; slayt: sık hata</td>
+<td>Kavram: iki yol, <code>setFilter</code>, tarih neden sayı, bitiş günü</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:30</td>
+<td>Asistan ekranı, eğitmen anlatır</td>
+<td>Tarayıcı + Network → VS Code → tarayıcı</td>
+<td>Demo: aralığı daralt ve genişlet, yeni istek yok, filtre ifadesi, bilinen deprem</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış ve kontrol sorusu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_1">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong></p>
+<p>"Merhaba. Önceki videoda zamanı doğru saklamayı konuştuk. Bu videonun sonunda kullanıcının seçtiği tarih aralığına göre haritanın veriyi yeniden indirmeden nasıl süzüldüğünü ve tarihin harita karolarına neden metin olarak değil, sayı olarak konduğunu bileceksiniz."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: K1 ve K2]</strong></p>
+<p>"İki kriterimiz var. K1: <em>Tarih aralığı seçilince sadece o aralıktaki depremler görünüyor. Aralığı daralt: noktalar azalıyor; genişlet: geri geliyor.</em> K2: <em>Filtre değişince veri yeniden indirilmiyor. Harita yanıp sönmeden, anında güncelleniyor.</em> K2'nin kontrolünü teknik asistan ağ sekmesinden yapacak, biz de ekranda yanıp sönme olmadığını gözümüzle göreceğiz."</p>
+<p><strong>Sahne 3 · [Eğitmen]</strong></p>
+<p>"Neden 'yeniden indirme yok' diye ayrı bir kriter yazdık? Çünkü kullanıcı deneyiminde küçük bir titreme büyük bir güvensizlik yaratır. Afet ekibi uzmanını düşünün: toplantıda tarih kaydırıcısıyla oynuyor, her dokunuşta harita bir saniye boşalıp yeniden doluyor. Yöneticinin aklına ilk gelen soru 'bu sistem çalışıyor mu?' olur. İçerik doğru olsa bile.</p>
+<p>Sahada da benzerini yaşadım. Bir kurumda web haritası her filtre değişiminde sunucudan bütün katmanı yeniden istiyordu. Ofiste hızlı internetle sorun yoktu; sahadaki ekip mobil bağlantıyla açtığında her filtre yarım dakika sürdü. Ekip uygulamayı bırakıp tekrar kâğıt listelere döndü. Teknik olarak 'çalışıyordu', ama kullanılmıyordu.</p>
+<p>Paket 3'te bir kontrol sorusu sormuştuk: filtre haritada mı, veritabanında mı? Bugün o sorunun zaman versiyonunu cevaplıyoruz."</p>
+<p><strong>Sahne 4 · [Eğitmen · Ekran: <code>paket-5-iki-yol</code> şeması]</strong></p>
+<p>"Şemada iki yol var. Soldaki: kullanıcı tarihi değiştirince veritabanına yeniden sor, yeni karoları indir, haritayı yeniden çiz. Sonuç doğru olur ama yavaştır ve harita yanıp söner. Sağdaki: karolar zaten tarayıcıda; her depremin tarihi de içlerinde yazılı. O hâlde haritaya sadece 'şu aralıkta olmayanları gösterme' diyoruz. Teknik adı <code>setFilter</code>. Veri yerinde durur, sadece görünüm değişir; sonuç anındadır.</p>
+<p>Bir dakika, Paket 4'te 'saymayı veritabanına yaptır' dememiş miydik? Evet, ve ikisi çelişmiyor. <strong>Sayı</strong> üretiyorsak, yani bir KPI ya da rapor, bütün veriye dayanması gerektiği için veritabanına soruyoruz. <strong>Görünümü</strong> değiştiriyorsak, yani kullanıcının ekranda neyi gördüğünü, elimizdeki karolarda süzüyoruz. Soru şu: bu bir sayı mı, yoksa bir bakış mı?</p>
+<p><strong>[Eğitmen · Ekran: <code>paket-5-tarih-sayi</code> şeması]</strong> Şimdi ikinci kavram: tarih neden sayı? Şemanın solunda bir tarih metni var: yıl, ay, gün, saat, harfler ve iki nokta. İnsan için okunaklı. Ama haritanın filtre dili metinlerle 'büyük mü, küçük mü' karşılaştırmasını tarihe göre güvenilir yapamaz. Metin harf harf karşılaştırılır; biçim biraz farklıysa, saat dilimi eki varsa ya da yoksa, sonuç yanlış olur. Ders sayfasındaki ilk sık hata tam bu: 'Filtre hiçbir şey göstermiyor; neden: tarih MVT'de metin.'</p>
+<p>Sağda aynı an bir sayı olarak duruyor: 1970'ten bu yana geçen milisaniye, <code>t</code> alanı. Sayılarla 'başlangıçtan büyük ya da eşit, bitişten küçük ya da eşit' sorusu tertemiz sorulur. Sayı doğrusunu düşünün: başlangıç ve bitiş iki işaret, aradaki her şey görünür. Ayrıca tarayıcının saat sistemi de zaten milisaniyeyle çalışır, yani kullanıcının seçtiği tarih de aynı dile kolayca çevrilir. Ders sayfasında bunu 'MVT'de tarih = sayı' diye özetledik.</p>
+<p>Son bir ayrıntı, proje yöneticisinin yakalayacağı türden: <strong>bitiş günü dahil mi?</strong> Kullanıcı '1 Mart – 31 Mart' seçtiğinde 31 Mart akşamı olan depremi görmek ister. Bitişi '31 Mart saat 00:00' olarak alırsak o gün dışarıda kalır. Doğrusu bitişi o günün sonu, yani 23:59:59,999 olarak almak. Bir de hangi günün başı? Türkiye saatiyle mi, UTC ile mi? Kullanıcı Türkiye'de, takvimini Türkiye saatiyle okuyor. Bu tür bir ayrıntı promptta yoksa planı okurken AI'a soruyoruz: 'Bitiş günü dahil mi, gün sınırını hangi saate göre alıyorsun?'"</p>
+<p><strong>Sahne 5 · [Asistan ekranı: tarayıcı, Network sekmesi açık, liste temiz · Eğitmen anlatır]</strong></p>
+<p>"Asistanın ekranında <code>lesson-5-step-2</code> dalı. Sağda Network sekmesi açık, filtre kutusuna 'rpc' yazılmış ve liste temizlenmiş. Yani karo isteği gelirse burada belirecek.</p>
+<p><strong>[Asistan ekranı: tarih aralığı son 5 yıl → tek bir ay]</strong> Tarih aralığını beş yıldan tek bir aya daraltıyoruz. Noktalar anında azaldı, harita yanıp sönmedi. Network listesine bakın: yeni istek yok. K1'in ilk yarısı ve K2 tamam.</p>
+<p><strong>[Asistan ekranı: aralığı geri genişlet]</strong> Şimdi geri genişletiyoruz: noktalar geri geldi, yine yeni istek yok. K1'in ikinci yarısı tamam. Not: haritayı kaydırırsanız yeni bölgenin karoları elbette indirilir; o normal. Bizim kriterimiz 'filtre değişince'.</p>
+<p><strong>[Asistan ekranı: VS Code, filtreyi kuran satır]</strong> Kodda tek bir yere bakıyoruz: haritaya verilen filtre. Asistan okuyor: 'hepsi doğru olsun: <code>t</code> başlangıçtan büyük ya da eşit, <code>t</code> bitişten küçük ya da eşit.' Bitiş, seçilen son Türkiye gününün sonu. Burada tarih değil, <code>t</code> sayısı karşılaştırılıyor. Teknik kontrol listesindeki 'tarih filtresi yeni ağ isteği oluşturuyor mu?' maddesine de az önce ekranda 'hayır' cevabını verdik.</p>
+<p><strong>[Asistan ekranı: tarayıcı, bilinen depremin gününe daraltılmış aralık, depreme tıklama]</strong> Son olarak K7: aralığı bilinen depremimizin olduğu güne daraltıyoruz. Deprem orada, doğru yerde: gün AFAD'daki günle aynı. Uygulamada depreme tıklayınca açılan bir panel yok; saati SQL Editor'daki TSİ sütunundan karşılaştırıyoruz. Bir gün kayma olsaydı, deprem bu aralıkta hiç görünmezdi. Bu yüzden 'bilinen bir olay' testi bu kadar güçlü."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong></p>
+<p>"Özetleyelim: sayı üretirken veritabanına soruyoruz, görünümü değiştirirken elimizdeki karolarda süzüyoruz; tarih karolarda milisaniye sayısı olarak duruyor; bitiş günü ve gün sınırı gibi ayrıntıları planda soruyoruz. Kontrol sorusu: <strong>Tarih MVT'ye neden sayı olarak konur?</strong> Canlı derste aralığı birlikte daraltıp genişleteceğiz; teknik asistan ağ sekmesini ekranda gösterecek ve hepimiz 'yeni istek var mı?' sorusuna birlikte bakacağız."</p>
+<h3 id="kontrol-sorusu_1">✅ Kontrol sorusu</h3>
+<p><strong>Tarih MVT'ye neden sayı olarak konur?</strong></p>
+<p><strong>Beklenen cevap:</strong> Haritanın filtre ifadeleri "büyük/küçük" karşılaştırmasını sayılarla güvenilir biçimde yapar; metin tarih harf harf karşılaştırılır ve biçim farkı yüzünden filtre boş kalabilir. Milisaniye cinsinden <code>t</code> alanıyla "başlangıç ≤ t ≤ bitiş (gün sonu)" doğrudan sorulur, veri yeniden indirilmeden <code>setFilter</code> ile süzülür (K1, K2).</p>
+<h3 id="video-aciklamasi-youtube_1">📝 Video açıklaması (YouTube)</h3>
+<p>Tarih aralığı filtresini veriyi yeniden indirmeden, MapLibre <code>setFilter</code> ile karolar üzerinde çalıştırmayı ve tarihin karolara neden milisaniye sayısı (<code>t</code>) olarak konduğunu anlatıyoruz.
+Dal: <code>lesson-5-step-2</code> · Prompt: Ders 5 · Adım 1 ve Adım 2 (Tarih filtresi)
+MapLibre stil ifadeleri: https://maplibre.org/maplibre-style-spec/expressions/
+MapLibre GL JS: https://maplibre.org/maplibre-gl-js/docs/</p>
+<hr />
+<h2 id="53-time-slider-ve-playpause-12-dk">5.3 Time Slider ve Play/Pause (12 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>Akıcı bir zaman animasyonunun nasıl kurulduğunu, neden her karede ekranın tamamının yeniden çizilmediğini ve Pause'da neyin temizlenmesi gerektiğini açıklayabilir, Prompt 6'yı kriterlerle eşleştirebilirsiniz.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Takılan ya da Pause'a basınca durmayan bir animasyon, toplantıda anlatıcının elinden hikâyeyi alır.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 5 · Adım 3 (Kaydırıcı ve Play/Pause, Prompt 6) · Kabul kriterleri K3, K4, K5</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım: ana eğitmen · Demo ekranı: teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_2">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dal: <code>lesson-5-step-3</code> (kaydırıcı, Play/Pause, hız seçimi, 7 günlük pencere)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ekranda açık: tarayıcıda uygulama, React DevTools'ta "Highlight updates when components render" açık, VS Code'da animasyon bileşeni</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> VS Code'da animasyon bileşeninin temizlik bölümü (<code>useEffect</code> dönüşündeki <code>cancelAnimationFrame</code>) işaretli; <code>lesson-5-done</code>'da zaman paneli hep ekranda olduğu için kapanma kodda gösterilir</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şemalar: <code>paket-5-film-seridi</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Gösterilecek prompt: Prompt 6, satır sonlarındaki K3, K4, K5 işaretleriyle</li>
+</ul>
+<h3 id="sahne-akisi_2">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Slayt: K3, K4, K5</td>
+<td>Gereksinim</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: akıcılık ve kontrol; saha ekibinin her ölçümde merkezi araması</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5:00</td>
+<td>Eğitmen</td>
+<td>Şema: <code>paket-5-film-seridi</code>; slayt: Prompt 6</td>
+<td>Kavram: kare kare animasyon, <code>requestAnimationFrame</code>, <code>useRef</code>, seyrek kaydırıcı, pencere, Pause'da temizlik</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:30</td>
+<td>Asistan ekranı, eğitmen anlatır</td>
+<td>Tarayıcı + React DevTools → VS Code → tarayıcı</td>
+<td>Demo: Play, hızlar, yeniden çizim vurguları, Pause, bileşen kapanınca</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1:00</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış ve kontrol sorusu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_2">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong></p>
+<p>"Merhaba. Tarih filtremiz hazır; şimdi onu harekete geçireceğiz. Bu videonun sonunda bir zaman kaydırıcısının, Play ve Pause düğmelerinin nasıl çalıştığını, animasyonun neden akıcı kaldığını ve en önemlisi Pause'a basıldığında neyin temizlenmesi gerektiğini bileceksiniz. Bu dersin ana promptu Prompt 6'yı da satır satır kriterlerle eşleştireceğiz."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: K3, K4, K5]</strong></p>
+<p>"Üç kriterimiz var. K3: <em>Kaydırıcı, Play/Pause ve hız seçimi var; animasyon akıcı. Hız 1 gün, 1 hafta ya da 1 ay arasında değişiyor.</em> K4: <em>Pause'da animasyon tamamen duruyor. Pause'a bas, birkaç saniye bekle, hiçbir şey kıpırdamıyor.</em> K5: <em>Animasyonda son 7 günlük pencere gösteriliyor; oynarken eski depremler ekrandan çıkıyor, yenileri giriyor.</em> Ders 5'in kontrol noktası da K4: Pause'a basınca animasyon tamamen duruyor mu?"</p>
+<p><strong>Sahne 3 · [Eğitmen]</strong></p>
+<p>"Neden akıcılık ve tam durma bu kadar önemli? Çünkü bu animasyonun amacı süs değil, anlatı. Afet ekibi uzmanı toplantıda 'bakın, şu tarihte büyük deprem oldu, sonraki haftalarda artçılar şu bölgede yoğunlaştı' diyecek. Animasyon takılırsa anlatı kopar. Pause'a bastığında durmazsa, uzman tam bir noktayı gösterirken harita kayıp gider. Kontrol anlatıcıda olmalı.</p>
+<p>Animasyonun neden takıldığını bir saha benzetmesiyle anlatayım. Arazide ölçüm yapan bir ekip düşünün. Her bir ölçümden sonra merkezi arayıp 'bir ölçüm daha yaptım' diye rapor verse, merkez her telefonda bütün dosyayı yeniden açıp güncellese ne olur? İş durur. Doğrusu: ekip ölçümlerini defterine yazar, merkeze belirli aralıklarla toplu bilgi verir. Bizim animasyonumuz da böyle çalışmalı."</p>
+<p><strong>Sahne 4 · [Eğitmen · Ekran: <code>paket-5-film-seridi</code> şeması]</strong></p>
+<p>"Şemada bir film şeridi var. Animasyon aslında art arda gösterilen karelerdir. Tarayıcı saniyede yaklaşık altmış kare çizebilir. Her karede yaptığımız tek şey şu: geçerli zamanı biraz ilerletip haritanın filtresini güncellemek. Bir önceki videodaki <code>setFilter</code>'ın aynısı, sadece saniyede altmış kez.</p>
+<p>Tarayıcıya 'sıradaki karede beni tekrar çağır' demenin adı <code>requestAnimationFrame</code>. Bir randevu gibi düşünün: her kare bir sonraki karenin randevusunu alır. Avantajı şu: tarayıcı ekranı ne zaman çizebiliyorsa o zaman çağırır, sekme arka plandayken de boşuna çalışmaz.</p>
+<p>Şimdi saha benzetmesine dönelim. Arayüzümüz React ile yazılı. React'te ekranın hatırladığı her değer, teknik adıyla state, değiştiğinde React ilgili bileşenleri yeniden çizer. Geçerli zamanı her karede state'e yazarsak saniyede altmış kez 'merkezi aramış' oluruz; bütün arayüz yeniden çizilir ve animasyon takılır. Ders sayfasındaki sık hata bu: 'Animasyon takılıyor; neden: her karede state güncelleniyor.' Doğrusu geçerli zamanı ekibin defterine yazmak. React'teki bu deftere <code>useRef</code> denir: değeri hatırlar ama değiştiğinde ekranı yeniden çizdirmez. Her karede sadece haritanın filtresi güncellenir; harita bunu kendisi, çok hızlı yapar.</p>
+<p>Peki kaydırıcı? Kullanıcı ilerlediğini görmeli. Kaydırıcıyı saniyede en fazla on kez güncelliyoruz; göz için yeterince akıcı, arayüz için yeterince seyrek. Şemanın kenarındaki not bu: 'merkeze belirli aralıklarla toplu bilgi'.</p>
+<p>Hız seçimi: '1 gün per saniye', yani her gerçek saniyede haritada bir günlük zaman geçer. Bir hafta ve bir ay seçenekleri, beş yıllık veriyi birkaç dakikada izlemeyi sağlar. Pencere: her an sadece son yedi günün depremleri görünür. Filtrenin bitişi geçerli zaman, başlangıcı yedi gün öncesi. İkisi birlikte kayar, eski depremler çıkar, yenileri girer.</p>
+<p>Ve şemanın en sonundaki kare: <strong>Pause.</strong> Her kare bir sonraki randevuyu aldığına göre, durdurmak için o bekleyen randevuyu iptal etmek gerekir. Teknik adı <code>cancelAnimationFrame</code>. Randevu numarası bir yerde saklanmış olmalı ki iptal edilebilsin. Bu yapılmazsa Pause düğmesi ekranda 'durdum' der ama zaman arka planda ilerlemeye devam eder. Aynı iptal kullanıcı başka bir ekrana geçtiğinde, yani bileşen kapandığında da yapılmalı; yoksa görünmeyen bir animasyon arka planda dönmeye devam eder.</p>
+<p><strong>[Eğitmen · Ekran: Prompt 6 slaytı]</strong> Promptu kriterlerle eşleştirelim. Birinci satır: kaydırıcı, Play/Pause ve üç hız — K3. İkinci satır: <code>requestAnimationFrame</code> kullan, geçerli zamanı <code>useRef</code>'te tut — K3. Üçüncü satır: her karede React state'ini değil, sadece haritanın filtresini güncelle — K3. Dördüncü satır: kaydırıcıyı saniyede en fazla 10 kez güncelle — K3. Beşinci satır: son 7 günlük pencereyi göster — K5. Altıncı satır: Pause'da ve bileşen kapanınca <code>cancelAnimationFrame</code> çağır — K4. Dört satır aynı kritere, akıcılığa hizmet ediyor. Bu tesadüf değil: akıcılık AI'ın en kolay ihmal ettiği şey olduğu için onu ayrıntılı yazdık. Plan gelince her satırın planda karşılığı var mı diye bakıyor, ✅ ya da ❌ sayıyoruz."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: tarayıcı, React DevTools vurguları açık · Eğitmen anlatır]</strong></p>
+<p>"Asistanın ekranında <code>lesson-5-step-3</code> dalı. React DevTools'ta 'yeniden çizilen bileşeni vurgula' ayarı açık. Yani ekranda bir bileşen yeniden çizilirse etrafında renkli bir çerçeve yanıp sönecek.</p>
+<p><strong>[Asistan ekranı: Play, hız 1 hafta]</strong> Play'e basıyoruz, hız bir hafta. Noktalar akıyor: eski depremler kayboluyor, yenileri beliriyor. K5 tamam. Şimdi vurgulara bakın: çerçeve sadece kaydırıcının bulunduğu zaman panelinin etrafında yanıp sönüyor, saniyede birkaç kez. Haritanın, diğer panellerin, dashboard'un etrafında çerçeve yok. Doğru kodun görüntüsü bu. Yanlış kodda bütün ekran sürekli yanıp sönerdi.</p>
+<p><strong>[Asistan ekranı: hız 1 gün → 1 ay]</strong> Hızı bir güne düşürüyoruz: yavaş ve ayrıntılı. Bir aya çıkarıyoruz: yıllar hızla akıyor. Üç hız da çalışıyor; K3 tamam.</p>
+<p><strong>[Asistan ekranı: VS Code, animasyon bileşeni]</strong> Kodda üç yere bakıyoruz. Geçerli zamanın tutulduğu <code>useRef</code>. Her karede çağrılan fonksiyon: içinde sadece filtre güncelleniyor. Ve randevu numarasının saklandığı yer ile <code>cancelAnimationFrame</code> çağrıları: biri Pause'da, biri bileşenin temizlik bölümünde. Teknik kontrol listesinin iki maddesi burada.</p>
+<p><strong>[Asistan ekranı: tarayıcı, Pause, 5 saniye bekleme]</strong> Şimdi kontrol noktası: Pause. Basıyoruz ve bekliyoruz. Bir, iki, üç, dört, beş. Hiçbir şey kıpırdamıyor, vurgu çerçeveleri de durdu. K4 tamam.</p>
+<p><strong>[Asistan ekranı: VS Code, temizlik bölümü]</strong> Son kontrol: bileşen bir gün ekrandan kalkarsa ne olur? Bizim uygulamada zaman paneli hep açık, o yüzden bunu kodda gösteriyoruz: temizlik bölümündeki <code>cancelAnimationFrame</code>, bileşen kapanırken animasyonu da durdurur. Bu satır olmasaydı animasyon arka planda çalışmaya devam ederdi."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong></p>
+<p>"Özetleyelim: animasyon kare karedir; her karede sadece harita filtresi değişir; geçerli zaman deftere, yani <code>useRef</code>'e yazılır; kaydırıcı seyrek güncellenir; Pause'da ve ekran kapanınca bekleyen kare iptal edilir. Kontrol sorusu: <strong>Animasyon durunca ne temizlenmeli?</strong> Canlı derste Prompt 6'yı birlikte çalıştıracağız; ben satırları kriterlerle eşleştireceğim, teknik asistan React DevTools ile yeniden çizimleri gösterecek, sonra hep birlikte Pause'a basıp bekleyeceğiz."</p>
+<h3 id="kontrol-sorusu_2">✅ Kontrol sorusu</h3>
+<p><strong>Animasyon durunca ne temizlenmeli?</strong></p>
+<p><strong>Beklenen cevap:</strong> Bekleyen kare isteği <code>cancelAnimationFrame</code> ile iptal edilmeli; bunun için isteğin kimliği saklanmış olmalı. Aynı temizlik bileşen kapanınca da yapılır. Yapılmazsa Pause sonrası animasyon sürer ya da görünmeyen bir döngü arka planda çalışır (K4).</p>
+<h3 id="video-aciklamasi-youtube_2">📝 Video açıklaması (YouTube)</h3>
+<p>Zaman kaydırıcısı ve Play/Pause'u kavram düzeyinde anlatıyoruz: kare kare animasyon (<code>requestAnimationFrame</code>), geçerli zamanı <code>useRef</code>'te tutmak, kaydırıcıyı seyrek güncellemek, 7 günlük pencere ve Pause'da <code>cancelAnimationFrame</code>.
+Dal: <code>lesson-5-step-3</code> · Prompt: Ders 5 · Prompt 6
+<code>requestAnimationFrame</code> (MDN): https://developer.mozilla.org/docs/Web/API/Window/requestAnimationFrame
+React <code>useRef</code>: https://react.dev/reference/react/useRef
+MapLibre GL JS: https://maplibre.org/maplibre-gl-js/docs/</p>
+<hr />
+<h2 id="54-zamansal-degisimi-anlatmak-10-dk">5.4 Zamansal değişimi anlatmak (10 dk)</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bu videonun sonunda</strong></td>
+<td>Pencereli ve birikimli gösterimin hangi soruya cevap verdiğini ayırt edebilir, büyüklüğe göre ağırlıklı ısı haritasını doğru okuyup toplantıda nasıl anlatacağınızı bilirsiniz.</td>
+</tr>
+<tr>
+<td><strong>Neden önemli (proje dili)</strong></td>
+<td>Aynı veri iki farklı gösterimle iki farklı hikâye anlatır; hangi soruyu sorduğunuzu söylemezseniz dinleyici yanlış sonuca varır.</td>
+</tr>
+<tr>
+<td><strong>Canlı derste karşılığı</strong></td>
+<td>Ders 5 · Adım 4 (Heatmap) · Kabul kriteri K6 (K5 ile karşılaştırma)</td>
+</tr>
+<tr>
+<td><strong>Kaydeden</strong></td>
+<td>Anlatım: ana eğitmen · Demo ekranı: teknik asistan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hazirlik_3">🎬 Hazırlık</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Dal: <code>lesson-5-done</code> (heatmap ve "Birikimli" seçeneği hazır)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Ekranda açık: tarayıcıda uygulama (Marmara geneli görünür zoom), VS Code'da heatmap katmanının tanımı, Sprint 2'deki aylık grafiğin ekran görüntüsü</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Bilinen büyük depremin tarihi not edilmiş (animasyonu o tarihin öncesinden başlatmak için)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Şemalar: <code>paket-5-pencere-birikimli</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Gösterilecek prompt: Ders 5 · Adım 4 (Heatmap) metni, K6 işaretleriyle</li>
+</ul>
+<h3 id="sahne-akisi_3">🗺️ Sahne akışı</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Süre</th>
+<th>Kim</th>
+<th>Ekran</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Açılış</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Slayt: K6</td>
+<td>Gereksinim</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Neden: aynı veri, iki hikâye; günlük ve toplam artçı grafikleri</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4:00</td>
+<td>Eğitmen</td>
+<td>Şema: <code>paket-5-pencere-birikimli</code>; slayt: Adım 4 promptu</td>
+<td>Kavram: pencereli ve birikimli, ısı haritası ve ağırlık, ekranda soruyu yazmak</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3:00</td>
+<td>Asistan ekranı, eğitmen anlatır</td>
+<td>Tarayıcı → VS Code → tarayıcı</td>
+<td>Demo: pencereli oynatma, birikimli oynatma, heatmap ağırlığı, aylık grafikle tutarlılık</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0:30</td>
+<td>Eğitmen</td>
+<td>Kamera</td>
+<td>Kapanış, kontrol sorusu, Perşembe hazırlığı</td>
+</tr>
+</tbody>
+</table>
+<h3 id="konusma-metni_3">🎙️ Konuşma metni</h3>
+<p><strong>Sahne 1 · [Eğitmen]</strong></p>
+<p>"Merhaba, Paket 5'in son videosundayız. Animasyonumuz çalışıyor; şimdi asıl soruya geliyoruz: bununla ne anlatacağız? Bu videonun sonunda pencereli ve birikimli gösterimin farkını, büyüklüğe göre ağırlıklı ısı haritasını nasıl okuyacağınızı ve zamandaki değişimi bir toplantıda nasıl anlatacağınızı bileceksiniz."</p>
+<p><strong>Sahne 2 · [Eğitmen · Ekran: K6]</strong></p>
+<p>"Kriterimiz K6: <em>Heatmap büyüklüğe göre ağırlıklı, 'Birikimli' seçeneği var. Büyük depremlerin olduğu yer daha sıcak; Birikimli açıkken noktalar birikiyor.</em> Bir önceki videodaki K5'i de hatırlayın: oynarken son yedi günlük pencere gösteriliyor. Bugün bu ikisini yan yana koyacağız."</p>
+<p><strong>Sahne 3 · [Eğitmen]</strong></p>
+<p>"Neden iki ayrı gösterim? Çünkü aynı veri iki farklı soruya cevap verir. Büyük bir depremden sonra yayımlanan raporları hatırlayın. Genellikle iki grafik olur: biri günlük artçı sayısı, diğeri toplam artçı sayısı. Günlük grafik zamanla düşer; 'durum sakinleşiyor' der. Toplam grafik hep yükselir; 'şimdiye kadar şu kadar birikti' der. İkisi de doğru. Ama bir toplantıda yalnızca toplam grafiği gösterip 'bakın, artıyor' derseniz, dinleyiciyi korkutursunuz; yalnızca günlüğü gösterip toplam yükü gizlerseniz, kaynak ihtiyacını küçümsetirsiniz.</p>
+<p>Proje yöneticisi olarak işimiz, hangi gösterimin hangi soruya cevap verdiğini bilmek ve bunu ekranda açıkça söylemek."</p>
+<p><strong>Sahne 4 · [Eğitmen · Ekran: <code>paket-5-pencere-birikimli</code> şeması]</strong></p>
+<p>"Şemanın üst yarısı pencereli gösterim. Zaman çizgisinin üzerinde yedi günlük bir pencere kayıyor; başlangıcı da bitişi de ilerliyor. Cevap verdiği soru: <strong>'Şu hafta ne oluyor?'</strong> Eski depremler ekrandan çıkar, sadece güncel durum görünür. Bir büyük depremden sonra hareketliliğin nasıl söndüğünü görmek için idealdir.</p>
+<p>Alt yarı birikimli gösterim. Başlangıç sabit, sadece bitiş ilerliyor. Cevap verdiği soru: <strong>'Bugüne kadar ne birikti?'</strong> Noktalar ekranda kalır, üst üste yığılır. Fay hatlarının, depremlerin yıllar içinde hangi kuşakta toplandığını görmek için idealdir.</p>
+<p>Teknik olarak fark tek bir şey: filtrenin başlangıcı kayıyor mu, sabit mi? Adım 4 promptunun ikinci satırı tam bunu söylüyor: 'Birikimli seçeneği açıkken filtre başlangıcı sabit kalsın, sadece bitiş ilerlesin.'</p>
+<p><strong>[Eğitmen · Ekran: Adım 4 promptu]</strong> Promptun birinci satırı da ısı haritasını istiyor: 'ağırlığı büyüklüğe bağla'. Isı haritası, nokta yoğunluğunu renkle gösterir; çok noktanın üst üste geldiği yer daha sıcak, daha kırmızı görünür. Ağırlık vermezsek her deprem eşit sayılır: yüz tane 2,5'luk deprem, bir tane 5'lik depremden çok daha sıcak görünür. Afet ekibi için önemli olan ise büyük depremlerin yeridir. O yüzden ağırlığı büyüklüğe bağlıyoruz. Ders sayfasındaki sık hata: 'Heatmap her yerde aynı sıcaklıkta; neden: ağırlık büyüklüğe bağlanmamış.'</p>
+<p>Ağırlığın kendisi de bir tercihtir; büyüklük ölçeği doğrusal değildir, 5'lik bir deprem 4'lük bir depremden çok daha fazla enerji açığa çıkarır. Bu ders için 'büyük deprem daha sıcak' yeterli. Ama sunumda bu ağırlığın bir yorum olduğunu bir cümleyle söylemek, sahadan gelen birinin dürüstlüğüdür.</p>
+<p>Son kavram: <strong>soruyu ekranda yazın.</strong> Birikimli açıkken ekranın bir köşesinde 'Birikimli: 2021'den bugüne' gibi bir not, pencereli modda 'Son 7 gün' notu olmalı. Dinleyici hangi soruya bakıldığını haritadan tahmin etmek zorunda kalmamalı. Bu bir sonraki dersin, Story Map'in de temel fikri: harita tek başına konuşmaz, ona bir anlatı eşlik eder."</p>
+<p><strong>Sahne 5 · [Asistan ekranı: tarayıcı, Marmara geneli, pencereli mod · Eğitmen anlatır]</strong></p>
+<p>"Asistanın ekranında <code>lesson-5-done</code> dalı. Animasyonu bilinen büyük depremimizin birkaç gün öncesinden başlatıyoruz, pencereli modda, hız bir gün. Önce sakin bir harita. Büyük deprem gününde bir küme beliriyor, sonraki günlerde çevresinde artçılar yoğunlaşıyor, sonra yavaş yavaş sönüyor. 'Şu hafta ne oluyor?' sorusunun cevabı bu.</p>
+<p><strong>[Asistan ekranı: Birikimli açık, aynı başlangıç]</strong> Şimdi 'Birikimli'yi açıp aynı dönemi oynatıyoruz. Bu kez noktalar gitmiyor; birikiyor. Büyük deprem bölgesi zamanla koyu bir lekeye dönüşüyor. Aynı veri, farklı hikâye. K6'nın ikinci yarısı tamam.</p>
+<p><strong>[Asistan ekranı: VS Code, heatmap katmanı]</strong> Kodda heatmap katmanına bakıyoruz. Asistan ağırlık satırını okuyor: ağırlık, depremin büyüklüğüne göre küçükten büyüğe artıyor. Teknik kontrol tamam.</p>
+<p><strong>[Asistan ekranı: tarayıcı, heatmap görünümü, tüm dönem]</strong> Bütün döneme heatmap ile bakıyoruz: en sıcak bölge büyük depremlerin olduğu yer, küçük depremlerin çok olduğu ama büyük deprem olmayan yerler daha soluk. K6'nın ilk yarısı tamam.</p>
+<p><strong>[Asistan ekranı: Sprint 2 aylık grafik görüntüsü ve animasyon yan yana]</strong> Son olarak sonuç denetimindeki 'sayılar mantıklı mı?' sorusu: Sprint 2'deki aylık grafikte yoğun görünen ay, animasyonda da yoğun görünüyor mu? Evet, o aya gelince harita belirgin biçimde kalabalıklaşıyor. İki farklı ekran aynı gerçeği anlatıyor."</p>
+<p><strong>Sahne 6 · [Eğitmen]</strong></p>
+<p>"Özetleyelim: pencereli gösterim 'şu an ne oluyor?', birikimli gösterim 'bugüne kadar ne birikti?' sorusuna cevap verir; ısı haritasında ağırlığı büyüklüğe bağlarız ve hangi soruya baktığımızı ekranda yazarız. Kontrol sorusu: <strong>Birikimli ve pencereli farkı?</strong> Perşembe'ye hazırlık olarak kendi temanızla üç adımlık bir hikâye fikri yazın ve her adım için bir kamera konumu düşünün. Canlı derste heatmap'i birlikte ekleyeceğiz ve 'bu görünüm hangi soruya cevap veriyor?' diye tartışacağız."</p>
+<h3 id="kontrol-sorusu_3">✅ Kontrol sorusu</h3>
+<p><strong>Birikimli ve pencereli farkı?</strong></p>
+<p><strong>Beklenen cevap:</strong> Pencereli gösterimde başlangıç da bitiş de ilerler, yalnızca son 7 gün görünür: "şu dönemde ne oluyor?" sorusuna cevap verir. Birikimli gösterimde başlangıç sabit kalır, yalnızca bitiş ilerler: "bugüne kadar ne birikti?" sorusuna cevap verir (K5, K6).</p>
+<h3 id="video-aciklamasi-youtube_3">📝 Video açıklaması (YouTube)</h3>
+<p>Zamansal değişimi anlatmanın iki yolunu karşılaştırıyoruz: pencereli ve birikimli gösterim; büyüklüğe göre ağırlıklı ısı haritasını ve hangi soruya bakıldığını ekranda yazmanın önemini anlatıyoruz.
+Dal: <code>lesson-5-done</code> · Prompt: Ders 5 · Adım 4 (Heatmap)
+MapLibre stil katmanları (heatmap): https://maplibre.org/maplibre-style-spec/layers/
+MapLibre GL JS: https://maplibre.org/maplibre-gl-js/docs/</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3110 @@
+
+<!doctype html>
+<html lang="tr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Katılımcılar, mentörler ve eğitmenler için atölye el kitabı">
+      
+      
+      
+      
+        <link rel="prev" href="../ders-1/">
+      
+      
+        <link rel="next" href="../ders-3/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.jpg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Ders 2 · Supabase, MCP, MVT - OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Poppins";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="orange" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ders-2-supabase-mcp-ve-mvt-katmani" class="md-skip">
+          Ana içeriğe geç
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Başlık">
+    <a href="../.." title="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" class="md-header__button md-logo" aria-label="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" data-md-component="logo">
+      
+  <img src="../../assets/logo.jpg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ders 2 · Supabase, MCP, MVT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Ara" placeholder="Ara" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Ara">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Temizle" aria-label="Temizle" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Arama başlatılıyor
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/okansafak/webgis-ai-vibe-atolye" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Sekmeler" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Ana sayfa
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../genel/program/" class="md-tabs__link">
+          
+  
+  
+  Genel
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../katilimci/baslarken/" class="md-tabs__link">
+          
+  
+  
+  Katılımcı
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../mentor/rol-ve-sorumluluklar/" class="md-tabs__link">
+          
+  
+  
+  Mentör
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../egitmen/egitmen-rehberi/" class="md-tabs__link">
+          
+  
+  
+  Eğitmen
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Dersler
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../videolar/" class="md-tabs__link">
+          
+  
+  
+  Videolar
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../araclar/opencode/" class="md-tabs__link">
+          
+  
+  
+  Kaynaklar
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigasyon" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" class="md-nav__button md-logo" aria-label="OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi" data-md-component="logo">
+      
+  <img src="../../assets/logo.jpg" alt="logo">
+
+    </a>
+    OpenGIS Türkiye · Web GIS + AI Vibe Coding Atölyesi
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/okansafak/webgis-ai-vibe-atolye" title="Depoya git" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ana sayfa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Genel
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../genel/program/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Program
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../genel/proje-modeli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proje modeli
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../genel/mimari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mimari
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../genel/sozluk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sözlük
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Katılımcı
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Katılımcı
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../katilimci/baslarken/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Başlarken
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../katilimci/haftalik-akis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Haftalık akış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../katilimci/odev-teslim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ödev teslimi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../katilimci/degerlendirme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Değerlendirme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../katilimci/final-sunumu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final sunumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../katilimci/sss/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mentör
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Mentör
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mentor/rol-ve-sorumluluklar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mentor/hazirlik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hazırlık
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mentor/pazar-oturumu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pazar oturumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mentor/kod-inceleme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kod inceleme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mentor/taninma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tanınma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eğitmen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Eğitmen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../egitmen/egitmen-rehberi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eğitmen rehberi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../egitmen/ders-oncesi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders öncesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../egitmen/starter-deposu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starter deposu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dersler
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dersler
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Genel bakış
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ders-0-kurulum-gunu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 0 · Kurulum günü
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ders-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 1 · Proje iskeleti
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 2 · Supabase, MCP, MVT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 2 · Supabase, MCP, MVT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#proje-baglami-sprint-1-ikinci-gun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Proje bağlamı · Sprint 1, ikinci gün
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cikis-kriteri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Çıkış kriteri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gereksinim-kullanici-hikayesi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Gereksinim · kullanıcı hikâyesi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hazirlik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧰 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ders-akisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ Ders akışı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sahadan-vaka-5-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏗️ Sahadan vaka (5 dk)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#videolardan-dort-fikir-ozet-slayti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 Videolardan dört fikir (özet slaytı)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canli-adimlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Canlı adımlar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ana-prompt-prompt-2-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧾 Ana prompt · Prompt 2 · MCP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧾 Ana prompt · Prompt 2 · MCP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adim-1-tablolar-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 · Tablolar (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adim-2-veri-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 · Veri (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adim-4-haritaya-bagla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 · Haritaya bağla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adim-5-katman-paneli-prompt-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 · Katman paneli (Prompt 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#degisikligi-denetle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Değişikliği denetle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sonuc-denetimi-egitmen-ve-katilimcilar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Sonuç denetimi · eğitmen ve katılımcılar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teknik-kontrol-teknik-asistan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 Teknik kontrol · teknik asistan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gorevler-karisik-grup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎚️ Görevler · karışık grup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sik-hatalar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Sık hatalar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hafta-1-odevi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Hafta 1 ödevi
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ders-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 3 · Etkileşim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ders-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 4 · Dashboard ve buffer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ders-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 5 · Zaman serisi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ders-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 6 · 3D ve Story Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ders-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 7 · Auth ve RLS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ders-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ders 8 · Deploy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sunumlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sunumlar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Videolar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Videolar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Üretim planı
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Senaryolar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 7
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../videolar/senaryolar/paket-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paket 8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kaynaklar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Kaynaklar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../araclar/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OpenCode kurulumu (CLI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/kurulum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP kurulumu
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/guvenlik/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP güvenliği
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../promptlar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt kütüphanesi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../veri/veri-setleri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Veri setleri
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sorun-giderme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sorun giderme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="İçindekiler">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      İçindekiler
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#proje-baglami-sprint-1-ikinci-gun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Proje bağlamı · Sprint 1, ikinci gün
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cikis-kriteri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Çıkış kriteri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gereksinim-kullanici-hikayesi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Gereksinim · kullanıcı hikâyesi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hazirlik" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧰 Hazırlık
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ders-akisi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ Ders akışı
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sahadan-vaka-5-dk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏗️ Sahadan vaka (5 dk)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#videolardan-dort-fikir-ozet-slayti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 Videolardan dört fikir (özet slaytı)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#canli-adimlar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Canlı adımlar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ana-prompt-prompt-2-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧾 Ana prompt · Prompt 2 · MCP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧾 Ana prompt · Prompt 2 · MCP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#adim-1-tablolar-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 1 · Tablolar (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adim-2-veri-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 2 · Veri (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adim-4-haritaya-bagla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 4 · Haritaya bağla
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adim-5-katman-paneli-prompt-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adım 5 · Katman paneli (Prompt 3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#degisikligi-denetle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Değişikliği denetle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sonuc-denetimi-egitmen-ve-katilimcilar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Sonuç denetimi · eğitmen ve katılımcılar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teknik-kontrol-teknik-asistan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 Teknik kontrol · teknik asistan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gorevler-karisik-grup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎚️ Görevler · karışık grup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sik-hatalar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Sık hatalar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hafta-1-odevi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Hafta 1 ödevi
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="ders-2-supabase-mcp-ve-mvt-katmani">Ders 2 · Supabase, MCP ve MVT katmanı</h1>
+<blockquote>
+<p>Hafta 1 · Perşembe · 20:30–22:00 · Video ön hazırlık: <a href="../../videolar/">Paket 2</a> · Sunum: <a href="../../sunumlar/ders-2.html">ders-2.html</a>
+Eğitmen rehberi: <a href="../../egitmen/egitmen-rehberi/">Eğitmen rehberi</a></p>
+</blockquote>
+<hr />
+<h2 id="proje-baglami-sprint-1-ikinci-gun">📌 Proje bağlamı · Sprint 1, ikinci gün</h2>
+<p>Kadıköy Belediyesi Kent Platformu'nun iskeleti Salı günü teslim edildi: harita açılıyor, paneller yerinde. Ama haritada henüz belediyenin verisi yok.</p>
+<p>Bugün projenin <strong>veri altyapısı</strong> kuruluyor: bir veritabanı, AI'a veritabanı üzerinde çalışabileceği araçların verilmesi (MCP) ve haritaya gelen ilk veri katmanı. Gerçek projelerde bu, "veri envanteri ve veritabanı tasarımı" toplantısının karşılığıdır.</p>
+<h2 id="cikis-kriteri">🎯 Çıkış kriteri</h2>
+<p><strong>Veritabanından gelen katman haritanda, panelden açılıp kapanıyor.</strong></p>
+<p>locations ve events tabloları dolu, MVT fonksiyonu test edildi, her şema değişikliği migration olarak depoda.</p>
+<h2 id="gereksinim-kullanici-hikayesi">📝 Gereksinim · kullanıcı hikâyesi</h2>
+<blockquote>
+<p><strong>Bir belediye çalışanı olarak</strong>, Kadıköy'deki noktaların veritabanından gelip haritada ayrı bir katman olarak görünmesini ve bu katmanı panelden açıp kapatabilmeyi istiyorum, <strong>böylece</strong> veri güncellendiğinde haritayı yeniden yaptırmak zorunda kalmam.</p>
+</blockquote>
+<p><strong>Kabul kriterleri</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Kriter</th>
+<th>Nasıl kontrol edilir?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>locations ve events tabloları oluşturuldu</td>
+<td>Supabase panelinde Table Editor'da iki tablo görünüyor</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>Tablolar dolu</td>
+<td>AI'ın sayım cevabında kayıt sayıları sıfırdan büyük; Table Editor'da satırlar var</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>Koordinat sistemi doğru: SRID 4326</td>
+<td>AI'ın kontrol cevabında SRID 4326 yazıyor; bildiğiniz bir yer haritada doğru konumda</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>MVT fonksiyonu çalışıyor</td>
+<td>z=13, x=4756, y=3071 testi sıfırdan büyük; haritada Kadıköy merkezi (Moda, Caferağa) noktaları görünüyor</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>Katman haritada</td>
+<td>Kadıköy'de kategoriye göre renklendirilmiş noktalar görünüyor</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>Katman panelden yönetiliyor</td>
+<td>Kutucukla açılıp kapanıyor, kaydırıcıyla saydamlaşıyor</td>
+</tr>
+<tr>
+<td>K7</td>
+<td>Her şema değişikliği depoda</td>
+<td>GitHub'da <code>supabase/migrations</code> klasöründe dosyalar var</td>
+</tr>
+<tr>
+<td>K8</td>
+<td>Gizli anahtar sızmadı</td>
+<td>AI service role key istemedi; GitHub'da <code>.env</code> dosyası görünmüyor</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hazirlik">🧰 Hazırlık</h2>
+<p>Kurulum gününde herkesin Supabase geliştirme projesi açılmış ve MCP bağlantısı test edilmiş olmalı (<a href="../../mcp/kurulum/">MCP kurulumu</a>). Starter deposunda <code>data/seed.sql</code> hazırdır.</p>
+<h2 id="ders-akisi">⏱️ Ders akışı</h2>
+<table>
+<thead>
+<tr>
+<th>Dakika</th>
+<th>Biçim</th>
+<th>Ne</th>
+<th>🎤 Eğitmen</th>
+<th>🛠️ Teknik asistan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00–05</td>
+<td>Slayt</td>
+<td>Bugünün mimarisi</td>
+<td>Sprint 1'in ikinci gününü ve veri altyapısını anlatır</td>
+<td>MCP bağlantısı çalışmayanları alt odaya alır</td>
+</tr>
+<tr>
+<td>05–10</td>
+<td>Slayt</td>
+<td><strong>Sahadan vaka</strong></td>
+<td>Vakayı anlatır</td>
+<td>Sohbeti izler</td>
+</tr>
+<tr>
+<td>10–15</td>
+<td>Slayt</td>
+<td>Paket 2 özeti</td>
+<td>Dört fikri anlatır</td>
+<td>—</td>
+</tr>
+<tr>
+<td>15–35</td>
+<td>Canlı</td>
+<td>Gereksinim → MCP ile tablolar ve veri</td>
+<td>Hikâyeyi ve kriterleri okur, Adım 1 promptunu çalıştırır, SQL'i onaylamadan önce onay sorularını sesli okur</td>
+<td>SQL'de teknik sorun varsa not geçer</td>
+</tr>
+<tr>
+<td>35–60</td>
+<td>Canlı</td>
+<td>MVT fonksiyonu ve harita</td>
+<td>Prompt 2'yi çalıştırır, onay sorularını okur, katılımcıları ✅ / ❌ için yönlendirir</td>
+<td>Konsolu ve ağ isteklerini izler, hataları çözer</td>
+</tr>
+<tr>
+<td>60–75</td>
+<td>Canlı</td>
+<td>Katman paneli</td>
+<td>Prompt 3'ü çalıştırır, "AI neyi değiştirdi?" sorusunu sordurur</td>
+<td>Commit adımını gösterir</td>
+</tr>
+<tr>
+<td>75–85</td>
+<td>Canlı</td>
+<td><strong>Sonuç denetimi</strong> ve güvenlik incelemesi</td>
+<td>Kabul kriterlerini tek tek kontrol ettirir</td>
+<td>Teknik kontrol listesine bakar</td>
+</tr>
+<tr>
+<td>85–90</td>
+<td>Slayt</td>
+<td>Hafta 1 ödevi</td>
+<td>Ödevi anlatır</td>
+<td>Takılanların listesini mentörlere iletir</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sahadan-vaka-5-dk">🏗️ Sahadan vaka (5 dk)</h2>
+<div class="admonition example">
+<p class="admonition-title">Örnek vaka · 'Koordinatlar zaten dosyada var'</p>
+<p><strong>Proje:</strong> Bir ilçe belediyesi için altyapı ve imar görüntüleyicisi (2010'ların sonu).
+<strong>Ne isteniyordu?</strong> Kurumun elindeki hat ve parsel verisinin yeni web haritasına aktarılması. Şartnamede koordinat sisteminden hiç söz edilmiyordu.
+<strong>Ne oldu?</strong> Veri eski bir yerel projeksiyondaydı, ama dosyadaki tanım eksikti ve WGS84 sanılarak yüklendi. Katmanlar altlık haritaya göre 100–200 metre kaymış göründü. İlk fark eden saha ekibi oldu; veri yeniden dönüştürüldü, iki hafta kaybedildi.
+<strong>Ders:</strong> Koordinat sistemi (SRID) bir gereksinimdir, şartnameye yazılır. Bugünkü promptta <code>geometry(Point, 4326)</code> satırı ve "SRID'i kontrol et" adımı tam bu yüzden var. MCP'nin önerdiği SQL'i onaylamadan önce geometri tipine ve SRID'e bakın, sonra bildiğiniz bir yerin haritada doğru konumda olduğunu doğrulayın.</p>
+</div>
+<blockquote>
+<p>Eğitmen bu kutuyu kendi deneyimiyle değiştirebilir. Şablon: <a href="../../egitmen/egitmen-rehberi/#sahadan-vaka-kutusu">Sahadan vaka kutusu</a></p>
+</blockquote>
+<h2 id="videolardan-dort-fikir-ozet-slayti">💡 Videolardan dört fikir (özet slaytı)</h2>
+<ul>
+<li><strong>4326 sakla, 3857'de göster</strong> — Veritabanında derece, haritada Web Mercator. Veri tek bir koordinat sisteminde saklanır, ekranda gösterim için dönüştürülür.</li>
+<li><strong>Anon key ve service role key</strong> — Anon key tarayıcıya gider. Service role key asla. Biri misafir kartı, diğeri bütün kapıları açan ana anahtar.</li>
+<li><strong>z/x/y</strong> — Harita sadece ekranda gördüğü kareleri ister. Bütün veri bir kerede inmez; bu yüzden veri büyüse de harita hızlı kalır.</li>
+<li><strong>SECURITY INVOKER</strong> <em>(teknik not, ileri seviye için)</em> — Tablo kuralları fonksiyonun içinde de geçerli kalır. Fonksiyon, onu çağıranın yetkisiyle çalışır; kimse fonksiyon üzerinden yetkisi olmayan veriye ulaşamaz.</li>
+</ul>
+<h2 id="canli-adimlar">🛠️ Canlı adımlar</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Adım</th>
+<th>Ne yapılır</th>
+<th>Zaman</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MCP ile tablolar</td>
+<td>PostGIS + iki tablo + GIST indeksi; SQL'i oku, onay sorularıyla denetle, onayla</td>
+<td>15–25 dk</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Veri</td>
+<td>seed.sql'i çalıştır, kayıtları say</td>
+<td>25–35 dk</td>
+</tr>
+<tr>
+<td>3</td>
+<td>MVT fonksiyonu</td>
+<td>Migration + z=13, x=4756, y=3071 testi (Kadıköy merkezi)</td>
+<td>35–45 dk</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Haritaya bağla</td>
+<td>addProtocol + Accept: application/json; hex yanıtı ArrayBuffer'a çevir</td>
+<td>45–60 dk</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Katman paneli</td>
+<td>Görünürlük ve opaklık</td>
+<td>60–75 dk</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ana-prompt-prompt-2-mcp">🧾 Ana prompt · Prompt 2 · MCP</h2>
+<p>Bu prompt Adım 3'te çalıştırılır. Promptun her bölümünün hangi kabul kriterine karşılık geldiği sağda yazıyor. Eğitmen bunu sesli eşleştirir.</p>
+<div class="highlight"><pre><span></span><code>ROL:
+PostgreSQL ve PostGIS uzmanı backend geliştiricisisin. Supabase MCP araçlarını kullan.
+BAĞLAM:
+Kadıköy Belediyesi için halka açık bir kent platformu. Supabase geliştirme projesi.
+İSTEK:
+locations için MVT üreten bir fonksiyon yaz:                                  ← K4
+- z, x, y integer · dönüş tipi bytea
+- ST_TileEnvelope, ST_AsMVTGeom (3857), ST_AsMVT · katman adı 'locations'
+- id, name, category taşı (id uuid olduğu için feature id parametresini kullanma; haritada promoteId: 'id' ile eşleşecek)
+- SECURITY INVOKER ve STABLE                                                  ← K8
+- anon ve authenticated rollerine EXECUTE izni ver (GRANT)                     ← K5
+SIRA:
+Migration olarak hazırla, UYGULAMADAN ÖNCE GÖSTER.                            ← K7
+Sonra z=13, x=4756, y=3071 için tile uzunluğunu test et.                      ← K4
+</code></pre></div>
+<blockquote>
+<p><code>←</code> ile başlayan açıklamaları promptu yapıştırırken silebilirsiniz; AI için zararsızdır.</p>
+<p>MCP sadece geliştirme projesine bağlı ve tek projeye kısıtlı. Otomatik onay kapalı.</p>
+</blockquote>
+<p><strong>Planı onaylamadan önce sor</strong> (eğitmen AI'ın gösterdiği SQL'e bakarak sesli okur, kod bilgisi gerekmez):</p>
+<ul>
+<li><code>DROP</code> ya da <code>DELETE</code> var mı? Varsa onaylamayın, teknik asistana sorun.</li>
+<li><code>SECURITY DEFINER</code> yazıyor mu? Yazmamalı; istediğimiz <code>SECURITY INVOKER</code>.</li>
+<li>Fonksiyon hangi tabloyu okuyor? Sadece <code>locations</code> mı?</li>
+<li>Migration olarak mı hazırlanmış, yoksa doğrudan mı uygulanmak isteniyor?</li>
+</ul>
+<h3 id="adim-1-tablolar-mcp">Adım 1 · Tablolar (MCP)</h3>
+<div class="highlight"><pre><span></span><code>Supabase MCP araçlarını kullan.
+Kadıköy Belediyesi kent platformunun geliştirme veritabanı üzerinde çalışıyoruz.
+1. PostGIS eklentisini aç.                                                                          ← K1
+2. locations tablosu: id uuid, name text, category text, description text, created_at timestamptz, geom geometry(Point, 4326).   ← K1, K3
+3. events tablosu: id uuid, title text, category text, magnitude numeric, event_date timestamptz, description text, geom geometry(Point, 4326).   ← K1, K3
+4. İki tablonun geom sütununa GIST indeksi ekle.
+5. anon ve authenticated rollerine iki tabloda yalnızca SELECT izni ver (GRANT); yazma izni verme.     ← K5
+Bunları tek bir migration olarak hazırla. UYGULAMADAN ÖNCE SQL'i bana göster.                      ← K7
+</code></pre></div>
+<p><strong>Planı onaylamadan önce sor</strong> (eğitmen sesli okur):</p>
+<ul>
+<li>Hangi tablolar oluşturuluyor? Sadece <code>locations</code> ve <code>events</code> mi?</li>
+<li><code>DROP</code>, <code>DELETE</code> ya da "tabloyu yeniden oluştur" var mı? Varsa durun.</li>
+<li><code>SECURITY DEFINER</code> geçiyor mu? Geçmemeli.</li>
+<li>Geometri sütunu <code>geometry(Point, 4326)</code> mı? Tip <strong>Point</strong>, SRID <strong>4326</strong> olmalı. Başka bir sayı görürseniz onaylamayın.</li>
+<li><code>GRANT</code> satırı yalnızca <code>select</code> mi veriyor? <code>insert</code>, <code>update</code>, <code>delete</code> ya da <code>all</code> görürseniz onaylamayın.</li>
+</ul>
+<blockquote>
+<p><strong>Neden GRANT?</strong> Supabase'in yeni projelerinde tablolar ve fonksiyonlar API'ye <strong>kendiliğinden açılmaz</strong>; okuma izni açıkça verilir. İzin verilmezse harita boş kalır ve istekler <code>42501 permission denied</code> döner. Projede bu, "kim neyi görebilir" kararının yazılı hâlidir: Ders 2'de herkes okur, kimse yazamaz; yazma izinleri Ders 7'de giriş ve RLS ile birlikte gelir.</p>
+</blockquote>
+<h3 id="adim-2-veri-mcp">Adım 2 · Veri (MCP)</h3>
+<div class="highlight"><pre><span></span><code>data/seed.sql dosyasını MCP ile çalıştır.                                                            ← K2
+Sonra iki tablodaki kayıt sayısını ve geometri SRID'ini salt okunur bir sorguyla kontrol et.         ← K2, K3
+</code></pre></div>
+<blockquote>
+<p>AI'ın cevabında iki sayıya bakın: kayıt sayıları sıfırdan büyük mü, SRID 4326 mı? Bu adımda yalnızca okuma yapılır; AI veri silmek ya da tablo değiştirmek isterse durun.</p>
+</blockquote>
+<h3 id="adim-4-haritaya-bagla">Adım 4 · Haritaya bağla</h3>
+<div class="highlight"><pre><span></span><code>React + MapLibre uygulamamda Supabase'deki locations_mvt fonksiyonunu vektör katmanı olarak göster.
+- maplibregl.addProtocol ile 'supabase-mvt://locations_mvt/{z}/{x}/{y}' biçiminde özel bir protokol tanımla.
+- Tile'ı fetch ile /rest/v1/rpc/locations_mvt adresinden al; apikey başlığını ekle (Authorization yalnızca giriş yapmış kullanıcının JWT'siyle, Ders 7'de),
+  'Accept: application/json' iste; dönen hex metnini (\x1a...) ArrayBuffer'a çevir; boş yanıtta boş karo döndür.
+- URL ve anon key'i import.meta.env.VITE_SUPABASE_URL ve VITE_SUPABASE_ANON_KEY'den oku.
+- Katmanı kategoriye göre renklendirilmiş circle katmanı olarak ekle.                               ← K5
+Service role key KULLANMA.                                                                           ← K8
+</code></pre></div>
+<blockquote>
+<p><strong>Neden <code>application/octet-stream</code> değil?</strong> Supabase'in kullandığı PostgREST, <code>bytea</code> döndüren RPC'lerde <code>Accept: application/octet-stream</code> isteğini <strong>406 / PGRST107</strong> ile reddeder. Varsayılan JSON yanıtı <code>"\x1a2b..."</code> biçiminde bir hex metnidir. <code>Accept: application/json</code> isteyip bu metni ikiliye çevirmek en taşınabilir çözümdür. Sunucu tarafında <code>create domain "application/vnd.mapbox-vector-tile" as bytea</code> ile gerçek ikili yanıt da verilebilir. Hazır kod: <code>sablonlar/frontend/supabaseMvt.ts</code>.</p>
+<p><strong>Test karesi:</strong> <code>z=13, x=4756, y=3071</code> Kadıköy merkezini kapsar. <code>y=3072</code> yalnızca güney sahilini (Fenerbahçe, Kalamış, Moda Sahili) döndürür; K4 yalnızca "sıfırdan büyük" olsaydı bu hata sessiz kalırdı.</p>
+</blockquote>
+<h3 id="adim-5-katman-paneli-prompt-3">Adım 5 · Katman paneli (Prompt 3)</h3>
+<div class="highlight"><pre><span></span><code>Katman paneline locations katmanı için görünürlük kutusu ve opaklık kaydırıcısı ekle.               ← K6
+React state değiştiğinde ayrı bir useEffect setLayoutProperty ve setPaintProperty ile haritayı güncellesin.
+Harita kaynaklarını yeniden oluşturma.
+</code></pre></div>
+<h3 id="degisikligi-denetle">Değişikliği denetle</h3>
+<div class="highlight"><pre><span></span><code>Bu adımda hangi dosyaları oluşturdun ya da değiştirdin? Her birini tek cümleyle açıkla.
+İstemediğim bir paket ya da özellik ekledin mi?
+</code></pre></div>
+<h2 id="sonuc-denetimi-egitmen-ve-katilimcilar">✅ Sonuç denetimi · eğitmen ve katılımcılar</h2>
+<p>Kod okumadan, ekrana ve Supabase paneline bakarak:</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>K1</strong> Table Editor'da locations ve events tabloları var</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>K2</strong> Tablolarda kayıt var, sayılar mantıklı</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>K3</strong> SRID 4326; bildiğiniz bir yer (ör. Moda, Kadıköy iskelesi çevresi) doğru konumda</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>K4</strong> z=13, x=4756, y=3071 testi geçti; Kadıköy merkezi noktaları haritada</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>K5</strong> Noktalar Kadıköy'de, kategoriye göre renkli</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>K6</strong> Katman panelden açılıp kapanıyor, saydamlığı değişiyor</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>K7</strong> GitHub'da <code>supabase/migrations</code> klasöründe dosyalar var</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <strong>K8</strong> AI service role key istemedi; GitHub'da <code>.env</code> görünmüyor</li>
+</ul>
+<p>✅ <strong>Kontrol noktası:</strong> Kadıköy'deki yeşil alanları renkli noktalar olarak görenler ✅ yazsın.</p>
+<h2 id="teknik-kontrol-teknik-asistan">🔍 Teknik kontrol · teknik asistan</h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Fonksiyonda SECURITY INVOKER ve integer parametreler var mı?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> .env dosyası .gitignore'da mı?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Kodda service role key geçiyor mu?</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> supabase/migrations klasöründe MCP'nin uyguladığı dosyalar var mı?</li>
+</ul>
+<h2 id="gorevler-karisik-grup">🎚️ Görevler · karışık grup</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Görev</th>
+<th>Başarı ölçütü</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Temel</strong></td>
+<td>Dersteki adımları kendi deponda tamamla</td>
+<td>K1–K8 karşılandı</td>
+</tr>
+<tr>
+<td><strong>İleri</strong></td>
+<td>events tablosunu haritaya ikinci katman olarak getirmeden önce kullanıcı hikâyesini ve kabul kriterlerini (SRID ve geometri tipi dahil) yaz, sonra Prompt 2 ve Adım 4'ü bu hikâyeden events için uyarla</td>
+<td>Hikâye + kriterler <code>prompts.md</code> dosyasında, events katmanı haritada ve panelden açılıp kapanıyor, yeni migration depoda</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sik-hatalar">⚠️ Sık hatalar</h2>
+<table>
+<thead>
+<tr>
+<th>Belirti</th>
+<th>Neden</th>
+<th>Çözüm</th>
+<th>Kim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Katman boş, istek 401/403, <code>42501 permission denied</code></td>
+<td>Tabloya ya da fonksiyona API izni (GRANT) verilmemiş</td>
+<td>AI'a "anon ve authenticated için SELECT / EXECUTE iznini ver" dedirt; SQL'i göster, onayla</td>
+<td>Asistan</td>
+</tr>
+<tr>
+<td>Katman boş, istek 406 (PGRST107)</td>
+<td>PostgREST bytea RPC'de <code>application/octet-stream</code> kabul etmiyor</td>
+<td><code>Accept: application/json</code>; hex yanıtı ArrayBuffer'a çevir</td>
+<td>Asistan</td>
+</tr>
+<tr>
+<td>Katman boş, istekler 200</td>
+<td>Hex yanıt çözülmeden MapLibre'ye verilmiş</td>
+<td><code>\x</code> önekini atıp hex'i ArrayBuffer'a çevir (<code>supabaseMvt.ts</code>)</td>
+<td>Asistan</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>apikey başlığı eksik</td>
+<td>Başlıkları kontrol et</td>
+<td>Asistan</td>
+</tr>
+<tr>
+<td>Noktalar Kadıköy yerine Suudi Arabistan'da</td>
+<td>Enlem/boylam ters</td>
+<td>Seed'de boylam, enlem sırası</td>
+<td>Eğitmen fark eder / asistan düzeltir</td>
+</tr>
+<tr>
+<td>MCP araçları görünmüyor</td>
+<td>Bağlantı onaylanmamış</td>
+<td>MCP'yi yeniden yetkilendir</td>
+<td>Asistan / mentör</td>
+</tr>
+<tr>
+<td>AI service role key istiyor</td>
+<td>İzin hatasını en kestirme yoldan çözmeye çalışıyor</td>
+<td>Reddedin; anon key ve tablo kuralları yeterli</td>
+<td>Eğitmen</td>
+</tr>
+<tr>
+<td>AI SQL'i göstermeden uyguladı</td>
+<td>Prompttaki "UYGULAMADAN ÖNCE GÖSTER" satırı silinmiş ya da göz ardı edilmiş</td>
+<td>"Dur, önce SQL'i göster" deyin; uygulananı <code>supabase/migrations</code> ile kontrol ettirin</td>
+<td>Eğitmen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B planı:</strong> 3 dakikadan uzun takılırsanız <code>git checkout lesson-2-step-K</code>; dersin sonu <code>lesson-2-done</code>. Çözülmeyen hata Pazar kliniğine kalır.</p>
+<h2 id="hafta-1-odevi">📝 Hafta 1 ödevi</h2>
+<p><strong>Kendi tema verin haritada</strong></p>
+<ol>
+<li>Verini MCP ile Supabase'e yükle</li>
+<li>En az iki katman (katman panelinden açılıp kapanan) ve kategoriye göre renklendirme</li>
+<li>Takım arkadaşının PR'ını incele</li>
+</ol>
+<blockquote>
+<p>İpucu: Verini yüklemeden önce koordinat sistemini (SRID) öğren ve kullanıcı hikâyene yaz. Bugünkü sahadan vakayı hatırlayın.</p>
+</blockquote>
+<p><em>Teslim: Cumartesi 24:00 PR · Pazar 20:30 takım demosu</em></p>
+<hr />
+<p><a href="../">← Dersler</a> · <a href="../ders-3/">Ders 3 →</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Başa dön
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Kopyaland\u0131", "clipboard.copy": "Kopyala", "search.result.more.one": "Bu sayfada 1 tane daha", "search.result.more.other": "Bu sayfada # tane daha", "search.result.none": "E\u015fle\u015fen dok\u00fcman bulunamad\u0131", "search.result.one": "1 dok\u00fcman bulundu", "search.result.other": "# dok\u00fcman bulundu", "search.result.placeholder": "Aramaya ba\u015flamak i\u00e7in yaz\u0131n", "search.result.term.missing": "Eksik", "select.version": "Versiyon se\u00e7"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
